@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Collaboration from "./Collaboration";
 import ViolaWave from "./ViolaWave";
 import { useEffect, useState } from "react";
 import {
@@ -30,6 +31,7 @@ const quotes = testimonials.filter((item) =>
 );
 const chapters = [
   ui.intro,
+  ui.team,
   ...(evidence.length ? [ui.evidence] : []),
   ui.work,
   ui.method,
@@ -343,6 +345,7 @@ export default function Home() {
       <Header lang={lang} toggle={toggle} />
       <main>
         <Intro lang={lang} />
+        <Collaboration lang={lang} />
         {evidence.length > 0 && (
           <section className="frame evidence" id="outcomes" aria-label={ui.evidence[lang]}>
             <dl className="grid grid-cols-3" data-reveal>

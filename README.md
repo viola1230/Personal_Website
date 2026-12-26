@@ -27,6 +27,12 @@ npm start
 - 所有图片放在 [public/images](public/images)。可以直接覆盖同名 WebP 文件，也可以用新文件名并在内容文件中填写以 `/images/` 开头的路径。手机上案例图会从中心裁切，请把主体放在中央。
 - [app/fonts](app/fonts) 内含从 Noto Serif SC Regular 提取的当前文案字形和 OFL 许可。新增文字会自动回退到本地打包的完整简体字体。
 
+## 第二屏协作动画
+
+- [app/choreography.ts](app/choreography.ts) 配置角色名、颜色、手机参与者、时间和路径。`path` 的每个节点依次指定时间（毫秒）、目标锚点、可选的贝塞尔控制柄。锚点按元素的宽高比例定位，最后两个可选值是像素偏移。控制柄依次为起点与终点的相对偏移。
+- [app/Collaboration.tsx](app/Collaboration.tsx) 管理首次进入、快速滚动、减少动态效果、重播和视频暂停。[app/runChoreography.ts](app/runChoreography.ts) 在播放前测量排版，通过 Web Animations API 同步光标、选区和逐字输入。
+- [app/collaboration.css](app/collaboration.css) 沿用全站主题变量。[app/content.ts](app/content.ts) 的 `studio` 提供固定英文宣言、双语控件说明与媒体路径。替换 [public/films](public/films) 中同名的静音 MP4 和 WebP 封面即可更新两段循环影像。
+
 ## 上线前待补清单
 
 以下字段都在 [app/content.ts](app/content.ts)。`pending` 统一表示 TODO，请逐项替换字段的值，保留 `pending` 常量。

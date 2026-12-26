@@ -1,0 +1,241 @@
+.studio {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 100svh;
+  overflow: clip;
+  padding: max(112px, var(--nav)) 0 90px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.studio-copy {
+  font:
+    400 min(7.45vw, 11.7svh, 104px)/1.18 "Instrument Serif",
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.025em;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.08em;
+}
+.studio[data-scene="waiting"] .studio-copy {
+  visibility: hidden;
+}
+.studio-line,
+.studio-word,
+.studio-slot,
+.studio-slot > span,
+[data-part="film1"],
+[data-part="final"] {
+  position: relative;
+  display: inline-block;
+}
+.studio-line {
+  white-space: nowrap;
+}
+.studio-word {
+  vertical-align: baseline;
+}
+.studio-copy em,
+.studio-word:is([data-part="create"], [data-part="ai"]) {
+  color: var(--accent-purple);
+}
+.studio-copy em {
+  font-style: italic;
+}
+.studio-word em {
+  color: inherit;
+}
+.studio-draft,
+.studio-caret,
+.studio-selection,
+.studio-handles {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.studio-draft {
+  color: var(--fg);
+}
+.studio-draft[data-part="draft"] {
+  transform: scaleX(0.92);
+  transform-origin: left;
+}
+.studio-selection {
+  inset: 0.09em -0.025em;
+  background: color-mix(in srgb, currentColor 32%, transparent);
+  border-left: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+}
+.studio-caret {
+  inset: 0.12em auto 0.13em 0;
+  width: 2px;
+  background: currentColor;
+}
+.studio-word[data-part="ai"] .studio-caret {
+  left: 100%;
+}
+.studio-slot {
+  vertical-align: -0.083em;
+  width: 1.68em;
+  height: 0.91em;
+  margin-inline: 0.04em;
+}
+.studio-slot > span,
+[data-part="film1"],
+.studio-movie,
+.studio-movie video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.studio-slot [data-part="film1"] {
+  transform-origin: left top;
+}
+.studio-movie {
+  overflow: hidden;
+  border-radius: 0.09em;
+  background-size: cover;
+  background-position: center;
+}
+.studio-movie video {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.studio.preview video {
+  opacity: 1;
+}
+.studio-handles {
+  border: 1.5px solid;
+  inset: -3px;
+}
+.studio-handles i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid;
+  background: white;
+}
+.studio-handles i:nth-child(odd) {
+  left: -5px;
+}
+.studio-handles i:nth-child(even) {
+  right: -5px;
+}
+.studio-handles i:nth-child(-n + 2) {
+  top: -5px;
+}
+.studio-handles i:nth-child(n + 3) {
+  bottom: -5px;
+}
+.studio-pointers,
+.studio-pointers * {
+  pointer-events: none;
+  user-select: none;
+}
+.studio-pointers {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.studio-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: fit-content;
+  opacity: 0;
+  filter: drop-shadow(0 2px 2px #0002);
+}
+.studio-pointer span {
+  display: block;
+  margin: -6px 0 0 16px;
+  border-radius: 3px;
+  background: currentColor;
+  font:
+    500 11px/1.2 "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+  padding: 5px 8px;
+  -webkit-text-fill-color: #fff;
+  letter-spacing: 0.02em;
+}
+.studio-tools {
+  position: absolute;
+  bottom: max(90px, 12svh);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.studio-tools button {
+  height: 40px;
+  min-width: 40px;
+  border-radius: 40px;
+  border: 1px solid color-mix(in srgb, var(--muted) 52%, transparent);
+  font: 400 14px/1 var(--sans);
+  color: var(--fg);
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.studio-tools button:first-child {
+  padding: 0 18px;
+}
+.studio-tools button:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+@media (max-width: 680px) {
+  .studio {
+    padding-block: 156px;
+  }
+  .studio-copy {
+    font-size: min(10vw, 8.5svh, 64px);
+    line-height: 1.26;
+    gap: 0.16em;
+  }
+  .studio-slot {
+    width: 1.47em;
+    height: 0.81em;
+  }
+  .studio-line[data-part="third"] {
+    white-space: normal;
+  }
+  .studio-phrase {
+    display: block;
+  }
+  .studio-pointer span {
+    font-size: 10px;
+    margin: -5px 0 0 13px;
+    padding: 4px 6px;
+  }
+  .studio-pointer svg {
+    width: 19px;
+    height: 22px;
+  }
+  .studio-pointer[data-role="research"] span {
+    transform: translateX(-47%);
+  }
+}
+@media (max-height: 700px) {
+  .studio-tools {
+    bottom: 76px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-tools,
+  .studio-pointers {
+    display: none;
+  }
+  .studio-movie video {
+    transition: none;
+  }
+}

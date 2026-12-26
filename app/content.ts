@@ -232,6 +232,7 @@ export const offers = [
 
 export const ui = {
   intro: pair("首页", "Overview"),
+  team: pair("与 AI 共创", "Creating with AI"),
   home: pair("回到首页", "Home"),
   contact: pair("联系我", "Contact"),
   toggle: pair("切换至英文", "Switch to Chinese"),
@@ -276,4 +277,21 @@ export const ui = {
   unconfirmed: pair("待确认", "To be confirmed"),
   mail: pair("将在邮件应用中打开草稿，请确认后发送。", "Review and send the draft in your email app."),
   top: pair("回到顶部", "Back to top"),
+};
+
+export const studio = {
+  replay: pair("重播协作动画", "Replay collaboration"),
+  pause: pair("暂停视频", "Pause videos"),
+  play: pair("播放视频", "Play videos"),
+  first: { start: "I", verb: "create", with: "with", keyword: "AI" },
+  second: { start: "I", verb: "design", middle: "how AI", end: "creates." },
+  third: {
+    start: "I",
+    verb: "help",
+    middle: "people use",
+    end: "what we",
+    draft: "make",
+    final: "build",
+  },
+  films: ["/films/knot", "/films/leaves"],
 };
