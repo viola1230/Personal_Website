@@ -21,8 +21,8 @@ npm start
 
 ## 编辑
 
-- [app/content.ts](app/content.ts) 集中管理文案、数据、图片路径及链接。使用 `pair("中文", "English")` 维护双语内容。首屏标题在 `hero.lines`（桌面和平板）及 `hero.compact`（手机）中按行排列。换文案后请检查最窄手机屏幕的行宽。
-- [app/globals.css](app/globals.css) 的 `:root` 定义默认色、字体与间距，`:root[data-theme="light"]` 定义浅色覆盖。首屏的 V 形标志由 [Monogram](app/page.tsx) 内联绘制，使用 CSS 强调色变量。案例和实验图片统一应用灰阶滤镜。
+- [app/content.ts](app/content.ts) 集中管理文案、数据、图片路径及链接。使用 `pair("中文", "English")` 维护双语内容。首屏定位句在 `hero.tagline`，职业介绍在 `hero.intro`。换文案后请检查最窄手机屏幕的行宽。
+- [app/globals.css](app/globals.css) 的 `:root` 定义默认色、字体与间距，`:root[data-theme="light"]` 定义浅色覆盖。首屏的 VIOLA 字形由 [ViolaWave](app/ViolaWave.tsx) 在 Canvas 上绘制，颜色取自 `--accent-purple`。移动指针、触摸拖动或按住字形可改变波动。系统开启减少动态效果时默认暂停。案例和实验图片统一应用灰阶滤镜。
 - [app/page.tsx](app/page.tsx) 组织页面结构与联系表单。[app/controls.tsx](app/controls.tsx) 管理样式菜单、时钟、案例标签、章节提示、光标和进度线。
 - 所有图片放在 [public/images](public/images)。可以直接覆盖同名 WebP 文件，也可以用新文件名并在内容文件中填写以 `/images/` 开头的路径。手机上案例图会从中心裁切，请把主体放在中央。
 - [app/fonts](app/fonts) 内含从 Noto Serif SC Regular 提取的当前文案字形和 OFL 许可。新增文字会自动回退到本地打包的完整简体字体。

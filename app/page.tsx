@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ViolaWave from "./ViolaWave";
 import { useEffect, useState } from "react";
 import {
   capabilities,
@@ -98,51 +99,26 @@ function Header({ lang, toggle }: { lang: Lang; toggle: () => void }) {
   );
 }
 
-function Monogram({ id }: { id: string }) {
-  return (
-    <svg className="mark" viewBox="0 0 112 82" aria-hidden="true" fill="none">
-      <defs>
-        <linearGradient id={id} x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop stopColor="var(--accent-purple)" />
-          <stop offset=".52" stopColor="var(--accent-magenta)" />
-          <stop offset="1" stopColor="var(--accent-orange)" />
-        </linearGradient>
-      </defs>
-      <g stroke={"url(#" + id + ")"} strokeLinecap="round">
-        <path strokeWidth="3.3" d="M4 30 C24 -8 29 21 36 56 S53 75 64 54 S86 11 107 4" />
-        <path strokeWidth="1.6" d="M4 30 C19 7 24 20 30 55 S49 86 67 55 S91 13 107 4" />
-        <path strokeWidth="1.3" d="M4 30 C27 -12 36 18 42 51 S52 68 60 52 S80 11 107 4" />
-      </g>
-    </svg>
-  );
-}
-
 function Intro({ lang }: { lang: Lang }) {
   return (
     <section className="hero frame" id="top">
       <div className="intro-copy">
-        <h1 aria-label={hero.lines[lang].join(lang === "zh" ? "" : " ")}>
-          {(["lines", "compact"] as const).map((size) => (
-            <span className={size} key={size} aria-hidden="true">
-              {hero[size][lang].map((line, index) => (
-                <span key={index} className="line-window">
-                  <span className="rise">
-                    {index === 0 && <Monogram id={"ink-" + size} />}
-                    {line}
-                  </span>
-                </span>
-              ))}
-            </span>
-          ))}
-        </h1>
-        <div className="line-window summary">
-          <p className="rise">{hero.intro[lang]}</p>
-        </div>
-        <div className="line-window action">
-          <a href="#work" className="primary pill rise">
-            {ui.explore[lang]}
-            <Arrow angle={90} />
-          </a>
+        <ViolaWave lang={lang} />
+        <div className="hero-caption">
+          <div>
+            <div className="line-window">
+              <p className="tagline rise">{hero.tagline[lang]}</p>
+            </div>
+            <div className="line-window summary">
+              <p className="rise">{hero.intro[lang]}</p>
+            </div>
+          </div>
+          <div className="line-window action">
+            <a href="#work" className="primary pill rise">
+              {ui.explore[lang]}
+              <Arrow angle={90} />
+            </a>
+          </div>
         </div>
       </div>
       <div className="line-window status-window">

@@ -32,14 +32,15 @@ export const profile = {
 };
 
 export const hero = {
-  lines: {
-    zh: ["把产品与营销判断，", "做成能落地的 AI 交付。"],
-    en: ["I bring product and marketing", "judgment to applied AI."],
-  },
-  compact: {
-    zh: ["把产品与", "营销判断，做成", "能落地的 AI 交付。"],
-    en: ["I bring product", "and marketing judgment", "to applied AI."],
-  },
+  name: "VIOLA",
+  tagline: pair(
+    "把产品与营销判断，\n做成能落地的 AI 交付。",
+    "I bring product and marketing judgment to applied AI.",
+  ),
+  hint: pair("移动或按住，改变字形", "Move or hold to shape the letters"),
+  still: pair("字形动画已暂停", "Motion paused"),
+  play: pair("播放字形动画", "Play animation"),
+  pause: pair("暂停字形动画", "Pause animation"),
   intro: pair(
     "从大厂产品经理到 AI / FDE。过去，我在用户、业务与工程之间定义问题。现在，我亲手搭建 AI 工作流，对交付结果负责。",
     "From big tech PM to AI / FDE. I used to translate user needs into product decisions. Now I build AI workflows and own the outcome.",
