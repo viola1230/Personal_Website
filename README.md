@@ -1,0 +1,44 @@
+# Viola Huang · 黄蕙
+
+中英双语、单页长滚动的个人网站原型。使用 Next.js App Router、React、TypeScript 和 Tailwind CSS。交互使用 CSS、IntersectionObserver 和浏览器原生事件，偏好设置保存在浏览器本地。
+
+## 本地运行
+
+使用 Node.js 20.9 或更新版本。本项目在 Node.js 24 上验证。
+
+```sh
+npm ci
+npm run dev
+```
+
+访问 [localhost:3000](http://localhost:3000)。生产环境检查和运行命令如下。
+
+```sh
+npm run typecheck
+npm run build
+npm start
+```
+
+## 编辑
+
+- [app/content.ts](app/content.ts) 集中管理文案、数据、图片路径及链接。使用 `pair("中文", "English")` 维护双语内容。首屏标题在 `hero.lines` 中按行排列。换文案后请检查最窄手机屏幕的行宽。
+- [app/globals.css](app/globals.css) 的 `:root` 定义默认色、字体与间距，`:root[data-theme="light"]` 定义浅色覆盖。首屏标志的高光已经渲染在 [v.webp](public/images/v.webp) 中，修改 CSS 变量只影响界面，修改标志本身需要替换图像。
+- [app/page.tsx](app/page.tsx) 组织页面结构与联系表单。[app/controls.tsx](app/controls.tsx) 管理样式菜单、时钟、案例标签、章节提示、光标和进度线。
+- 所有图片放在 [public/images](public/images)。可以直接覆盖同名 WebP 文件，也可以用新文件名并在内容文件中填写以 `/images/` 开头的路径。手机上案例图会从中心裁切，请把主体放在中央。
+- [app/fonts](app/fonts) 内含从 Noto Serif SC Regular 提取的当前文案字形和 OFL 许可。新增文字会自动回退到本地打包的完整简体字体。
+
+## 上线前待补清单
+
+以下字段都在 [app/content.ts](app/content.ts)。`pending` 统一表示 TODO，请逐项替换字段的值，保留 `pending` 常量。
+
+| 内容 | 字段 | 需要提供的资料 |
+| --- | --- | --- |
+| 收件地址 | `profile.email` | 可公开的邮箱。填入后表单会通过 mailto 打开访客的邮件客户端，仍需访客确认发送。当前仅在页面预览草稿。 |
+| 数据条 | `metrics[].label / value` | 已交付项目数、工作流每月节省工时、团队持续使用率。指标名称为建议，请核对统计周期、样本和口径。 |
+| 两个案例 | `cases[].title / category / client / problem / role / delivery / metric / result` | 真实项目名、客户公开名或经批准的匿名描述、问题、本人职责、交付物、指标及结果。现有内容仅演示结构。 |
+| 案例图 | `cases[].image / alt / concept` | 替换 `flow.webp` 和 `print.webp`，建议宽高比约 2:1。同步更新双语图片说明。仅在内容和图片均获得确认后，将对应的 `concept` 改为 `false`。 |
+| 实验墙 | `experiments[].title / tag / hypothesis / image / url` | 三项真实实验及假设、作品链接和封面。占位文件为 `signal.webp`、`letter.webp`、`form.webp`。缺链接时不会生成空跳转。 |
+| 个人资料 | `profile.pastEmployer / portrait / bio / status` | 可公开的前雇主、近方形肖像、经历补充及可合作状态确认。肖像路径未填时显示 VH。 |
+| 背书 | `credentials[].detail` 和 `credentials[2].logo` | 演讲名称、过往经历、合作方名称与获授权的标识文件。填入 logo 后，双语名称用作图片替代文本。 |
+
+仓库是公开的。请只提交可以公开展示的客户素材与联系方式。
