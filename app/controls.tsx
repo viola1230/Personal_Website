@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { cases, Lang, ui } from "./content";
+import { cases, Copy, Lang, ui } from "./content";
 
 export function Arrow({ angle = 0 }: { angle?: number }) {
   return (
@@ -32,18 +32,16 @@ export function Clock() {
 }
 
 const themes = ["dark", "light"] as const;
-const fonts = ["serif", "mix", "sans"] as const;
-
 export function StylePicker({ lang }: { lang: Lang }) {
   const [theme, setTheme] = useState("dark");
-  const [font, setFont] = useState("mix");
+
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const { theme, font } = document.documentElement.dataset;
+    const { theme } = document.documentElement.dataset;
     if (theme) setTheme(theme);
-    if (font) setFont(font);
+
     function close(event: Event) {
       if (!box.current?.contains(event.target as Node)) setOpen(false);
     }
@@ -62,46 +60,24 @@ export function StylePicker({ lang }: { lang: Lang }) {
       document.removeEventListener("keydown", escape);
     };
   }, []);
-  function select(key: "theme" | "font", value: string) {
-    document.documentElement.dataset[key] = value;
-    if (key === "theme") setTheme(value);
-    else setFont(value);
+  function select(value: string) {
+    document.documentElement.dataset.theme = value;
+    setTheme(value);
+    setOpen(false);
+    toggle.current?.focus({ preventScroll: true });
     try {
-      localStorage.setItem(key, value);
+      localStorage.setItem("theme", value);
     } catch {}
   }
   return (
     <div className="style-picker" ref={box}>
       {open && (
         <div id="preferences" className="settings">
-          <div className="flex items-center justify-between">
-            <span>{ui.style[lang]}</span>
-            <button
-              aria-label={ui.close[lang]}
-              onClick={() => {
-                setOpen(false);
-                toggle.current?.focus();
-              }}
-            >
-              ×
+          {themes.map((value) => (
+            <button key={value} aria-pressed={theme === value} onClick={() => select(value)}>
+              {ui[value][lang]}
             </button>
-          </div>
-          <fieldset>
-            <legend>{ui.color[lang]}</legend>
-            {themes.map((value) => (
-              <button key={value} aria-pressed={theme === value} onClick={() => select("theme", value)}>
-                {ui[value][lang]}
-              </button>
-            ))}
-          </fieldset>
-          <fieldset>
-            <legend>{ui.font[lang]}</legend>
-            {fonts.map((value) => (
-              <button key={value} aria-pressed={font === value} onClick={() => select("font", value)}>
-                {ui[value][lang]}
-              </button>
-            ))}
-          </fieldset>
+          ))}
         </div>
       )}
       <button
@@ -123,88 +99,75 @@ export function number(value: number) {
   return String(value).padStart(2, "0");
 }
 
-export function CaseStack({ lang, mobileIndex }: { lang: Lang; mobileIndex?: number }) {
-  const [current, setCurrent] = useState(0);
-  const index = mobileIndex ?? current;
+export function ScrollTools({ lang, chapters }: { lang: Lang; chapters: Copy[] }) {
+  const [chapter, setChapter] = useState(0);
+  const [active, setActive] = useState<number | null>(null);
   useEffect(() => {
-    if (mobileIndex !== undefined) return;
-    const sections = Array.from(document.querySelectorAll<HTMLElement>(".project"));
-    const update = () => {
-      const visible = sections.filter(
-        (el) => el.getBoundingClientRect().top < window.innerHeight * 0.78,
+    const sections = Array.from(document.querySelectorAll("main > section, footer"));
+    const work = document.getElementById("work")!;
+    const header = document.querySelector("header")!;
+    const projects = Array.from(work.querySelectorAll("article"));
+    const footer = document.querySelector("footer")!;
+    function update() {
+      const y = header.offsetHeight;
+      const boundary = Math.max(y + 40, innerHeight * 0.43);
+      const bounds = work.getBoundingClientRect();
+      const current = sections.filter((el) => el.getBoundingClientRect().top <= boundary).length - 1;
+      setChapter(Math.max(0, current));
+      // The desktop stack follows the lower edge of the case section as it leaves.
+      const desktop = innerWidth > 900;
+      const offset = desktop ? Math.max(0, innerHeight - bounds.bottom) : 0;
+      document.documentElement.style.setProperty("--stack-offset", offset + "px");
+      setActive(
+        bounds.top <= boundary && bounds.bottom > (desktop ? y + 190 : boundary)
+          ? Math.max(0, projects.filter((el) => el.getBoundingClientRect().top <= boundary).length - 1)
+          : null,
       );
-      setCurrent(Math.max(0, visible.length - 1));
-    };
+      document.documentElement.classList.toggle("at-footer", footer.getBoundingClientRect().top <= y);
+    }
+    const resize = new ResizeObserver(update);
+    resize.observe(document.body);
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
+      resize.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [mobileIndex]);
-  const item = cases[index];
-  const next = (index + 1) % cases.length;
-  return (
-    <div className={mobileIndex === undefined ? "case-stack desktop-stack" : "case-stack mobile-stack"}>
-      <a href={"#case-" + next} aria-label={ui.next[lang] + " · " + cases[next].title[lang]}>
-        <div key={index} className="stack-inner">
-          <span className="index">{number(index + 1)}</span>
-          <span>
-            <strong>{item.title[lang]}</strong>
-            <small>{item.category[lang]}</small>
-          </span>
-          <Arrow angle={next > index ? 90 : -90} />
-        </div>
-      </a>
-    </div>
-  );
-}
-
-const chapters = [
-  ui.intro,
-  ui.evidence,
-  ui.work,
-  ui.method,
-  ui.lab,
-  ui.skills,
-  ui.about,
-  ui.collaborate,
-];
-
-export function ChapterBar({ lang }: { lang: Lang }) {
-  const [current, setCurrent] = useState(0);
-  useEffect(() => {
-    const sections = Array.from(document.querySelectorAll("main > section, footer"));
-    const update = () => {
-      const active = sections.filter((el) => el.getBoundingClientRect().top < innerHeight * 0.5);
-      setCurrent(Math.max(0, active.length - 1));
-    };
-    const viewport = matchMedia("(max-width: 900px)");
-    function listen() {
-      if (viewport.matches) {
-        update();
-        window.addEventListener("scroll", update, { passive: true });
-      } else window.removeEventListener("scroll", update);
-    }
-    listen();
-    viewport.addEventListener("change", listen);
-    return () => {
-      window.removeEventListener("scroll", update);
-      viewport.removeEventListener("change", listen);
-    };
   }, []);
   return (
-    <div className="chapter-bar" aria-hidden="true">
-      <span className="kicker">
-        {number(current)} / {number(chapters.length - 1)}
-      </span>
-      {chapters[current][lang]}
-    </div>
+    <>
+      <div className="chapter-bar" aria-hidden="true">
+        {active === null && (
+          <>
+            <span className="kicker">
+              {number(chapter)} / {number(chapters.length - 1)}
+            </span>
+            {chapters[chapter][lang]}
+          </>
+        )}
+      </div>
+      {active !== null && (
+        <nav className="case-stack" aria-label={ui.work[lang]}>
+          {cases.map((item, index) => (
+            <a
+              key={index}
+              href={"#case-" + number(index + 1)}
+              aria-current={active === index ? "location" : undefined}
+              aria-label={number(index + 1) + " " + item.title[lang]}
+            >
+              <span>{number(index + 1)}</span>
+              <strong>{item.title[lang]}</strong>
+            </a>
+          ))}
+        </nav>
+      )}
+    </>
   );
 }
 
-export function Effects({ lang }: { lang: Lang }) {
+export function Effects() {
   const cursor = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -213,6 +176,7 @@ export function Effects({ lang }: { lang: Lang }) {
       const proportion = scrollY / Math.max(1, root.scrollHeight - innerHeight);
       progress.current!.style.transform = "scaleX(" + Math.min(1, Math.max(0, proportion)) + ")";
       root.classList.toggle("scrolled", scrollY > 25);
+      if (scrollY > 25) root.classList.add("intro-seen");
     }
     const size = new ResizeObserver(update);
     size.observe(document.body);
@@ -234,11 +198,10 @@ export function Effects({ lang }: { lang: Lang }) {
     function move(e: PointerEvent) {
       if (!pointer.matches || e.pointerType !== "mouse" || navigator.maxTouchPoints) return hide();
       const target = e.target as Element;
-      if (target.closest("input,textarea")) return hide();
+      if (target.closest("input,textarea,a,button,label")) return hide();
       root.classList.add("custom-cursor");
       const dot = cursor.current!;
       dot.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
-      dot.classList.toggle("magnify", !!target.closest("a,button"));
     }
     pointer.addEventListener("change", hide);
     document.addEventListener("pointermove", move);
@@ -258,9 +221,7 @@ export function Effects({ lang }: { lang: Lang }) {
   return (
     <>
       <div className="progress" ref={progress} aria-hidden="true" />
-      <div className="cursor" ref={cursor} aria-hidden="true">
-        <span>{ui.view[lang]}</span>
-      </div>
+      <div className="cursor" ref={cursor} aria-hidden="true" />
     </>
   );
 }

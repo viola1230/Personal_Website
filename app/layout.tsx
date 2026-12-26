@@ -17,7 +17,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `try {
           const root = document.documentElement;
           root.dataset.theme = localStorage.getItem("theme") || "dark";
-          root.dataset.font = localStorage.getItem("font") || "mix";
         } catch {}`,
           }}
         />

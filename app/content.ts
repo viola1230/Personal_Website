@@ -9,6 +9,11 @@ export const profile = {
   chineseName: "黄蕙",
   location: pair("上海", "Shanghai"),
   email: pending as string,
+  social: { name: "GitHub", href: "https://github.com/viola1230" },
+  response: pair(pending, pending),
+  services: pair("AI 交付与品牌项目", "AI delivery & branding"),
+  availability: pair("档期面议", "Dates on request"),
+  workMode: pair("上海 / 远程", "Shanghai / Remote"),
   pastEmployer: pending as string,
   portrait: pending as string,
   status: pair("开放合作", "Open for collaborations"),
@@ -28,8 +33,12 @@ export const profile = {
 
 export const hero = {
   lines: {
-    zh: ["把产品与营销判断，", "做成能落地的", "AI 交付。"],
-    en: ["I bring product and", "marketing judgment", "to applied AI."],
+    zh: ["把产品与营销判断，", "做成能落地的 AI 交付。"],
+    en: ["I bring product and marketing", "judgment to applied AI."],
+  },
+  compact: {
+    zh: ["把产品与", "营销判断，做成", "能落地的 AI 交付。"],
+    en: ["I bring product", "and marketing judgment", "to applied AI."],
   },
   intro: pair(
     "从大厂产品经理到 AI / FDE。过去，我在用户、业务与工程之间定义问题。现在，我亲手搭建 AI 工作流，对交付结果负责。",
@@ -48,9 +57,11 @@ export const cases = [
     concept: true,
     title: pair("从访谈到产品决策", "From interviews to decisions"),
     category: pair("AI 工作流", "AI workflows"),
-    client: pending,
+    clientType: pair(pending, pending),
+    year: pending,
+    source: pending,
     image: "/images/flow.webp",
-    alt: pair("蓝色空间内层叠的透明玻璃板", "Stacked glass sheets against cobalt blue"),
+    alt: pair("层叠的透明玻璃板", "Stacked glass sheets in grayscale"),
     problem: pair(
       "访谈记录散落各处，产品团队如何在评审时迅速找到支持某个判断的原话？",
       "When interview notes are scattered, how can a product team quickly find the quotes behind a decision?",
@@ -64,15 +75,17 @@ export const cases = [
       "Design a traceable workflow. AI groups themes and links the source material. A researcher checks the context and decides what goes into the review.",
     ),
     metric: pair("证据查找耗时变化", "Change in time to find evidence"),
-    result: pending,
+    result: pair(pending, pending),
   },
   {
     concept: true,
     title: pair("同一个品牌，三种语言", "One voice across three languages"),
     category: pair("品牌与内容", "Brand & content"),
-    client: pending,
+    clientType: pair(pending, pending),
+    year: pending,
+    source: pending,
     image: "/images/print.webp",
-    alt: pair("橙红色背景上的两本品牌手册模型", "Two prototype brand books on a vermilion surface"),
+    alt: pair("两本品牌手册的黑白模型", "Two monochrome brand book mockups"),
     problem: pair(
       "同一句产品承诺，翻译后意思准确，读起来却不像同一个品牌。如何让本地编辑保留判断空间？",
       "Accurate translations of a product promise can still sound like different brands. How can local editors keep room for judgment?",
@@ -86,7 +99,7 @@ export const cases = [
       "Draft a Chinese, English and Japanese voice guide, examples and a review process. AI flags inconsistent terms. Editors make the cultural and tonal calls.",
     ),
     metric: pair("单篇平均修改轮次变化", "Change in review rounds per piece"),
-    result: pending,
+    result: pair(pending, pending),
   },
 ];
 
@@ -126,6 +139,7 @@ export const experiments = [
     title: pair("访谈信号筛选器", "Interview signals"),
     tag: pair("AI 原型", "AI demo"),
     image: "/images/signal.webp",
+    tested: false,
     url: pending as string,
     hypothesis: pair(
       "如果每条摘要都能跳回原话，产品经理能否更快判断一条需求是否值得跟进？",
@@ -136,6 +150,7 @@ export const experiments = [
     title: pair("一份简报，多种开场", "One brief, many openings"),
     tag: pair("内容实验", "Marketing"),
     image: "/images/letter.webp",
+    tested: false,
     url: pending as string,
     hypothesis: pair(
       "保持产品卖点不变，只改写开场场景，能否让更多目标读者继续阅读？",
@@ -146,6 +161,7 @@ export const experiments = [
     title: pair("跨语言的品牌语气", "Voice across languages"),
     tag: pair("品牌研究", "Brand"),
     image: "/images/form.webp",
+    tested: false,
     url: pending as string,
     hypothesis: pair(
       "用成对的正反例说明品牌语气，能否减少不同语言编辑之间的审稿分歧？",
@@ -175,10 +191,18 @@ export const capabilities = [
   },
 ];
 
-export const credentials = [
-  { label: pair("演讲", "Speaking"), detail: pair(pending, pending) },
-  { label: pair("过往经历", "Experience"), detail: pair(pending, pending) },
-  { label: pair("合作方", "Partners"), detail: pair(pending, pending), logo: pending as string },
+export const testimonials: {
+  quote: Copy;
+  name: Copy;
+  role: Copy;
+  source: Copy;
+  url?: string;
+}[] = [];
+
+export const navLinks = [
+  { id: "work", label: pair("案例", "Work") },
+  { id: "method", label: pair("方法", "Method") },
+  { id: "about", label: pair("关于", "About") },
 ];
 
 export const offers = [
@@ -210,9 +234,9 @@ export const ui = {
   home: pair("回到首页", "Home"),
   contact: pair("联系我", "Contact"),
   toggle: pair("切换至英文", "Switch to Chinese"),
-  view: pair("打开", "View"),
+  view: pair("查看", "View"),
   explore: pair("查看代表案例", "View selected work"),
-  scroll: pair("向下滚动", "Scroll down"),
+  quotes: pair("合作评价", "Testimonials"),
   evidence: pair("交付数据", "Outcomes"),
   work: pair("代表案例", "Selected work"),
   method: pair("我如何工作", "How I work"),
@@ -224,29 +248,31 @@ export const ui = {
   role: pair("我的角色", "My role"),
   delivery: pair("交付物", "Deliverable"),
   outcome: pair("指标", "Metric"),
-  client: pair("客户", "Client"),
+  target: pair("拟验证指标", "Proposed metric"),
+  source: pair("查看依据", "View source"),
+  concept: pair("概念案例", "Concept case"),
+  proposal: pair("实验设想", "Experiment idea"),
   previous: pair("曾任职于", "Previously at"),
-  mock: pair("概念示意 · 待替换", "Concept · Placeholder"),
-  portrait: pair("肖像待补充", "Portrait pending"),
-  next: pair("切换案例", "Switch case"),
   style: pair("样式", "Style"),
-  color: pair("主题", "Theme"),
-  font: pair("字体", "Typeface"),
   dark: pair("深色", "Dark"),
   light: pair("浅色", "Light"),
-  serif: pair("衬线", "Serif"),
-  mix: pair("混合", "Mix"),
-  sans: pair("无衬线", "Sans"),
   write: pair("写给 Viola", "Write to Viola"),
-  placeholder: pair("用一句话说说你想做什么", "What would you like to work on?"),
+  sender: pair("姓名", "Name"),
+  contactInfo: pair("联系方式", "Contact details"),
+  emailOrPhone: pair("邮箱或电话", "Email or phone"),
+  message: pair("项目介绍", "Project brief"),
+  placeholder: pair(
+    "你想解决什么问题？欢迎写下项目背景和计划。",
+    "What problem would you like to solve? Share your context and plans.",
+  ),
   send: pair("发送", "Send"),
   subject: pair("合作意向", "Collaboration inquiry"),
-  preview: pair("原型预览 · 收件邮箱待补充", "Prototype · Recipient email pending"),
-  draft: pair(
-    "已生成草稿，尚未发送。收件邮箱配置后即可打开邮件应用。",
-    "Draft ready, not sent. The mail app will open once a recipient is configured.",
+  unavailable: pair(
+    "收件邮箱尚未设置，暂时无法发送。",
+    "Sending is disabled until a recipient email is configured.",
   ),
-  mail: pair("将在邮件应用中打开草稿", "Opens a draft in your email app"),
+  response: pair("预计回复时间", "Expected reply"),
+  unconfirmed: pair("待确认", "To be confirmed"),
+  mail: pair("将在邮件应用中打开草稿，请确认后发送。", "Review and send the draft in your email app."),
   top: pair("回到顶部", "Back to top"),
-  close: pair("关闭", "Close"),
 };

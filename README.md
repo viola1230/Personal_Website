@@ -21,8 +21,8 @@ npm start
 
 ## 编辑
 
-- [app/content.ts](app/content.ts) 集中管理文案、数据、图片路径及链接。使用 `pair("中文", "English")` 维护双语内容。首屏标题在 `hero.lines` 中按行排列。换文案后请检查最窄手机屏幕的行宽。
-- [app/globals.css](app/globals.css) 的 `:root` 定义默认色、字体与间距，`:root[data-theme="light"]` 定义浅色覆盖。首屏标志的高光已经渲染在 [v.webp](public/images/v.webp) 中，修改 CSS 变量只影响界面，修改标志本身需要替换图像。
+- [app/content.ts](app/content.ts) 集中管理文案、数据、图片路径及链接。使用 `pair("中文", "English")` 维护双语内容。首屏标题在 `hero.lines`（桌面和平板）及 `hero.compact`（手机）中按行排列。换文案后请检查最窄手机屏幕的行宽。
+- [app/globals.css](app/globals.css) 的 `:root` 定义默认色、字体与间距，`:root[data-theme="light"]` 定义浅色覆盖。首屏的 V 形标志由 [Monogram](app/page.tsx) 内联绘制，使用 CSS 强调色变量。案例和实验图片统一应用灰阶滤镜。
 - [app/page.tsx](app/page.tsx) 组织页面结构与联系表单。[app/controls.tsx](app/controls.tsx) 管理样式菜单、时钟、案例标签、章节提示、光标和进度线。
 - 所有图片放在 [public/images](public/images)。可以直接覆盖同名 WebP 文件，也可以用新文件名并在内容文件中填写以 `/images/` 开头的路径。手机上案例图会从中心裁切，请把主体放在中央。
 - [app/fonts](app/fonts) 内含从 Noto Serif SC Regular 提取的当前文案字形和 OFL 许可。新增文字会自动回退到本地打包的完整简体字体。
@@ -33,12 +33,13 @@ npm start
 
 | 内容 | 字段 | 需要提供的资料 |
 | --- | --- | --- |
-| 收件地址 | `profile.email` | 可公开的邮箱。填入后表单会通过 mailto 打开访客的邮件客户端，仍需访客确认发送。当前仅在页面预览草稿。 |
-| 数据条 | `metrics[].label / value` | 已交付项目数、工作流每月节省工时、团队持续使用率。指标名称为建议，请核对统计周期、样本和口径。 |
-| 两个案例 | `cases[].title / category / client / problem / role / delivery / metric / result` | 真实项目名、客户公开名或经批准的匿名描述、问题、本人职责、交付物、指标及结果。现有内容仅演示结构。 |
+| 收件地址 | `profile.email` | 可公开的邮箱。填入后表单会通过 mailto 打开访客的邮件客户端，仍需访客确认发送。未配置时禁用发送，并在表单下方解释原因。 |
+| 社交与回复 | `profile.social / response / availability / workMode` | 默认链接指向仓库所有者的 GitHub 主页。请补充双语回复时间，并核对档期和远程合作方式。 |
+| 数据条 | `metrics[].label / value` | 已交付项目数、工作流每月节省工时、团队持续使用率。指标名称为建议，请核对统计周期、样本和口径。没有已填数值时整段隐藏。 |
+| 两个案例 | `cases[].title / category / clientType / year / problem / role / delivery / metric / result / source` | 真实项目名、客户类型、年份、问题、本人职责、交付物、指标、已核实结果及来源链接。信息不全时保留概念标签。 |
 | 案例图 | `cases[].image / alt / concept` | 替换 `flow.webp` 和 `print.webp`，建议宽高比约 2:1。同步更新双语图片说明。仅在内容和图片均获得确认后，将对应的 `concept` 改为 `false`。 |
-| 实验墙 | `experiments[].title / tag / hypothesis / image / url` | 三项真实实验及假设、作品链接和封面。占位文件为 `signal.webp`、`letter.webp`、`form.webp`。缺链接时不会生成空跳转。 |
-| 个人资料 | `profile.pastEmployer / portrait / bio / status` | 可公开的前雇主、近方形肖像、经历补充及可合作状态确认。肖像路径未填时显示 VH。 |
-| 背书 | `credentials[].detail` 和 `credentials[2].logo` | 演讲名称、过往经历、合作方名称与获授权的标识文件。填入 logo 后，双语名称用作图片替代文本。 |
+| 实验墙 | `experiments[].title / tag / hypothesis / image / url / tested` | 三项真实实验及假设、作品链接和封面。占位文件为 `signal.webp`、`letter.webp`、`form.webp`。缺链接时不会生成空跳转。实验运行后才将 `tested` 设为 `true`。 |
+| 个人资料 | `profile.pastEmployer / portrait / bio / status` | 可公开的前雇主、近方形肖像、经历补充及可合作状态确认。肖像和前雇主未填时自动隐藏。 |
+| 背书 | `testimonials[].quote / name / role / source / url` | 每条需有双语引言、姓名、职务或机构和出处，可另附来源链接。没有完整记录时隐藏整个板块。 |
 
 仓库是公开的。请只提交可以公开展示的客户素材与联系方式。
