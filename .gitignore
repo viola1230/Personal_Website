@@ -1,7 +1,15 @@
-.next/
 node_modules/
-out/
+.next/
+dist/
 *.tsbuildinfo
 next-env.d.ts
 .env*
 .DS_Store
+/web/*
+!/web/wp-content/
+/web/wp-content/*
+!/web/wp-content/themes/
+/web/wp-content/themes/*
+!/web/wp-content/themes/viola/
+/src/generated.css
+/snapshot/

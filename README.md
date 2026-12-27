@@ -1,51 +1,73 @@
 # Viola Huang · 黄蕙
 
-中英双语、单页长滚动的个人网站原型。使用 Next.js App Router、React、TypeScript 和 Tailwind CSS。交互使用 CSS、IntersectionObserver 和浏览器原生事件，偏好设置保存在浏览器本地。
+这是一个 WordPress 经典主题和一份由同一套模板生成的单页静态站。默认黑紫配色，支持中英文、明暗模式、键盘操作和减少动态效果。首屏使用 WebGL 2 和 GSAP，第二屏用 GSAP 编排协作光标。站内没有外部 AI 服务调用。
 
-## 本地运行
+## 查看静态版
 
-使用 Node.js 20.9 或更新版本。本项目在 Node.js 24 上验证。
+克隆仓库后打开根目录的 [index.html](index.html)，请保留同级的 web 目录。也可以用静态服务器仅提供 dist 目录。需要把网站单独发给别人时，构建后取 dist/viola.html 即可，字体、脚本、图片和两段视频都已嵌入。
+
+在装有 Node.js 22+、npm 和 PHP 8.2+ CLI 的环境中运行以下命令。
 
 ```sh
 npm ci
-npm run dev
+npm run build
+npm test
+npm run preview
 ```
 
-访问 [localhost:3000](http://localhost:3000)。生产环境检查和运行命令如下。
+预览地址为 [localhost:3100](http://127.0.0.1:3100/)。使用 [网格检查模式](http://127.0.0.1:3100/?grid=1) 叠加真实的页面栏线。开发时可使用 `npm run dev` 监听模板、内容与前端源文件，构建后刷新浏览器。
+
+## DDEV 本地开发
+
+使用 Docker 和 DDEV，项目配置在 [.ddev/config.yaml](.ddev/config.yaml)。项目名为 viola，文档根目录为 web，PHP 8.4，MariaDB 11.8，Node 24。请在仓库根目录执行。
 
 ```sh
-npm run typecheck
-npm run build
-npm start
+ddev start
+ddev viola-install
+ddev launch
+ddev launch /wp-admin/
 ```
 
-## 编辑
+初次安装时按提示输入本地管理员名称和邮箱，保存 WP-CLI 输出的随机密码。安装命令仅初始化新站点。如果已有 WordPress，安装命令保留原有数据与主题，可在后台「外观 → 主题」中启用 Viola Portfolio。仓库已包含构建好的主题资源。修改样式和脚本时可在容器中构建。
 
-- [app/content.ts](app/content.ts) 集中管理文案、数据、图片路径及链接。使用 `pair("中文", "English")` 维护双语内容。首屏定位句在 `hero.tagline`，职业介绍在 `hero.intro`。换文案后请检查最窄手机屏幕的行宽。
-- [app/globals.css](app/globals.css) 的 `:root` 定义默认色、字体与间距，`:root[data-theme="light"]` 定义浅色覆盖。首屏的 VIOLA 字形由 [ViolaWave](app/ViolaWave.tsx) 在 Canvas 上绘制，颜色取自 `--accent-purple`。移动指针、触摸拖动或按住字形可改变波动。系统开启减少动态效果时默认暂停。案例和实验图片统一应用灰阶滤镜。
-- [app/page.tsx](app/page.tsx) 组织页面结构与联系表单。[app/controls.tsx](app/controls.tsx) 管理样式菜单、时钟、案例标签、章节提示、光标和进度线。
-- 所有图片放在 [public/images](public/images)。可以直接覆盖同名 WebP 文件，也可以用新文件名并在内容文件中填写以 `/images/` 开头的路径。手机上案例图会从中心裁切，请把主体放在中央。
-- [app/fonts](app/fonts) 内含从 Noto Serif SC Regular 提取的当前文案字形和 OFL 许可。新增文字会自动回退到本地打包的完整简体字体。
+```sh
+ddev exec -d /var/www/html npm ci
+ddev exec -d /var/www/html npm run build
+ddev exec -d /var/www/html npm test
+```
 
-## 第二屏协作动画
+本地地址由 `ddev describe` 显示。WordPress 核心、配置、上传目录、数据库与本地凭据不进入 Git。换电脑前可用 `ddev export-db` 和媒体备份迁移自己的数据。
 
-- [app/choreography.ts](app/choreography.ts) 配置角色名、颜色、手机参与者、时间和路径。`path` 的每个节点依次指定时间（毫秒）、目标锚点、可选的贝塞尔控制柄。锚点按元素的宽高比例定位，最后两个可选值是像素偏移。控制柄依次为起点与终点的相对偏移。
-- [app/Collaboration.tsx](app/Collaboration.tsx) 管理首次进入、快速滚动、减少动态效果、重播和视频暂停。[app/runChoreography.ts](app/runChoreography.ts) 在播放前测量排版，通过 Web Animations API 同步光标、选区和逐字输入。
-- [app/collaboration.css](app/collaboration.css) 沿用全站主题变量。[app/content.ts](app/content.ts) 的 `studio` 提供固定英文宣言、双语控件说明与媒体路径。替换 [public/films](public/films) 中同名的静音 MP4 和 WebP 封面即可更新两段循环影像。
+## 编辑网站
 
-## 上线前待补清单
+后台左侧「作品集内容」提供 12 个分区，需要主题编辑权限。每次保存当前分区。案例、方法、实验、能力、背书和合作列表可增删、排序。图片、肖像、视频和封面支持 WordPress 媒体库选择。网站使用主题的 front-page.php 展示首页，普通文章、其他页面由 index.php 和 WordPress 编辑器提供。
 
-以下字段都在 [app/content.ts](app/content.ts)。`pending` 统一表示 TODO，请逐项替换字段的值，保留 `pending` 常量。
+| 分区 | 维护项 |
+| --- | --- |
+| 身份与联系 | 姓名、所在地、时区、状态、关于、肖像、社交链接、邮箱、预计回复时间 |
+| 首屏 | 字标、定位句、职业介绍与动效提示。VIOLA 使用定制轮廓，改名后使用动态文字 |
+| 协作动画 | 英文宣言按短语逐段编辑，协作者名称、重播文字、两组视频和封面均可替换 |
+| 量化证据、背书 | 数值为空时隐藏。引言、姓名、职务和出处的两种语言齐备才展示背书 |
+| 案例 | 标题、分类、问题、角色、交付、指标、配图。真实案例需要关闭概念标记，并填写客户类型、年份、双语结果和出处网址 |
+| 方法、实验、能力、合作 | 操作原则、假设、项目链接、测试状态、服务清单和合作形式 |
+| 导航、界面文字 | 导航目标和文字、章节标题、控件文案、表单提示、无障碍说明 |
 
-| 内容 | 字段 | 需要提供的资料 |
-| --- | --- | --- |
-| 收件地址 | `profile.email` | 可公开的邮箱。填入后表单会通过 mailto 打开访客的邮件客户端，仍需访客确认发送。未配置时禁用发送，并在表单下方解释原因。 |
-| 社交与回复 | `profile.social / response / availability / workMode` | 默认链接指向仓库所有者的 GitHub 主页。请补充双语回复时间，并核对档期和远程合作方式。 |
-| 数据条 | `metrics[].label / value` | 已交付项目数、工作流每月节省工时、团队持续使用率。指标名称为建议，请核对统计周期、样本和口径。没有已填数值时整段隐藏。 |
-| 两个案例 | `cases[].title / category / clientType / year / problem / role / delivery / metric / result / source` | 真实项目名、客户类型、年份、问题、本人职责、交付物、指标、已核实结果及来源链接。信息不全时保留概念标签。 |
-| 案例图 | `cases[].image / alt / concept` | 替换 `flow.webp` 和 `print.webp`，建议宽高比约 2:1。同步更新双语图片说明。仅在内容和图片均获得确认后，将对应的 `concept` 改为 `false`。 |
-| 实验墙 | `experiments[].title / tag / hypothesis / image / url / tested` | 三项真实实验及假设、作品链接和封面。占位文件为 `signal.webp`、`letter.webp`、`form.webp`。缺链接时不会生成空跳转。实验运行后才将 `tested` 设为 `true`。 |
-| 个人资料 | `profile.pastEmployer / portrait / bio / status` | 可公开的前雇主、近方形肖像、经历补充及可合作状态确认。肖像和前雇主未填时自动隐藏。 |
-| 背书 | `testimonials[].quote / name / role / source / url` | 每条需有双语引言、姓名、职务或机构和出处，可另附来源链接。没有完整记录时隐藏整个板块。 |
+已有 GitHub 链接。收件邮箱未提供时发送按钮禁用。填入有效邮箱后通过 mailto 打开访客邮件客户端，访客确认后发出。实际数字、客户、背书、头像和预计回复时间都需要本人提供。两组案例及三个实验仍按概念与设想标示。
 
-仓库是公开的。请只提交可以公开展示的客户素材与联系方式。
+## 导出当前后台内容
+
+启用主题并保存修改后运行 `ddev viola-export`。它读取当前 WordPress 选项，将引用的本地上传文件复制到 snapshot/assets，输出 snapshot/index.html 和 snapshot/viola.html。站外媒体仍需联网。该目录不进入版本库。发布快照时只分发最新的单文件，或检查并移除历史媒体后再分发目录。
+
+`npm run build` 读取 [主题默认内容](web/wp-content/themes/viola/data/content.json)，更新仓库首页和 dist。WP 后台的覆盖值只存数据库，构建不会覆盖后台数据。修改一组默认内容后，已在后台保存过的同组内容仍以后台为准。
+
+## 代码入口
+
+- [设计与交互规范](DESIGN.md) 和 [设计令牌](src/tokens.json)
+- [主题目录](web/wp-content/themes/viola) 的 style.css 存放主题元信息，functions.php 注册资源，inc 负责数据、转义和编辑界面，template-parts 负责分区渲染
+- [Tailwind 入口](src/site.css)、[站点交互](src/site.ts)、[字标](src/wave.ts)、[协作编排](src/choreography.ts)
+- [构建](scripts/build.mjs) 生成 Tailwind 变量、主题 theme.json 和 JS/CSS。直接修改编译产物会在下一次构建时被覆盖
+- [导出器](scripts/export.php) 与 [单文件打包](scripts/portable.mjs)
+
+## 回归检查
+
+`npm test` 检查模板语法、页面锚点、资源路径、离线文件和设计令牌。在已配置 Python Playwright 和 Chromium 的环境中，可对启动后的站点执行 `python tests/viewport.py http://127.0.0.1:3100/`。如果使用系统 Chromium，可设置环境变量 CHROMIUM 指向其可执行文件。把参数换成 DDEV 的站点 URL 可以对同一组页面做检查。

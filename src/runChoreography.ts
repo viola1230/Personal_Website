@@ -1,3 +1,5 @@
+import { gsap } from "gsap";
+import { motion } from "./tokens.json";
 import {
   agents,
   creation,
@@ -11,12 +13,12 @@ import {
   type Waypoint,
 } from "./choreography";
 
-type Beat = [number, Keyframe];
+type Beat = [number, gsap.TweenVars];
 type Point = [number, number];
-const move = (x: number, y: number) => `translate3d(${x}px,${y}px,0)`;
-const smooth = "cubic-bezier(.333333,0,.666667,1)";
-const ease = "cubic-bezier(.3,0,.2,1)";
-const crop = (right: number) => `inset(-6px ${right}% -6px -6px)`;
+const smooth = (t: number) => t * t * (3 - 2 * t);
+const ease = motion.ease;
+const crop = (right: number) =>
+  `inset(-${motion.maskBleed}px ${right}% -${motion.maskBleed}px -${motion.maskBleed}px)`;
 
 // Interpolate each gesture separately, with a soft stop at each waypoint.
 function trajectory(path: Waypoint[], locate: (a: Anchor) => Point) {
@@ -24,18 +26,18 @@ function trajectory(path: Waypoint[], locate: (a: Anchor) => Point) {
   const [start, origin] = path[0];
   let [x, y] = locate(origin);
   let time = start;
-  frames.push([time, { transform: move(x, y) }]);
+  frames.push([time, { x, y }]);
   for (const [end, target, curve] of path.slice(1)) {
     const [u, v] = locate(target);
     const [a, b, c, d] = curve ?? [(u - x) / 3, (v - y) / 3, (x - u) / 3, (y - v) / 3];
-    const count = Math.max(2, Math.ceil((end - time) / 24));
+    const count = Math.max(2, Math.ceil((end - time) / motion.agentSample));
     for (let j = 1; j <= count; j++) {
       const r = j / count,
         t = r * r * (3 - 2 * r),
         s = 1 - t;
       const px = s * s * s * x + 3 * s * s * t * (x + a) + 3 * s * t * t * (u + c) + t * t * t * u;
       const py = s * s * s * y + 3 * s * s * t * (y + b) + 3 * s * t * t * (v + d) + t * t * t * v;
-      frames.push([time + r * (end - time), { transform: move(px, py) }]);
+      frames.push([time + r * (end - time), { x: px, y: py }]);
     }
     time = end;
     x = u;
@@ -61,15 +63,21 @@ export function runChoreography(
     return [rect.left - origin.left + rect.width * u + dx, rect.top - origin.top + rect.height * v + dy];
   };
   const duration = mobile ? timing.mobileDuration : timing.desktopDuration;
-  const animations: Animation[] = [];
-  const animate = (el: HTMLElement, beats: Beat[]) => {
-    const frames = beats.map(([time, frame]) => ({ ...frame, offset: time / timeline }));
-    frames.unshift({ ...frames[0], offset: 0 });
-    frames.push({ ...frames[frames.length - 1], offset: 1 });
-    const animation = el.animate(frames, { duration, fill: "both" });
-    animations.push(animation);
-    return animation;
-  };
+  const tl = gsap.timeline({ paused: true, defaults: { ease: "none" }, onComplete: complete });
+  const sec = (ms: number) => ms / 1000;
+  function animate(el: HTMLElement, beats: Beat[]) {
+    const remaining = beats.slice(1);
+    const [start, { easing, ...initial }] = beats[0];
+    tl.set(el, initial, 0);
+    let from = start,
+      curve = easing;
+    for (const [end, { easing: next, ...vars }] of remaining) {
+      if (vars.clipPath === "none") tl.set(el, vars, sec(end));
+      else tl.to(el, { ...vars, duration: sec(end - from), ease: curve || "none" }, sec(from));
+      from = end;
+      curve = next;
+    }
+  }
   const fade = (id: string, start: number, end: number) =>
     animate(part(id), [
       [start, { opacity: 0, easing: ease }],
@@ -79,9 +87,9 @@ export function runChoreography(
     const el = part(id);
     el.style.transformOrigin = backwards ? "right" : "left";
     animate(el, [
-      [from, { opacity: 1, transform: "scaleX(0)", easing: smooth }],
-      [to, { opacity: 1, transform: "scaleX(1)" }],
-      [clear - 65, { opacity: 1 }],
+      [from, { opacity: 1, scaleX: 0, easing: smooth }],
+      [to, { opacity: 1, scaleX: 1 }],
+      [clear - motion.selectionFade, { opacity: 1 }],
       [clear, { opacity: 0 }],
     ]);
   };
@@ -90,7 +98,7 @@ export function runChoreography(
     const el = part(agent.name);
     const path: Waypoint[] = [...agent.path];
     const [last, anchor] = path[path.length - 1];
-    const leave = Math.max(5000, last) + 300;
+    const leave = Math.max(motion.alignPause, last) + motion.hold;
     const finish = agent.exit[0];
     const cursorPoint = (a: Anchor): Point => {
       const [x, y] = locate(a);
@@ -103,7 +111,7 @@ export function runChoreography(
     animate(el, trajectory([...path, [leave, anchor], agent.exit], cursorPoint));
     animate(el, [
       [path[0][0], { opacity: 0 }],
-      [path[0][0] + 105, { opacity: 1 }],
+      [path[0][0] + motion.pointerFade, { opacity: 1 }],
       [leave + 70, { opacity: 1 }],
       [finish, { opacity: 0 }],
     ]);
@@ -122,18 +130,22 @@ export function runChoreography(
       [start, { opacity: 0 }],
       [start + 15, { opacity: 1 }],
       [end + 50, { opacity: 1 }],
-      [end + 80, { opacity: 0 }],
+      [end + motion.styleChange, { opacity: 0 }],
     ]);
     animate(part(target), [
-      [end - 80, { color: "var(--fg)" }],
-      [end + 80, { color: "var(--accent-purple)" }],
+      [end - motion.styleChange, { color: "var(--color-ink)" }],
+      [end + motion.styleChange, { color: "var(--color-accent)" }],
     ]);
   }
   animate(part("plain"), [
-    [strategy.changes[0].end - 80, { opacity: 1 }],
-    [strategy.changes[0].end + 80, { opacity: 0 }],
+    [strategy.changes[0].end - motion.styleChange, { opacity: 1 }],
+    [strategy.changes[0].end + motion.styleChange, { opacity: 0 }],
   ]);
-  fade("italic", strategy.changes[0].end - 80, strategy.changes[0].end + 80);
+  fade(
+    "italic",
+    strategy.changes[0].end - motion.styleChange,
+    strategy.changes[0].end + motion.styleChange,
+  );
 
   // Fly in with the director attached to the centre, then resize from the top left.
   const [left, top] = locate(direction.to);
@@ -153,8 +165,8 @@ export function runChoreography(
   animate(part("window"), travel);
   const zoom = 1 / direction.size;
   animate(part("film1"), [
-    [drag, { transform: `scale(${direction.size})`, easing: smooth }],
-    [release, { transform: "scale(1)" }],
+    [drag, { scale: direction.size, easing: smooth }],
+    [release, { scale: 1 }],
   ]);
   animate(part("handles"), [
     [drop - 130, { opacity: 0 }],
@@ -164,15 +176,15 @@ export function runChoreography(
   ]);
   for (const handle of part("handles").children) {
     animate(handle as HTMLElement, [
-      [drag, { transform: `scale(${zoom})` }],
-      [release, { transform: "scale(1)" }],
+      [drag, { scale: zoom }],
+      [release, { scale: 1 }],
     ]);
   }
   fade(creation.line, ...creation.reveal);
   fade(creation.window, ...creation.fade);
   animate(part(creation.window), [
-    [creation.fade[0], { transform: "scale(.65)", easing: ease }],
-    [creation.fade[1], { transform: "scale(1)" }],
+    [creation.fade[0], { scale: 0.65, easing: ease }],
+    [creation.fade[1], { scale: 1 }],
   ]);
   fade(editing.line, ...editing.reveal);
   select("editBox", ...editing.select, editing.erase);
@@ -194,9 +206,9 @@ export function runChoreography(
     const time = start + ((end - start) * i) / text.length;
     typing.push([
       time,
-      { clipPath: crop(i === 0 ? 105 : 100 - (width / wordWidth) * 100), easing: "steps(1,end)" },
+      { clipPath: crop(i === 0 ? 105 : 100 - (width / wordWidth) * 100), easing: "steps(1)" },
     ]);
-    caret.push([time, { transform: move(width, 0), easing: "steps(1,end)" }]);
+    caret.push([time, { x: width, easing: "steps(1)" }]);
   }
   animate(part("final"), typing);
   animate(part("typing"), caret);
@@ -207,24 +219,11 @@ export function runChoreography(
     [editing.clear, { opacity: 0 }],
   ]);
   animate(part(editing.highlight), [
-    [editing.type[0], { color: "var(--fg)" }],
-    [editing.type[1], { color: "var(--accent-purple)" }],
+    [editing.type[0], { color: "var(--color-ink)" }],
+    [editing.type[1], { color: "var(--color-accent)" }],
   ]);
 
-  // A shared document timeline keeps callbacks in sync even on a throttled tab.
-  const cue = new Animation(
-    new KeyframeEffect(null, [], (creation.play * duration) / timeline),
-    document.timeline,
-  );
-  cue.onfinish = preview;
-  cue.play();
-  animations[0].onfinish = complete;
-  return () => {
-    cue.onfinish = null;
-    cue.cancel();
-    for (const animation of animations) {
-      animation.onfinish = null;
-      animation.cancel();
-    }
-  };
+  tl.call(preview, [], sec(creation.play));
+  tl.timeScale(timeline / duration).play();
+  return () => tl.revert();
 }

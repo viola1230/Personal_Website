@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+## Description: Export the current WordPress portfolio as a static snapshot
+## Usage: viola-export
+set -euo pipefail
+cd /var/www/html
+php scripts/export.php --wordpress
+node scripts/portable.mjs --wordpress

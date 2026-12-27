@@ -1,0 +1,117 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "layout": {
+      "contentSize": "46rem",
+      "wideSize": "135rem"
+    },
+    "color": {
+      "custom": false,
+      "defaultPalette": false,
+      "palette": [
+        {
+          "slug": "canvas",
+          "name": "canvas",
+          "color": "#050505"
+        },
+        {
+          "slug": "ink",
+          "name": "ink",
+          "color": "#F5F5F2"
+        },
+        {
+          "slug": "body",
+          "name": "body",
+          "color": "#C9C9C6"
+        },
+        {
+          "slug": "muted",
+          "name": "muted",
+          "color": "#B2B2AF"
+        },
+        {
+          "slug": "faint",
+          "name": "faint",
+          "color": "#A5A5A2"
+        },
+        {
+          "slug": "rule",
+          "name": "rule",
+          "color": "#262626"
+        },
+        {
+          "slug": "end",
+          "name": "end",
+          "color": "#E5E5E3"
+        },
+        {
+          "slug": "end-ink",
+          "name": "end-ink",
+          "color": "#0A0A0A"
+        },
+        {
+          "slug": "end-muted",
+          "name": "end-muted",
+          "color": "#50504E"
+        },
+        {
+          "slug": "end-rule",
+          "name": "end-rule",
+          "color": "#BCBCB9"
+        },
+        {
+          "slug": "accent",
+          "name": "accent",
+          "color": "#7C1DFF"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "sans",
+          "name": "sans",
+          "fontFamily": "Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif"
+        },
+        {
+          "slug": "serif",
+          "name": "serif",
+          "fontFamily": "Times New Roman,Songti SC,Viola Song,Noto Serif SC,serif"
+        },
+        {
+          "slug": "display",
+          "name": "display",
+          "fontFamily": "Instrument Serif,Times New Roman,serif"
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "note",
+          "name": "note",
+          "size": "clamp(.8125rem,1.02vw,.9375rem)"
+        },
+        {
+          "slug": "read",
+          "name": "read",
+          "size": "clamp(1rem,1.18vw,1.3125rem)"
+        },
+        {
+          "slug": "sub",
+          "name": "sub",
+          "size": "clamp(1.45rem,2.2vw,2.85rem)"
+        },
+        {
+          "slug": "head",
+          "name": "head",
+          "size": "clamp(1.9rem,3.5vw,4.5rem)"
+        },
+        {
+          "slug": "title",
+          "name": "title",
+          "size": "clamp(2.95rem,6vw,7.75rem)"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,178 @@
+@import "tailwindcss" source(none);
+@import "./generated.css";
+@source "../web/wp-content/themes/viola/*.php";
+@source "../web/wp-content/themes/viola/template-parts";
+@source "../web/wp-content/themes/viola/inc/view.php";
+@source "./*.ts";
+
+@font-face {
+  font-family: "Viola Song";
+  src: url(../fonts/noto-serif-sc-subset.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url(../fonts/instrument-serif-latin-400-normal.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url(../fonts/instrument-serif-latin-400-italic.woff2) format("woff2");
+  font-display: swap;
+  font-style: italic;
+}
+
+@layer base {
+  html {
+    @apply motion-safe:scroll-smooth;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+  :where(section, main, article, footer, dl)[id] {
+    @apply scroll-mt-[calc(var(--header)+var(--spacing)*6)];
+  }
+  :where(p, dd) {
+    @apply text-body text-read leading-reading text-pretty;
+  }
+  h2,
+  h3 {
+    @apply font-serif font-normal leading-display tracking-title;
+  }
+  h2 {
+    @apply text-title;
+  }
+  h3 {
+    @apply text-sub;
+  }
+  button,
+  a {
+    @apply cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-4;
+  }
+  ::selection {
+    @apply text-canvas bg-ink;
+  }
+}
+@layer components {
+  .frame {
+    @apply grid grid-cols-[repeat(var(--grid-tracks),minmax(0,1fr))] gap-x-gap mx-auto max-w-wrap px-gutter;
+  }
+  .subgrid {
+    @apply grid grid-cols-subgrid col-span-full;
+  }
+  .section {
+    @apply my-chapter;
+  }
+  .wordmark {
+    @apply text-name font-semibold tracking-wordmark uppercase whitespace-nowrap;
+  }
+  .eyebrow {
+    @apply text-note text-muted tracking-footnote uppercase;
+  }
+  .badge {
+    @apply text-note text-muted px-3 py-1 border border-muted/60 rounded-full whitespace-nowrap;
+  }
+  .pill {
+    @apply w-fit inline-flex items-center justify-center h-button rounded-full whitespace-nowrap motion-safe:hover:opacity-85;
+  }
+  .circle {
+    @apply grid place-items-center size-10 rounded-full border border-faint text-ink hover:bg-ink hover:text-canvas;
+  }
+  .field {
+    @apply block w-full border-b border-end-rule py-3 outline-offset-2 placeholder:text-end-muted;
+  }
+  .art {
+    @apply block w-full object-cover grayscale motion-safe:transition-transform motion-safe:duration-(--duration-hover) motion-safe:ease-glide motion-safe:group-hover:scale-105;
+  }
+  .case-link {
+    @apply inline-flex items-center px-3 h-button rounded-xl bg-layer text-black gap-2 min-w-0 text-note wide:w-stack wide:h-14 wide:rounded-frame wide:px-5 wide:-mt-3 wide:shadow-lg wide:transition-transform wide:hover:-translate-y-1;
+  }
+  .case-link:not([aria-current]) strong {
+    @apply hidden wide:inline;
+  }
+  .case-link[aria-current] {
+    @apply z-10 bg-label/90 backdrop-blur-glass wide:-order-1 wide:mt-0;
+  }
+  .case-link:not([aria-current]) {
+    @apply bg-neutral wide:translate-x-2;
+  }
+  .studio-line {
+    @apply relative inline-block whitespace-nowrap;
+  }
+  .slot {
+    @apply inline-block relative align-(--film-align) w-video-sm h-film-sm pc:w-video pc:h-film mx-film-gap;
+  }
+  .selection-box,
+  .caret,
+  .draft {
+    @apply absolute inset-0 opacity-0 pointer-events-none;
+  }
+  .selection-box {
+    @apply inset-y-selection bg-current/30 border-x;
+  }
+  .caret {
+    @apply inset-y-caret right-auto w-progress bg-current;
+  }
+  [data-part="aiCaret"] {
+    @apply left-full;
+  }
+  .draft {
+    @apply text-ink;
+  }
+  .grip {
+    @apply absolute size-guide border border-director bg-white -translate-1/2;
+  }
+  [data-scene="waiting"] [data-part="copy"] {
+    @apply invisible;
+  }
+  #mast {
+    @apply bg-canvas/90 top-0;
+  }
+  .at-end #mast {
+    @apply bg-end text-end-ink;
+  }
+  #status > span:first-child::before {
+    @apply content-[""] inline-block rounded-full bg-ink size-2 mr-2 align-middle;
+  }
+  #status > span + span::before {
+    @apply content-["·"] mr-3;
+  }
+  #status:lang(zh) {
+    @apply max-pc:grid max-pc:grid-cols-[auto_auto] max-pc:justify-start;
+  }
+  #status:lang(zh) > span:nth-child(3)::before {
+    @apply max-pc:hidden;
+  }
+  #status:lang(en) > span + span::before {
+    @apply max-pc:hidden;
+  }
+  .admin-bar #mast {
+    @apply top-(--wp-admin--admin-bar--height);
+  }
+  .custom-cursor,
+  .custom-cursor * {
+    @apply cursor-none;
+  }
+  #language span {
+    @apply text-muted;
+  }
+  html:lang(en) #language span:last-child,
+  html:lang(zh) #language span:first-child {
+    @apply text-ink;
+  }
+}
+@layer utilities {
+  #status:lang(en) {
+    @apply max-pc:gap-x-3 max-pc:leading-tight;
+  }
+  #status:lang(zh) {
+    @apply max-pc:grid;
+  }
+  .at-end #mast :is(.text-muted, .text-body, #language span) {
+    @apply text-end-muted;
+  }
+  html.at-end:lang(en) #language span:last-child,
+  html.at-end:lang(zh) #language span:first-child {
+    @apply text-end-ink;
+  }
+}

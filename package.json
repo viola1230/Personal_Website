@@ -1,26 +1,25 @@
 {
-  "name": "viola-huang",
-  "version": "0.1.0",
+  "name": "viola-portfolio",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "build": "npm run typecheck && npm run assets && php scripts/export.php && node scripts/portable.mjs",
+    "assets": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "dev": "node scripts/dev.mjs",
+    "preview": "php -S 127.0.0.1:3100 -t dist",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
-    "@fontsource/instrument-serif": "6.0.0",
-    "@fontsource/noto-serif-sc": "^6.0.0",
-    "next": "^16.5.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "gsap": "3.15.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^22.20.8",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3"
+    "@tailwindcss/cli": "4.3.5",
+    "esbuild": "0.28.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
   }
 }

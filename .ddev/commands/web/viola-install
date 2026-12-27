@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+## Description: Initialise a fresh WordPress database and activate the built portfolio
+## Usage: viola-install
+set -euo pipefail
+cd /var/www/html/web
+if [[ ! -f wp-load.php ]]; then
+  wp core download --skip-content
+fi
+if wp core is-installed; then
+  echo "WordPress is already installed. Existing data and theme are unchanged."
+  exit 0
+fi
+read -r -p 'Local administrator name: ' admin
+read -r -p 'Local administrator email: ' email
+wp core install --url="${DDEV_PRIMARY_URL}" --title="Viola Portfolio" --admin_user="$admin" --admin_email="$email" --skip-email
+wp theme activate viola

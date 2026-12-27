@@ -1,0 +1,642 @@
+{
+  "capabilities": [
+    {
+      "title": {
+        "zh": "AI / FDE 交付",
+        "en": "AI / FDE delivery"
+      },
+      "items": [
+        {
+          "zh": "现场调研与需求定义",
+          "en": "Field research and problem definition"
+        },
+        {
+          "zh": "AI 产品原型与验证",
+          "en": "AI prototyping and validation"
+        },
+        {
+          "zh": "工作流设计与自动化",
+          "en": "Workflow design and automation"
+        },
+        {
+          "zh": "评估、人工复核与交接",
+          "en": "Evaluation, human review and handover"
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "营销 / 品牌",
+        "en": "Marketing / Brand"
+      },
+      "items": [
+        {
+          "zh": "产品定位与价值表达",
+          "en": "Product positioning and messaging"
+        },
+        {
+          "zh": "品牌叙事与语气指南",
+          "en": "Brand narrative and voice guidelines"
+        },
+        {
+          "zh": "营销内容策划与制作",
+          "en": "Campaign planning and content production"
+        },
+        {
+          "zh": "中英日多语言内容适配",
+          "en": "Content adaptation in Chinese, English and Japanese"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "concept": true,
+      "title": {
+        "zh": "从访谈到产品决策",
+        "en": "From interviews to decisions"
+      },
+      "category": {
+        "zh": "AI 工作流",
+        "en": "AI workflows"
+      },
+      "clientType": {
+        "zh": "",
+        "en": ""
+      },
+      "year": "",
+      "source": "",
+      "image": "/images/flow.webp",
+      "alt": {
+        "zh": "层叠的透明玻璃板",
+        "en": "Stacked glass sheets in grayscale"
+      },
+      "problem": {
+        "zh": "访谈记录散落各处，产品团队如何在评审时迅速找到支持某个判断的原话？",
+        "en": "When interview notes are scattered, how can a product team quickly find the quotes behind a decision?"
+      },
+      "role": {
+        "zh": "以 FDE 的角色梳理研究流程，和产品经理一起定义什么样的引用才可信。",
+        "en": "As the FDE, map the research process and agree with product managers on what counts as a reliable citation."
+      },
+      "delivery": {
+        "zh": "设计一条可追溯的工作流。AI 提取主题、关联原文，研究员核对语境，再决定哪些证据进入评审。",
+        "en": "Design a traceable workflow. AI groups themes and links the source material. A researcher checks the context and decides what goes into the review."
+      },
+      "metric": {
+        "zh": "证据查找耗时变化",
+        "en": "Change in time to find evidence"
+      },
+      "result": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "concept": true,
+      "title": {
+        "zh": "同一个品牌，三种语言",
+        "en": "One voice across three languages"
+      },
+      "category": {
+        "zh": "品牌与内容",
+        "en": "Brand & content"
+      },
+      "clientType": {
+        "zh": "",
+        "en": ""
+      },
+      "year": "",
+      "source": "",
+      "image": "/images/print.webp",
+      "alt": {
+        "zh": "两本品牌手册的黑白模型",
+        "en": "Two monochrome brand book mockups"
+      },
+      "problem": {
+        "zh": "同一句产品承诺，翻译后意思准确，读起来却不像同一个品牌。如何让本地编辑保留判断空间？",
+        "en": "Accurate translations of a product promise can still sound like different brands. How can local editors keep room for judgment?"
+      },
+      "role": {
+        "zh": "从产品定位出发，划分必须一致的事实和可以因市场而异的表达。",
+        "en": "Start with positioning. Separate facts that must stay consistent from language that can vary by market."
+      },
+      "delivery": {
+        "zh": "设计中英日语气指南、示例库与审稿流程。AI 标出术语偏差，编辑决定语气和文化取舍。",
+        "en": "Draft a Chinese, English and Japanese voice guide, examples and a review process. AI flags inconsistent terms. Editors make the cultural and tonal calls."
+      },
+      "metric": {
+        "zh": "单篇平均修改轮次变化",
+        "en": "Change in review rounds per piece"
+      },
+      "result": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "title": {
+        "zh": "访谈信号筛选器",
+        "en": "Interview signals"
+      },
+      "tag": {
+        "zh": "AI 原型",
+        "en": "AI demo"
+      },
+      "image": "/images/signal.webp",
+      "tested": false,
+      "url": "",
+      "hypothesis": {
+        "zh": "如果每条摘要都能跳回原话，产品经理能否更快判断一条需求是否值得跟进？",
+        "en": "Would linking each summary to the exact quote help a PM decide faster which requests to pursue?"
+      }
+    },
+    {
+      "title": {
+        "zh": "一份简报，多种开场",
+        "en": "One brief, many openings"
+      },
+      "tag": {
+        "zh": "内容实验",
+        "en": "Marketing"
+      },
+      "image": "/images/letter.webp",
+      "tested": false,
+      "url": "",
+      "hypothesis": {
+        "zh": "保持产品卖点不变，只改写开场场景，能否让更多目标读者继续阅读？",
+        "en": "If the product promise stays the same, can changing the opening scene keep more target readers engaged?"
+      }
+    },
+    {
+      "title": {
+        "zh": "跨语言的品牌语气",
+        "en": "Voice across languages"
+      },
+      "tag": {
+        "zh": "品牌研究",
+        "en": "Brand"
+      },
+      "image": "/images/form.webp",
+      "tested": false,
+      "url": "",
+      "hypothesis": {
+        "zh": "用成对的正反例说明品牌语气，能否减少不同语言编辑之间的审稿分歧？",
+        "en": "Could paired examples of what fits and what doesn’t reduce disagreements among editors working in different languages?"
+      }
+    }
+  ],
+  "hero": {
+    "name": "VIOLA",
+    "tagline": {
+      "zh": "把产品与营销判断，\n做成能落地的 AI 交付。",
+      "en": "I bring product and marketing judgment to applied AI."
+    },
+    "hint": {
+      "zh": "移动或按住，改变字形",
+      "en": "Move or hold to shape the letters"
+    },
+    "still": {
+      "zh": "字形动画已暂停",
+      "en": "Motion paused"
+    },
+    "play": {
+      "zh": "播放字形动画",
+      "en": "Play animation"
+    },
+    "pause": {
+      "zh": "暂停字形动画",
+      "en": "Pause animation"
+    },
+    "intro": {
+      "zh": "从大厂产品经理到 AI / FDE。过去，我在用户、业务与工程之间定义问题。现在，我亲手搭建 AI 工作流，对交付结果负责。",
+      "en": "From big tech PM to AI / FDE. I used to translate user needs into product decisions. Now I build AI workflows and own the outcome."
+    }
+  },
+  "metrics": [
+    {
+      "label": {
+        "zh": "已交付项目",
+        "en": "Projects delivered"
+      },
+      "value": ""
+    },
+    {
+      "label": {
+        "zh": "工作流每月节省工时",
+        "en": "Hours saved per month"
+      },
+      "value": ""
+    },
+    {
+      "label": {
+        "zh": "团队持续使用率",
+        "en": "Team retention rate"
+      },
+      "value": ""
+    }
+  ],
+  "navLinks": [
+    {
+      "id": "work",
+      "label": {
+        "zh": "案例",
+        "en": "Work"
+      }
+    },
+    {
+      "id": "method",
+      "label": {
+        "zh": "方法",
+        "en": "Method"
+      }
+    },
+    {
+      "id": "about",
+      "label": {
+        "zh": "关于",
+        "en": "About"
+      }
+    }
+  ],
+  "offers": [
+    {
+      "title": {
+        "zh": "顾问",
+        "en": "Advisory"
+      },
+      "text": {
+        "zh": "一起梳理现有流程，判断哪里值得引入 AI，哪里应该维持人工处理。",
+        "en": "We review your process and decide where AI is worth trying and where people should stay hands-on."
+      }
+    },
+    {
+      "title": {
+        "zh": "项目",
+        "en": "Projects"
+      },
+      "text": {
+        "zh": "从具体业务问题出发，共同完成 AI 工作流、产品原型或品牌内容的设计与交付。",
+        "en": "We start with a business problem and build an AI workflow, a product prototype or brand content together."
+      }
+    },
+    {
+      "title": {
+        "zh": "分享",
+        "en": "Talks"
+      },
+      "text": {
+        "zh": "围绕产品判断、AI 实践或多语言内容，为团队准备专题分享与工作坊。",
+        "en": "I run talks and workshops on product judgment, applied AI and multilingual content."
+      }
+    }
+  ],
+  "principles": [
+    {
+      "title": {
+        "zh": "从现场的一次操作开始",
+        "en": "Watch the work happen"
+      },
+      "text": {
+        "zh": "请使用者带我走一遍真实任务。哪一步在等人，哪一步在重复录入，哪一步最怕出错？先找出值得改变的环节。",
+        "en": "I ask someone to walk me through a real task. Where do they wait, repeat an entry or worry about a mistake? That tells us what is worth changing."
+      }
+    },
+    {
+      "title": {
+        "zh": "先约定怎样算做好",
+        "en": "Agree on what good looks like"
+      },
+      "text": {
+        "zh": "选一组典型样本，也保留容易犯错的例外。和团队一起记录当前做法的时间与质量，用同一组样本验收。",
+        "en": "I collect typical examples and tricky exceptions. We record time and quality for the current process and use those same examples to test the new one."
+      }
+    },
+    {
+      "title": {
+        "zh": "把决定权留给人",
+        "en": "Keep people in charge"
+      },
+      "text": {
+        "zh": "让 AI 做提取、归类、比对和初稿。遇到证据不足、涉及客户承诺或需要对外发布时，流程停下，交给明确的负责人确认。",
+        "en": "AI can extract, classify, compare and draft. When evidence is thin, a client commitment is involved or something is going public, the workflow stops for a named reviewer."
+      }
+    },
+    {
+      "title": {
+        "zh": "交付之后，团队能接手",
+        "en": "Design for handover"
+      },
+      "text": {
+        "zh": "把错误记录、人工接管入口和操作说明一起交付。让团队在没有我在场时，也能定位问题、调整流程。",
+        "en": "I include error logs, a manual fallback and operating instructions so the team can diagnose problems and adjust the workflow without me."
+      }
+    }
+  ],
+  "profile": {
+    "name": "Viola Huang",
+    "chineseName": "黄蕙",
+    "location": {
+      "zh": "上海",
+      "en": "Shanghai"
+    },
+    "email": "",
+    "social": {
+      "name": "GitHub",
+      "href": "https://github.com/viola1230"
+    },
+    "response": {
+      "zh": "",
+      "en": ""
+    },
+    "services": {
+      "zh": "AI 交付与品牌项目",
+      "en": "AI delivery & branding"
+    },
+    "availability": {
+      "zh": "档期面议",
+      "en": "Dates on request"
+    },
+    "workMode": {
+      "zh": "上海 / 远程",
+      "en": "Shanghai / Remote"
+    },
+    "pastEmployer": "",
+    "portrait": "",
+    "status": {
+      "zh": "开放合作",
+      "en": "Open for collaborations"
+    },
+    "role": {
+      "zh": "AI / FDE · 产品与营销",
+      "en": "AI / FDE · Product & Marketing"
+    },
+    "languages": {
+      "zh": "中文 · 英语 · 日语",
+      "en": "Chinese · English · Japanese"
+    },
+    "bio": [
+      {
+        "zh": "我叫黄蕙，常驻上海，使用中文、英语和日语工作。过去在互联网大厂做产品经理，我常常需要把同一个问题讲给三种人听。用户在意能否解决眼前的麻烦，业务关心投入是否值得，工程团队需要清楚的边界。",
+        "en": "I’m Viola Huang, based in Shanghai. I work in Chinese, English and Japanese. As a product manager at a large tech company, I had to explain the same problem to three audiences. Users wanted a practical fix, business teams needed to justify the cost, and engineers needed clear boundaries."
+      },
+      {
+        "zh": "现在，我转向 AI 与前线部署工程（FDE），把这份判断带到客户现场。我自己搭建工作流，和使用它的人一起测试，也做营销内容与品牌项目。能否交给团队独立使用，是我判断项目是否完成的标准。",
+        "en": "I’m moving into AI and forward deployed engineering (FDE). I build workflows alongside the people who will use them, and I also work on marketing content and brand projects. For me, a project is ready when the team can run it on its own."
+      }
+    ],
+    "timezone": "Asia/Shanghai",
+    "siteTitle": {
+      "zh": "黄蕙 · AI / FDE · 产品与营销",
+      "en": "Viola Huang · AI / FDE · Product & Marketing"
+    }
+  },
+  "studio": {
+    "replay": {
+      "zh": "重播协作动画",
+      "en": "Replay collaboration"
+    },
+    "pause": {
+      "zh": "暂停视频",
+      "en": "Pause videos"
+    },
+    "play": {
+      "zh": "播放视频",
+      "en": "Play videos"
+    },
+    "first": {
+      "start": "I",
+      "verb": "create",
+      "with": "with",
+      "keyword": "AI"
+    },
+    "second": {
+      "start": "I",
+      "verb": "design",
+      "middle": "how AI",
+      "end": "creates."
+    },
+    "third": {
+      "start": "I",
+      "verb": "help",
+      "middle": "people use",
+      "end": "what we",
+      "draft": "make",
+      "final": "build"
+    },
+    "films": [
+      {
+        "video": "/films/knot.mp4",
+        "poster": "/films/knot.webp"
+      },
+      {
+        "video": "/films/leaves.mp4",
+        "poster": "/films/leaves.webp"
+      }
+    ],
+    "replayLabel": "Replay",
+    "members": {
+      "researcher": "RESEARCHER",
+      "strategist": "STRATEGIST",
+      "director": "DIRECTOR",
+      "creator": "CREATOR",
+      "editor": "EDITOR"
+    }
+  },
+  "testimonials": [
+    {
+      "quote": {
+        "zh": "",
+        "en": ""
+      },
+      "name": {
+        "zh": "",
+        "en": ""
+      },
+      "role": {
+        "zh": "",
+        "en": ""
+      },
+      "source": {
+        "zh": "",
+        "en": ""
+      },
+      "url": ""
+    }
+  ],
+  "ui": {
+    "intro": {
+      "zh": "首页",
+      "en": "Overview"
+    },
+    "team": {
+      "zh": "与 AI 共创",
+      "en": "Creating with AI"
+    },
+    "home": {
+      "zh": "回到首页",
+      "en": "Home"
+    },
+    "contact": {
+      "zh": "联系我",
+      "en": "Contact"
+    },
+    "toggle": {
+      "zh": "切换至英文",
+      "en": "Switch to Chinese"
+    },
+    "view": {
+      "zh": "查看",
+      "en": "View"
+    },
+    "explore": {
+      "zh": "查看代表案例",
+      "en": "View selected work"
+    },
+    "quotes": {
+      "zh": "合作评价",
+      "en": "Testimonials"
+    },
+    "evidence": {
+      "zh": "交付数据",
+      "en": "Outcomes"
+    },
+    "work": {
+      "zh": "代表案例",
+      "en": "Selected work"
+    },
+    "method": {
+      "zh": "我如何工作",
+      "en": "How I work"
+    },
+    "lab": {
+      "zh": "实验与作品",
+      "en": "Experiments"
+    },
+    "skills": {
+      "zh": "能力",
+      "en": "Capabilities"
+    },
+    "about": {
+      "zh": "关于我",
+      "en": "About me"
+    },
+    "collaborate": {
+      "zh": "一起工作",
+      "en": "Work with me"
+    },
+    "problem": {
+      "zh": "问题",
+      "en": "Problem"
+    },
+    "role": {
+      "zh": "我的角色",
+      "en": "My role"
+    },
+    "delivery": {
+      "zh": "交付物",
+      "en": "Deliverable"
+    },
+    "outcome": {
+      "zh": "指标",
+      "en": "Metric"
+    },
+    "target": {
+      "zh": "拟验证指标",
+      "en": "Proposed metric"
+    },
+    "source": {
+      "zh": "查看依据",
+      "en": "View source"
+    },
+    "concept": {
+      "zh": "概念案例",
+      "en": "Concept case"
+    },
+    "proposal": {
+      "zh": "实验设想",
+      "en": "Experiment idea"
+    },
+    "previous": {
+      "zh": "曾任职于",
+      "en": "Previously at"
+    },
+    "style": {
+      "zh": "样式",
+      "en": "Style"
+    },
+    "dark": {
+      "zh": "深色",
+      "en": "Dark"
+    },
+    "light": {
+      "zh": "浅色",
+      "en": "Light"
+    },
+    "write": {
+      "zh": "写给 Viola",
+      "en": "Write to Viola"
+    },
+    "sender": {
+      "zh": "姓名",
+      "en": "Name"
+    },
+    "contactInfo": {
+      "zh": "联系方式",
+      "en": "Contact details"
+    },
+    "emailOrPhone": {
+      "zh": "邮箱或电话",
+      "en": "Email or phone"
+    },
+    "message": {
+      "zh": "项目介绍",
+      "en": "Project brief"
+    },
+    "placeholder": {
+      "zh": "你想解决什么问题？欢迎写下项目背景和计划。",
+      "en": "What problem would you like to solve? Share your context and plans."
+    },
+    "send": {
+      "zh": "发送",
+      "en": "Send"
+    },
+    "subject": {
+      "zh": "合作意向",
+      "en": "Collaboration inquiry"
+    },
+    "unavailable": {
+      "zh": "收件邮箱尚未设置，暂时无法发送。",
+      "en": "Sending is disabled until a recipient email is configured."
+    },
+    "response": {
+      "zh": "预计回复时间",
+      "en": "Expected reply"
+    },
+    "unconfirmed": {
+      "zh": "待确认",
+      "en": "To be confirmed"
+    },
+    "mail": {
+      "zh": "将在邮件应用中打开草稿，请确认后发送。",
+      "en": "Review and send the draft in your email app."
+    },
+    "top": {
+      "zh": "回到顶部",
+      "en": "Back to top"
+    },
+    "styleLabel": "Style",
+    "zhLabel": "中",
+    "enLabel": "EN",
+    "nav": {
+      "zh": "主导航",
+      "en": "Main navigation"
+    },
+    "skip": {
+      "zh": "跳到正文",
+      "en": "Skip to content"
+    }
+  }
+}

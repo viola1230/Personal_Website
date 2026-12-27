@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="从大厂产品经理到 AI / FDE。过去，我在用户、业务与工程之间定义问题。现在，我亲手搭建 AI 工作流，对交付结果负责。" data-english="From big tech PM to AI / FDE. I used to translate user needs into product decisions. Now I build AI workflows and own the outcome.">
+<link rel="icon" href="./web/wp-content/themes/viola/assets/icon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")==="light"?"light":"dark"}catch{}</script>
+<title>黄蕙 · AI / FDE · 产品与营销</title>
+<link rel="stylesheet" href="./web/wp-content/themes/viola/assets/css/site.css">
+<script defer src="./web/wp-content/themes/viola/assets/js/site.js"></script>
+</head>
+<body  data-title="Viola Huang · AI / FDE · Product &amp; Marketing">
+<a class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-canvas" href="#main"><span data-en="Skip to content">跳到正文</span></a>
+<div id="progress" class="fixed z-50 top-0 inset-x-0 h-progress bg-accent scale-x-0 origin-left pointer-events-none" aria-hidden="true"></div>
+<div id="pointer" class="hidden fixed z-50 size-4 bg-cursor rounded-full mix-blend-difference pointer-events-none -translate-1/2 left-0 top-0" aria-hidden="true"></div>
+<header id="mast" class="fixed z-30 inset-x-0 backdrop-blur-glass">
+<nav class="frame h-(--header) items-center content-center gap-y-1" aria-label="主导航" data-en-aria-label="Main navigation">
+ <a href="#top" class="wordmark col-span-2 pc:col-span-3">Viola Huang <span class="ml-1 wide:ml-3">黄蕙</span></a>
+ <span class="hidden wide:block col-span-2 text-note text-balance"><span data-en="AI / FDE · Product &amp; Marketing">AI / FDE · 产品与营销</span></span>
+ <div class="col-span-2 row-start-2 flex gap-4 pc:gap-6 pc:row-auto pc:col-span-4 wide:col-span-3 pc:justify-center text-note pc:text-base">
+     <a class="py-2 hover:text-muted" href="#work"><span data-en="Work">案例</span></a>
+     <a class="py-2 hover:text-muted" href="#method"><span data-en="Method">方法</span></a>
+     <a class="py-2 hover:text-muted" href="#about"><span data-en="About">关于</span></a>
+   </div>
+ <span class="flex items-center justify-end pc:justify-center col-span-2 text-note gap-1 whitespace-nowrap row-start-2 pc:row-auto">
+   <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="4" ry="8.5"/><path d="M1 10h18"/></svg>
+   <span data-en="Shanghai">上海</span> <time class="tabular-nums text-body" data-zone="Asia/Shanghai"></time>
+ </span>
+ <div class="col-span-2 col-start-3 row-start-1 pc:row-auto pc:col-span-3 wide:col-span-2 flex items-center justify-end gap-3 wide:gap-6 text-note">
+  <button id="language" class="whitespace-nowrap py-2 flex gap-1" aria-label="切换至英文" data-en-aria-label="Switch to Chinese"><span>中</span><span class="text-muted">/</span><span>EN</span></button>  <a class="pill bg-button text-white gap-1 px-3 wide:px-5" href="#contact"><span data-en="Contact">联系我</span><svg aria-hidden="true" class="size-5 shrink-0 -rotate-45" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+ </div>
+</nav>
+</header>
+<main id="main">
+<section class="frame relative min-h-svh items-center content-center pt-[calc(var(--header)+var(--spacing)*2)] pb-28 compact:pb-20" id="top" aria-label="首页" data-en-aria-label="Overview">
+ <div class="col-span-full flex justify-end items-center gap-3 text-muted text-note mb-2 pc:mb-0 compact:mb-0" id="wave-tools">
+   <span data-hint><span data-en="Move or hold to shape the letters">移动或按住，改变字形</span></span><span data-still hidden><span data-en="Motion paused">字形动画已暂停</span></span>
+       <button type="button" class="circle group" id="wave-toggle" aria-label="暂停字形动画" data-en-aria-label="Pause animation" data-play-zh="播放字形动画" data-play-en="Play animation" aria-pressed="false">
+        <svg class="size-4 fill-current" viewBox="0 0 16 16" aria-hidden="true"><path class="hidden group-aria-pressed:block" d="M4 2 14 8 4 14Z"/><path class="group-aria-pressed:hidden" d="M4 2h2.5v12H4zm5.5 0H12v12H9.5z"/></svg>
+    </button>
+ </div>
+ <h1 class="relative col-span-full h-art text-accent select-none" aria-label="VIOLA">
+  <canvas id="wave" class="size-full block touch-pan-y touch-pinch-zoom" aria-hidden="true"></canvas>
+  <span aria-hidden="true" class="absolute inset-0 flex justify-center items-center text-logo font-black tracking-tighter pointer-events-none">VIOLA</span>
+ </h1>
+ <div class="subgrid items-center gap-y-5 compact:gap-y-3 mt-5 compact:mt-1 pc:mt-3" data-opening>
+  <div class="col-span-full wide:col-span-9">
+   <p class="font-serif text-ink text-tagline pc:text-descriptor tracking-title leading-tag whitespace-pre-line pc:whitespace-normal text-balance"><span data-en="I bring product and marketing judgment to applied AI.">把产品与营销判断，
+做成能落地的 AI 交付。</span></p>
+   <p class="mt-3 compact:mt-1 max-w-measure"><span data-en="From big tech PM to AI / FDE. I used to translate user needs into product decisions. Now I build AI workflows and own the outcome.">从大厂产品经理到 AI / FDE。过去，我在用户、业务与工程之间定义问题。现在，我亲手搭建 AI 工作流，对交付结果负责。</span></p>
+  </div>
+  <a class="col-span-full wide:col-span-3 wide:justify-self-end pill bg-ink text-canvas px-5 gap-5 h-12 wide:h-primary compact:h-11" href="#work"><span data-en="View selected work">查看代表案例</span><svg aria-hidden="true" class="size-5 shrink-0 rotate-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+ </div>
+ <div id="status" class="absolute bottom-dock pc:bottom-overlay compact:bottom-3 inset-x-gutter flex flex-wrap items-center gap-x-3 gap-y-1 compact:gap-y-0 pr-24 text-note compact:text-micro text-body" data-opening>
+   <span class="whitespace-nowrap"><span data-en="Open for collaborations">开放合作</span></span>
+   <span class="whitespace-nowrap"><span data-en="AI delivery &amp; branding">AI 交付与品牌项目</span></span>
+   <span class="whitespace-nowrap"><span data-en="Dates on request">档期面议</span></span>
+   <span class="whitespace-nowrap"><span data-en="Shanghai / Remote">上海 / 远程</span></span>
+  </div>
+</section>
+<section id="collaboration" class="relative isolate overflow-clip" aria-label="与 AI 共创" data-en-aria-label="Creating with AI">
+<div class="frame min-h-svh content-center py-36 pc:py-28">
+<h2 class="col-span-full grid justify-items-center gap-2 text-center font-display text-stage-mobile pc:text-stage tracking-display leading-tight" data-part="copy" lang="en">
+ <span class="studio-line" data-part="first"><span aria-hidden="true" class="selection-box text-researcher" data-part="lineBox"></span>I <span class="relative inline-block text-accent" data-part="create"><em data-part="italic">create</em><span class="draft" aria-hidden="true" data-part="plain">create</span><span aria-hidden="true" class="selection-box text-strategist" data-part="createBox"></span><span aria-hidden="true" class="caret text-strategist" data-part="createCaret"></span></span>
+ <span class="slot" data-part="slot" aria-hidden="true"><span data-part="window" class="block size-full"><span class="relative block size-full origin-top-left" data-part="film1"> <video class="block size-full object-cover rounded-video" aria-hidden="true" muted playsinline loop preload="none" poster="./web/wp-content/themes/viola/assets/films/knot.webp" src="./web/wp-content/themes/viola/assets/films/knot.mp4"></video>
+<span data-part="handles" class="absolute inset-0 border border-director opacity-0"><i class="grip top-0 left-0"></i><i class="grip top-0 left-full"></i><i class="grip top-full left-0"></i><i class="grip top-full left-full"></i></span></span></span></span>
+ with <span class="relative inline-block text-accent" data-part="ai">AI<span aria-hidden="true" class="selection-box text-strategist" data-part="aiBox"></span><span aria-hidden="true" class="caret text-strategist" data-part="aiCaret"></span></span>.</span>
+ <span class="studio-line" data-part="second">I <em class="text-accent">design</em> how AI <span class="slot" data-part="film2"> <video class="block size-full object-cover rounded-video" aria-hidden="true" muted playsinline loop preload="none" poster="./web/wp-content/themes/viola/assets/films/leaves.webp" src="./web/wp-content/themes/viola/assets/films/leaves.mp4"></video>
+</span> creates.</span>
+ <span class="relative" data-part="third">I <em data-part="help" class="text-accent">help</em> people use <span class="block pc:inline">what we <span class="relative inline-block" data-part="word"><span data-part="final" class="inline-block">build</span><span aria-hidden="true" class="draft scale-x-90 origin-left" data-part="draft">make</span><span aria-hidden="true" data-part="editBox" class="selection-box text-editor"></span><span data-part="typing" class="caret text-editor"></span></span>.</span></span>
+</h2>
+</div>
+<div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+  <div data-part="researcher" class="absolute top-0 left-0 w-fit opacity-0 pointer-events-none">
+  <svg class="w-5 pc:w-agent drop-shadow-sm fill-current stroke-white" viewBox="0 0 23 26" stroke-width="1.6" stroke-linejoin="round"><path d="M1.3 1.2 21 13.9l-9 1.5-4.7 9.1z"/></svg>
+  <span class="block -mt-1 ml-3 pc:ml-4 py-1 px-2 font-mono text-agent text-white rounded-chip max-pc:-translate-x-1/2">RESEARCHER</span>
+ </div>
+  <div data-part="strategist" class="absolute top-0 left-0 w-fit opacity-0 pointer-events-none">
+  <svg class="w-5 pc:w-agent drop-shadow-sm fill-current stroke-white" viewBox="0 0 23 26" stroke-width="1.6" stroke-linejoin="round"><path d="M1.3 1.2 21 13.9l-9 1.5-4.7 9.1z"/></svg>
+  <span class="block -mt-1 ml-3 pc:ml-4 py-1 px-2 font-mono text-agent text-white rounded-chip ">STRATEGIST</span>
+ </div>
+  <div data-part="director" class="absolute top-0 left-0 w-fit opacity-0 pointer-events-none">
+  <svg class="w-5 pc:w-agent drop-shadow-sm fill-current stroke-white" viewBox="0 0 23 26" stroke-width="1.6" stroke-linejoin="round"><path d="M1.3 1.2 21 13.9l-9 1.5-4.7 9.1z"/></svg>
+  <span class="block -mt-1 ml-3 pc:ml-4 py-1 px-2 font-mono text-agent text-white rounded-chip ">DIRECTOR</span>
+ </div>
+  <div data-part="creator" class="absolute top-0 left-0 w-fit opacity-0 pointer-events-none">
+  <svg class="w-5 pc:w-agent drop-shadow-sm fill-current stroke-white" viewBox="0 0 23 26" stroke-width="1.6" stroke-linejoin="round"><path d="M1.3 1.2 21 13.9l-9 1.5-4.7 9.1z"/></svg>
+  <span class="block -mt-1 ml-3 pc:ml-4 py-1 px-2 font-mono text-agent text-white rounded-chip ">CREATOR</span>
+ </div>
+  <div data-part="editor" class="absolute top-0 left-0 w-fit opacity-0 pointer-events-none">
+  <svg class="w-5 pc:w-agent drop-shadow-sm fill-current stroke-white" viewBox="0 0 23 26" stroke-width="1.6" stroke-linejoin="round"><path d="M1.3 1.2 21 13.9l-9 1.5-4.7 9.1z"/></svg>
+  <span class="block -mt-1 ml-3 pc:ml-4 py-1 px-2 font-mono text-agent text-white rounded-chip ">EDITOR</span>
+ </div>
+ </div>
+<div class="absolute flex gap-3 bottom-stage-tools left-1/2 -translate-x-1/2 motion-reduce:hidden">
+ <button id="replay" class="pill border border-muted/60 gap-2 px-4 text-note hover:bg-ink hover:text-canvas" aria-label="重播协作动画" data-en-aria-label="Replay collaboration"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Replay</button>
+     <button type="button" class="circle group" id="films-toggle" aria-label="暂停视频" data-en-aria-label="Pause videos" data-play-zh="播放视频" data-play-en="Play videos" aria-pressed="false">
+        <svg class="size-4 fill-current" viewBox="0 0 16 16" aria-hidden="true"><path class="hidden group-aria-pressed:block" d="M4 2 14 8 4 14Z"/><path class="group-aria-pressed:hidden" d="M4 2h2.5v12H4zm5.5 0H12v12H9.5z"/></svg>
+    </button>
+</div>
+</section>
+<section id="work" class="section" aria-label="代表案例" data-en-aria-label="Selected work">
+    <div class="frame items-baseline gap-y-3 mb-section-gap" data-reveal>
+      <div class="eyebrow col-span-full pc:col-span-4">(<span data-number></span>) &nbsp; Selected work</div>
+      <h2 class="col-span-full pc:col-span-8"><span data-en="Selected work">代表案例</span></h2>
+    </div>
+<div class="space-y-chapter">
+<article id="case-01" class="frame gap-y-row">
+ <div class="col-span-full pc:col-span-4 eyebrow self-center">01 &nbsp;/&nbsp; <span data-en="AI workflows">AI 工作流</span></div>
+ <div class="col-span-full pc:col-span-8 flex items-center gap-4 flex-wrap">
+  <h3 class="text-head"><span data-en="From interviews to decisions">从访谈到产品决策</span></h3>
+  <span class="badge"><span data-en="Concept case">概念案例</span></span> </div>
+ <a class="relative group col-span-full rounded-frame overflow-hidden" data-art href="#details-01" aria-label="从访谈到产品决策" data-en-aria-label="From interviews to decisions">
+  <img class="art aspect-phone pc:aspect-case" width="1800" height="880" loading="lazy" src="./web/wp-content/themes/viola/assets/images/flow.webp" alt="层叠的透明玻璃板" data-en-alt="Stacked glass sheets in grayscale">
+  <span class="pointer-events-none absolute left-1/2 top-1/2 -translate-1/2 bg-label text-black rounded-full size-badge inline-flex justify-center items-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity"><span data-en="View">查看</span></span>
+ </a>
+ <dl id="details-01" class="subgrid">
+    <div class="subgrid py-5 border-t border-rule wide:col-start-5 wide:col-end-13">
+    <dt class="col-span-1 pc:col-span-3 wide:col-span-2 text-muted text-note pt-1"><span data-en="Problem">问题</span></dt>
+    <dd class="col-span-3 pc:col-span-9 wide:col-span-6"><span data-en="When interview notes are scattered, how can a product team quickly find the quotes behind a decision?">访谈记录散落各处，产品团队如何在评审时迅速找到支持某个判断的原话？</span>         </dd>
+  </div>
+    <div class="subgrid py-5 border-t border-rule wide:col-start-5 wide:col-end-13">
+    <dt class="col-span-1 pc:col-span-3 wide:col-span-2 text-muted text-note pt-1"><span data-en="My role">我的角色</span></dt>
+    <dd class="col-span-3 pc:col-span-9 wide:col-span-6"><span data-en="As the FDE, map the research process and agree with product managers on what counts as a reliable citation.">以 FDE 的角色梳理研究流程，和产品经理一起定义什么样的引用才可信。</span>         </dd>
+  </div>
+    <div class="subgrid py-5 border-t border-rule wide:col-start-5 wide:col-end-13">
+    <dt class="col-span-1 pc:col-span-3 wide:col-span-2 text-muted text-note pt-1"><span data-en="Deliverable">交付物</span></dt>
+    <dd class="col-span-3 pc:col-span-9 wide:col-span-6"><span data-en="Design a traceable workflow. AI groups themes and links the source material. A researcher checks the context and decides what goes into the review.">设计一条可追溯的工作流。AI 提取主题、关联原文，研究员核对语境，再决定哪些证据进入评审。</span>         </dd>
+  </div>
+    <div class="subgrid py-5 border-t border-rule wide:col-start-5 wide:col-end-13">
+    <dt class="col-span-1 pc:col-span-3 wide:col-span-2 text-muted text-note pt-1"><span data-en="Proposed metric">拟验证指标</span></dt>
+    <dd class="col-span-3 pc:col-span-9 wide:col-span-6"><span data-en="Change in time to find evidence">证据查找耗时变化</span>         </dd>
+  </div>
+   </dl>
+</article>
+<article id="case-02" class="frame gap-y-row">
+ <div class="col-span-full pc:col-span-4 eyebrow self-center">02 &nbsp;/&nbsp; <span data-en="Brand &amp; content">品牌与内容</span></div>
+ <div class="col-span-full pc:col-span-8 flex items-center gap-4 flex-wrap">
+  <h3 class="text-head"><span data-en="One voice across three languages">同一个品牌，三种语言</span></h3>
+  <span class="badge"><span data-en="Concept case">概念案例</span></span> </div>
+ <a class="relative group col-span-full rounded-frame overflow-hidden" data-art href="#details-02" aria-label="同一个品牌，三种语言" data-en-aria-label="One voice across three languages">
+  <img class="art aspect-phone pc:aspect-case" width="1800" height="880" loading="lazy" src="./web/wp-content/themes/viola/assets/images/print.webp" alt="两本品牌手册的黑白模型" data-en-alt="Two monochrome brand book mockups">
+  <span class="pointer-events-none absolute left-1/2 top-1/2 -translate-1/2 bg-label text-black rounded-full size-badge inline-flex justify-center items-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity"><span data-en="View">查看</span></span>
+ </a>
+ <dl id="details-02" class="subgrid">
+    <div class="subgrid py-5 border-t border-rule wide:col-start-5 wide:col-end-13">
+    <dt class="col-span-1 pc:col-span-3 wide:col-span-2 text-muted text-note pt-1"><span data-en="Problem">问题</span></dt>
+    <dd class="col-span-3 pc:col-span-9 wide:col-span-6"><span data-en="Accurate translations of a product promise can still sound like different brands. How can local editors keep room for judgment?">同一句产品承诺，翻译后意思准确，读起来却不像同一个品牌。如何让本地编辑保留判断空间？</span>         </dd>
+  </div>
+    <div class="subgrid py-5 border-t border-rule wide:col-start-5 wide:col-end-13">
+    <dt class="col-span-1 pc:col-span-3 wide:col-span-2 text-muted text-note pt-1"><span data-en="My role">我的角色</span></dt>
+    <dd class="col-span-3 pc:col-span-9 wide:col-span-6"><span data-en="Start with positioning. Separate facts that must stay consistent from language that can vary by market.">从产品定位出发，划分必须一致的事实和可以因市场而异的表达。</span>         </dd>
+  </div>
+    <div class="subgrid py-5 border-t border-rule wide:col-start-5 wide:col-end-13">
+    <dt class="col-span-1 pc:col-span-3 wide:col-span-2 text-muted text-note pt-1"><span data-en="Deliverable">交付物</span></dt>
+    <dd class="col-span-3 pc:col-span-9 wide:col-span-6"><span data-en="Draft a Chinese, English and Japanese voice guide, examples and a review process. AI flags inconsistent terms. Editors make the cultural and tonal calls.">设计中英日语气指南、示例库与审稿流程。AI 标出术语偏差，编辑决定语气和文化取舍。</span>         </dd>
+  </div>
+    <div class="subgrid py-5 border-t border-rule wide:col-start-5 wide:col-end-13">
+    <dt class="col-span-1 pc:col-span-3 wide:col-span-2 text-muted text-note pt-1"><span data-en="Proposed metric">拟验证指标</span></dt>
+    <dd class="col-span-3 pc:col-span-9 wide:col-span-6"><span data-en="Change in review rounds per piece">单篇平均修改轮次变化</span>         </dd>
+  </div>
+   </dl>
+</article>
+</div>
+</section>
+<section id="method" class="section" aria-label="我如何工作" data-en-aria-label="How I work">
+     <div class="frame items-baseline gap-y-3 mb-section-gap" data-reveal>
+      <div class="eyebrow col-span-full pc:col-span-4">(<span data-number></span>) &nbsp; How I work</div>
+      <h2 class="col-span-full pc:col-span-8"><span data-en="How I work">我如何工作</span></h2>
+    </div>
+ <ol>
+  <li class="frame" data-reveal>
+  <div class="subgrid border-t border-rule py-row gap-y-4">
+    <span class="eyebrow col-span-1 pt-1">01</span>
+    <h3 class="col-span-3 pc:col-span-5"><span data-en="Watch the work happen">从现场的一次操作开始</span></h3>
+    <p class="col-span-full pc:col-span-6"><span data-en="I ask someone to walk me through a real task. Where do they wait, repeat an entry or worry about a mistake? That tells us what is worth changing.">请使用者带我走一遍真实任务。哪一步在等人，哪一步在重复录入，哪一步最怕出错？先找出值得改变的环节。</span></p>
+  </div>
+ </li>
+  <li class="frame" data-reveal>
+  <div class="subgrid border-t border-rule py-row gap-y-4">
+    <span class="eyebrow col-span-1 pt-1">02</span>
+    <h3 class="col-span-3 pc:col-span-5"><span data-en="Agree on what good looks like">先约定怎样算做好</span></h3>
+    <p class="col-span-full pc:col-span-6"><span data-en="I collect typical examples and tricky exceptions. We record time and quality for the current process and use those same examples to test the new one.">选一组典型样本，也保留容易犯错的例外。和团队一起记录当前做法的时间与质量，用同一组样本验收。</span></p>
+  </div>
+ </li>
+  <li class="frame" data-reveal>
+  <div class="subgrid border-t border-rule py-row gap-y-4">
+    <span class="eyebrow col-span-1 pt-1">03</span>
+    <h3 class="col-span-3 pc:col-span-5"><span data-en="Keep people in charge">把决定权留给人</span></h3>
+    <p class="col-span-full pc:col-span-6"><span data-en="AI can extract, classify, compare and draft. When evidence is thin, a client commitment is involved or something is going public, the workflow stops for a named reviewer.">让 AI 做提取、归类、比对和初稿。遇到证据不足、涉及客户承诺或需要对外发布时，流程停下，交给明确的负责人确认。</span></p>
+  </div>
+ </li>
+  <li class="frame" data-reveal>
+  <div class="subgrid border-t border-rule py-row gap-y-4">
+    <span class="eyebrow col-span-1 pt-1">04</span>
+    <h3 class="col-span-3 pc:col-span-5"><span data-en="Design for handover">交付之后，团队能接手</span></h3>
+    <p class="col-span-full pc:col-span-6"><span data-en="I include error logs, a manual fallback and operating instructions so the team can diagnose problems and adjust the workflow without me.">把错误记录、人工接管入口和操作说明一起交付。让团队在没有我在场时，也能定位问题、调整流程。</span></p>
+  </div>
+ </li>
+  </ol>
+</section>
+<section id="lab" class="section" aria-label="实验与作品" data-en-aria-label="Experiments">
+     <div class="frame items-baseline gap-y-3 mb-section-gap" data-reveal>
+      <div class="eyebrow col-span-full pc:col-span-4">(<span data-number></span>) &nbsp; Experiments</div>
+      <h2 class="col-span-full pc:col-span-8"><span data-en="Experiments">实验与作品</span></h2>
+    </div>
+ <div class="frame gap-y-section-gap">
+  <article class="col-span-full pc:col-span-4 group space-y-4" data-reveal>
+      <div class="overflow-hidden rounded-frame relative">
+    <img class="art aspect-lab" width="900" height="780" loading="lazy" src="./web/wp-content/themes/viola/assets/images/signal.webp" alt="访谈信号筛选器" data-en-alt="Interview signals">
+    <span class="absolute bottom-4 left-4 bg-label text-black rounded-full px-4 py-2 text-note opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"><span data-en="AI demo">AI 原型</span></span>
+   </div>
+      <div class="flex flex-wrap gap-2 items-center text-note text-muted"><span data-en="AI demo">AI 原型</span><span class="badge"><span data-en="Experiment idea">实验设想</span></span></div>
+   <h3><span data-en="Interview signals">访谈信号筛选器</span></h3>
+   <p><span data-en="Would linking each summary to the exact quote help a PM decide faster which requests to pursue?">如果每条摘要都能跳回原话，产品经理能否更快判断一条需求是否值得跟进？</span></p>
+ </article>
+  <article class="col-span-full pc:col-span-4 group space-y-4" data-reveal>
+      <div class="overflow-hidden rounded-frame relative">
+    <img class="art aspect-lab" width="900" height="780" loading="lazy" src="./web/wp-content/themes/viola/assets/images/letter.webp" alt="一份简报，多种开场" data-en-alt="One brief, many openings">
+    <span class="absolute bottom-4 left-4 bg-label text-black rounded-full px-4 py-2 text-note opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"><span data-en="Marketing">内容实验</span></span>
+   </div>
+      <div class="flex flex-wrap gap-2 items-center text-note text-muted"><span data-en="Marketing">内容实验</span><span class="badge"><span data-en="Experiment idea">实验设想</span></span></div>
+   <h3><span data-en="One brief, many openings">一份简报，多种开场</span></h3>
+   <p><span data-en="If the product promise stays the same, can changing the opening scene keep more target readers engaged?">保持产品卖点不变，只改写开场场景，能否让更多目标读者继续阅读？</span></p>
+ </article>
+  <article class="col-span-full pc:col-span-4 group space-y-4" data-reveal>
+      <div class="overflow-hidden rounded-frame relative">
+    <img class="art aspect-lab" width="900" height="780" loading="lazy" src="./web/wp-content/themes/viola/assets/images/form.webp" alt="跨语言的品牌语气" data-en-alt="Voice across languages">
+    <span class="absolute bottom-4 left-4 bg-label text-black rounded-full px-4 py-2 text-note opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"><span data-en="Brand">品牌研究</span></span>
+   </div>
+      <div class="flex flex-wrap gap-2 items-center text-note text-muted"><span data-en="Brand">品牌研究</span><span class="badge"><span data-en="Experiment idea">实验设想</span></span></div>
+   <h3><span data-en="Voice across languages">跨语言的品牌语气</span></h3>
+   <p><span data-en="Could paired examples of what fits and what doesn’t reduce disagreements among editors working in different languages?">用成对的正反例说明品牌语气，能否减少不同语言编辑之间的审稿分歧？</span></p>
+ </article>
+  </div>
+</section>
+<section id="skills" class="section" aria-label="能力" data-en-aria-label="Capabilities">
+     <div class="frame items-baseline gap-y-3 mb-section-gap" data-reveal>
+      <div class="eyebrow col-span-full pc:col-span-4">(<span data-number></span>) &nbsp; Capabilities</div>
+      <h2 class="col-span-full pc:col-span-8"><span data-en="Capabilities">能力</span></h2>
+    </div>
+ <div class="frame gap-y-section-gap">
+   <div class="col-span-full pc:col-span-6" data-reveal>
+   <h3 class="mb-row"><span data-en="AI / FDE delivery">AI / FDE 交付</span></h3>
+   <ul><li class="border-t border-rule py-4 text-body text-read"><span data-en="Field research and problem definition">现场调研与需求定义</span></li><li class="border-t border-rule py-4 text-body text-read"><span data-en="AI prototyping and validation">AI 产品原型与验证</span></li><li class="border-t border-rule py-4 text-body text-read"><span data-en="Workflow design and automation">工作流设计与自动化</span></li><li class="border-t border-rule py-4 text-body text-read"><span data-en="Evaluation, human review and handover">评估、人工复核与交接</span></li></ul>
+  </div>
+   <div class="col-span-full pc:col-span-6" data-reveal>
+   <h3 class="mb-row"><span data-en="Marketing / Brand">营销 / 品牌</span></h3>
+   <ul><li class="border-t border-rule py-4 text-body text-read"><span data-en="Product positioning and messaging">产品定位与价值表达</span></li><li class="border-t border-rule py-4 text-body text-read"><span data-en="Brand narrative and voice guidelines">品牌叙事与语气指南</span></li><li class="border-t border-rule py-4 text-body text-read"><span data-en="Campaign planning and content production">营销内容策划与制作</span></li><li class="border-t border-rule py-4 text-body text-read"><span data-en="Content adaptation in Chinese, English and Japanese">中英日多语言内容适配</span></li></ul>
+  </div>
+  </div>
+</section>
+<section id="about" class="section" aria-label="关于我" data-en-aria-label="About me">
+     <div class="frame items-baseline gap-y-3 mb-section-gap" data-reveal>
+      <div class="eyebrow col-span-full pc:col-span-4">(<span data-number></span>) &nbsp; About me</div>
+      <h2 class="col-span-full pc:col-span-8"><span data-en="About me">关于我</span></h2>
+    </div>
+ <div class="frame gap-y-6" data-reveal>
+  <div class="col-span-full pc:col-span-4 space-y-3">
+      <h3>Viola Huang · 黄蕙</h3>
+   <div class="text-muted"><span data-en="Shanghai">上海</span> · <span data-en="Chinese · English · Japanese">中文 · 英语 · 日语</span></div>
+     </div>
+  <div class="col-span-full pc:col-span-8 space-y-row"><p><span data-en="I’m Viola Huang, based in Shanghai. I work in Chinese, English and Japanese. As a product manager at a large tech company, I had to explain the same problem to three audiences. Users wanted a practical fix, business teams needed to justify the cost, and engineers needed clear boundaries.">我叫黄蕙，常驻上海，使用中文、英语和日语工作。过去在互联网大厂做产品经理，我常常需要把同一个问题讲给三种人听。用户在意能否解决眼前的麻烦，业务关心投入是否值得，工程团队需要清楚的边界。</span></p><p><span data-en="I’m moving into AI and forward deployed engineering (FDE). I build workflows alongside the people who will use them, and I also work on marketing content and brand projects. For me, a project is ready when the team can run it on its own.">现在，我转向 AI 与前线部署工程（FDE），把这份判断带到客户现场。我自己搭建工作流，和使用它的人一起测试，也做营销内容与品牌项目。能否交给团队独立使用，是我判断项目是否完成的标准。</span></p></div>
+ </div>
+</section>
+</main>
+<footer id="contact" class="bg-end text-end-ink pt-contact pb-28" aria-label="一起工作" data-en-aria-label="Work with me">
+ <div class="frame gap-y-section-gap">
+  <div class="subgrid items-baseline gap-y-4">
+   <div class="col-span-full pc:col-span-4 uppercase tracking-footnote text-note text-end-muted">(<span data-number></span>) &nbsp; Work with me</div>
+   <h2 class="col-span-full pc:col-span-8"><span data-en="Work with me">一起工作</span></h2>
+  </div>
+  <div class="subgrid gap-y-6">
+      <div class="col-span-full pc:col-span-4 border-t border-end-rule pt-5">
+    <h3 class="mb-3"><span data-en="Advisory">顾问</span></h3>
+    <p class="text-end-muted"><span data-en="We review your process and decide where AI is worth trying and where people should stay hands-on.">一起梳理现有流程，判断哪里值得引入 AI，哪里应该维持人工处理。</span></p>
+   </div>
+      <div class="col-span-full pc:col-span-4 border-t border-end-rule pt-5">
+    <h3 class="mb-3"><span data-en="Projects">项目</span></h3>
+    <p class="text-end-muted"><span data-en="We start with a business problem and build an AI workflow, a product prototype or brand content together.">从具体业务问题出发，共同完成 AI 工作流、产品原型或品牌内容的设计与交付。</span></p>
+   </div>
+      <div class="col-span-full pc:col-span-4 border-t border-end-rule pt-5">
+    <h3 class="mb-3"><span data-en="Talks">分享</span></h3>
+    <p class="text-end-muted"><span data-en="I run talks and workshops on product judgment, applied AI and multilingual content.">围绕产品判断、AI 实践或多语言内容，为团队准备专题分享与工作坊。</span></p>
+   </div>
+     </div>
+  <div class="subgrid gap-y-6 border-t border-end-rule pt-row">
+   <div class="col-span-full pc:col-span-4 space-y-4">
+    <h3 class="text-head"><span data-en="Write to Viola">写给 Viola</span></h3>
+        <a class="flex items-center" href="https://github.com/viola1230">GitHub <svg aria-hidden="true" class="size-5 shrink-0 -rotate-45" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>    <div class="text-end-muted text-note"><span data-en="Expected reply">预计回复时间</span> · <span data-en="To be confirmed">待确认</span></div>
+   </div>
+   <form class="col-span-full pc:col-span-8 grid grid-cols-subgrid gap-y-5" data-recipient="" data-subject-zh="合作意向" data-subject-en="Collaboration inquiry">
+    <label class="col-span-full pc:col-span-4"><span data-en="Name">姓名</span><input required class="field" name="sender" autocomplete="name"/></label>
+    <label class="col-span-full pc:col-span-4"><span data-en="Contact details">联系方式</span><input required class="field" name="contact" placeholder="邮箱或电话" data-en-placeholder="Email or phone"/></label>
+    <label class="col-span-full"><span data-en="Project brief">项目介绍</span><textarea rows="4" class="field resize-y" required name="message" placeholder="你想解决什么问题？欢迎写下项目背景和计划。" data-en-placeholder="What problem would you like to solve? Share your context and plans."></textarea></label>
+    <div class="flex items-center justify-between gap-4 col-span-full">
+     <span id="send-note" class="text-end-muted text-note"><span data-en="Sending is disabled until a recipient email is configured.">收件邮箱尚未设置，暂时无法发送。</span></span>
+     <button class="pill px-5 gap-3 bg-end-ink text-end disabled:opacity-40 disabled:cursor-not-allowed" type="submit" aria-describedby="send-note" disabled><span data-en="Send">发送</span><svg aria-hidden="true" class="size-5 shrink-0 -rotate-45" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+   </form>
+  </div>
+  <div class="subgrid items-center border-t border-end-rule pt-6">
+   <span class="wordmark col-span-2">Viola Huang</span>
+   <a href="#top" class="inline-flex justify-self-end col-span-2 pc:col-start-11 items-center text-note gap-2"><span data-en="Back to top">回到顶部</span><svg aria-hidden="true" class="size-5 shrink-0 -rotate-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+ </div>
+</footer>
+<div id="dock" class="fixed bottom-0 inset-x-0 z-30 pointer-events-none">
+ <div class="frame items-end pb-dock pc:pb-overlay">
+  <div class="col-span-3 pc:col-span-8 wide:col-span-4">
+   <div id="chapter" class="hidden items-center gap-2 text-note bg-canvas border-t border-rule h-rail fixed bottom-0 inset-x-0 px-gutter">
+    <span id="count" class="text-muted"></span><span id="current"></span>
+   </div>
+   <nav class="pointer-events-auto relative hidden items-center gap-1 wide:flex-col-reverse wide:items-start wide:gap-0" id="stack" aria-label="代表案例" data-en-aria-label="Selected work">
+       <a class="case-link" href="#case-01" aria-label="从访谈到产品决策" data-en-aria-label="From interviews to decisions"><span class="font-serif text-lg">01</span><strong class="truncate font-normal"><span data-en="From interviews to decisions">从访谈到产品决策</span></strong></a>
+       <a class="case-link" href="#case-02" aria-label="同一个品牌，三种语言" data-en-aria-label="One voice across three languages"><span class="font-serif text-lg">02</span><strong class="truncate font-normal"><span data-en="One voice across three languages">同一个品牌，三种语言</span></strong></a>
+      </nav>
+  </div>
+  <div class="relative col-start-4 pc:col-start-11 pc:col-span-2 justify-self-end pointer-events-auto text-black" id="style-choice">
+   <div id="styles" hidden class="absolute bottom-full right-0 mb-2 p-2 rounded-frame bg-label text-sm shadow-lg">
+    <button class="w-full rounded-full py-2 px-6 hover:bg-panel aria-pressed:bg-button aria-pressed:text-white" data-mode="dark"><span data-en="Dark">深色</span></button><button class="w-full rounded-full py-2 px-6 hover:bg-panel aria-pressed:bg-button aria-pressed:text-white" data-mode="light"><span data-en="Light">浅色</span></button>   </div>
+   <button id="style-toggle" class="pill gap-2 px-3 pc:px-5 bg-panel text-note shadow-md" aria-expanded="false" aria-controls="styles" aria-label="样式" data-en-aria-label="Style"><i class="size-4 rounded-full border border-black overflow-hidden"><span class="block w-1/2 h-full bg-black"></span></i>Style</button>
+  </div>
+ </div>
+</div>
+</body>
+</html>
