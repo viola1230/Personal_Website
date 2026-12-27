@@ -199,20 +199,38 @@
       "en": "Move or hold to shape the letters"
     },
     "still": {
-      "zh": "字形动画已暂停",
+      "zh": "动画已暂停",
       "en": "Motion paused"
     },
     "play": {
-      "zh": "播放字形动画",
+      "zh": "播放动画",
       "en": "Play animation"
     },
     "pause": {
-      "zh": "暂停字形动画",
+      "zh": "暂停动画",
       "en": "Pause animation"
     },
     "intro": {
       "zh": "从大厂产品经理到 AI / FDE。过去，我在用户、业务与工程之间定义问题。现在，我亲手搭建 AI 工作流，对交付结果负责。",
       "en": "From big tech PM to AI / FDE. I used to translate user needs into product decisions. Now I build AI workflows and own the outcome."
+    },
+    "showPortrait": true,
+    "portraitImage": "",
+    "profileLabel": {
+      "zh": "Creative GenAI",
+      "en": "Creative GenAI"
+    },
+    "portraitHint": {
+      "zh": "滑过肖像，长按打散网点",
+      "en": "Move over the portrait. Hold to scatter."
+    },
+    "demo": {
+      "zh": "演示交互",
+      "en": "Demo"
+    },
+    "stopDemo": {
+      "zh": "结束演示",
+      "en": "Stop demo"
     }
   },
   "metrics": [

@@ -26,8 +26,10 @@ with sync_playwright() as playwright:
                 if (!nav.every((r,i)=>r.left>=0&&r.right<=innerWidth+1&&nav.slice(i+1).every(
                     s=>s.top>=r.bottom||s.bottom<=r.top||s.left>=r.right||s.right<=r.left))) issues.push('nav');
                 if (document.documentElement.scrollWidth>innerWidth) issues.push('overflow');
-                if (box('#status').top<box('a.pill[href="#work"]').bottom || box('#status').bottom>innerHeight) issues.push('height');
-                if ([...document.querySelectorAll('#status [data-en]')].some(
+                if (document.querySelector('#portrait') && ['width','height'].some(
+                    key=>Math.abs(box('#portrait')[key]-box('#top')[key])>1)) issues.push('portrait size');
+                if (box('#status,#portrait-tools').top<box('#top a[href="#work"]').bottom || box('#status,#portrait-tools').bottom>innerHeight) issues.push('height');
+                if ([...document.querySelectorAll('#status [data-en],#portrait-tools button')].some(
                     e=>e.getBoundingClientRect().right>box('#style-toggle').left)) issues.push('style');
                 if ([...document.querySelectorAll('.studio-line')].some(e=>e.getBoundingClientRect().left<0)) issues.push('studio');
                 if ([...document.querySelectorAll('.frame')].some(
@@ -37,7 +39,7 @@ with sync_playwright() as playwright:
             assert not issues, (width,height,lang,issues)
             page.locator("#language").click()
     assert page.locator("#collaboration").get_attribute("data-scene")=="done"
-    page.locator('a.pill[href="#work"]').click()
+    page.locator('#top a[href="#work"]').click()
     for chapter in ["02","01"]:
         page.locator('#stack a[href="#case-'+chapter+'"]').click()
         page.wait_for_timeout(150)

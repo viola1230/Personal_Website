@@ -33,31 +33,35 @@
 </nav>
 </header>
 <main id="main">
-<section class="frame relative min-h-svh items-center content-center pt-[calc(var(--header)+var(--spacing)*2)] pb-28 compact:pb-20" id="top" aria-label="首页" data-en-aria-label="Overview">
- <div class="col-span-full flex justify-end items-center gap-3 text-muted text-note mb-2 pc:mb-0 compact:mb-0" id="wave-tools">
-   <span data-hint><span data-en="Move or hold to shape the letters">移动或按住，改变字形</span></span><span data-still hidden><span data-en="Motion paused">字形动画已暂停</span></span>
-       <button type="button" class="circle group" id="wave-toggle" aria-label="暂停字形动画" data-en-aria-label="Pause animation" data-play-zh="播放字形动画" data-play-en="Play animation" aria-pressed="false">
-        <svg class="size-4 fill-current" viewBox="0 0 16 16" aria-hidden="true"><path class="hidden group-aria-pressed:block" d="M4 2 14 8 4 14Z"/><path class="group-aria-pressed:hidden" d="M4 2h2.5v12H4zm5.5 0H12v12H9.5z"/></svg>
-    </button>
- </div>
- <h1 class="relative col-span-full h-art text-accent select-none" aria-label="VIOLA">
-  <canvas id="wave" class="size-full block touch-pan-y touch-pinch-zoom" aria-hidden="true"></canvas>
-  <span aria-hidden="true" class="absolute inset-0 flex justify-center items-center text-logo font-black tracking-tighter pointer-events-none">VIOLA</span>
+<section class="relative isolate h-press overflow-clip bg-portrait text-portrait-ink" id="top" aria-label="首页" data-en-aria-label="Overview">
+ <h1 class="absolute inset-0 select-none text-press-fallback font-black grid place-items-center" aria-label="Viola Huang · 黄蕙">
+  <canvas id="portrait" data-name="Viola Huang" class="absolute inset-0 block size-full touch-pan-y touch-pinch-zoom" aria-hidden="true"></canvas>
+  <span class="absolute pointer-events-none">Viola Huang</span>
+  <span class="absolute inset-0 pointer-events-none" data-print></span>
+  <span class="absolute inset-0 pointer-events-none" data-grain></span>
  </h1>
- <div class="subgrid items-center gap-y-5 compact:gap-y-3 mt-5 compact:mt-1 pc:mt-3" data-opening>
-  <div class="col-span-full wide:col-span-9">
-   <p class="font-serif text-ink text-tagline pc:text-descriptor tracking-title leading-tag whitespace-pre-line pc:whitespace-normal text-balance"><span data-en="I bring product and marketing judgment to applied AI.">把产品与营销判断，
+  <div class="frame relative h-full items-start content-start pointer-events-none">
+  <div class="col-span-full pc:col-span-3 mt-press-copy pc:mt-byline" data-opening>
+   <strong class="font-semibold text-press-label tracking-tight"><span data-en="Creative GenAI">Creative GenAI</span></strong>
+   <p class="text-inherit text-note pc:text-base leading-snug mt-1 pc:whitespace-pre-line"><span data-en="I bring product and marketing judgment to applied AI.">把产品与营销判断，
 做成能落地的 AI 交付。</span></p>
-   <p class="mt-3 compact:mt-1 max-w-measure"><span data-en="From big tech PM to AI / FDE. I used to translate user needs into product decisions. Now I build AI workflows and own the outcome.">从大厂产品经理到 AI / FDE。过去，我在用户、业务与工程之间定义问题。现在，我亲手搭建 AI 工作流，对交付结果负责。</span></p>
+   <a class="inline-flex gap-2 items-center min-h-11 pc:mt-2 pointer-events-auto text-note pc:text-base group" href="#work">
+    <span class="border-b border-current group-hover:border-transparent"><span data-en="View selected work">查看代表案例</span></span><svg aria-hidden="true" class="size-5 shrink-0 rotate-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>   </a>
   </div>
-  <a class="col-span-full wide:col-span-3 wide:justify-self-end pill bg-ink text-canvas px-5 gap-5 h-12 wide:h-primary compact:h-11" href="#work"><span data-en="View selected work">查看代表案例</span><svg aria-hidden="true" class="size-5 shrink-0 rotate-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  <div class="absolute bottom-dock pc:bottom-overlay left-gutter right-gutter flex items-center gap-x-4 flex-wrap text-note" id="portrait-tools" data-opening>
+   <div class="hidden pc:block w-full opacity-80">
+    <span data-hint><span data-en="Move over the portrait. Hold to scatter.">滑过肖像，长按打散网点</span></span><span data-still hidden><span data-en="Motion paused">动画已暂停</span></span>
+   </div>
+   <button id="demo" class="pointer-events-auto min-h-11 group" aria-pressed="false">
+     <span class="border-b group-hover:border-transparent group-aria-pressed:hidden"><span data-en="Demo">演示交互</span></span>
+     <span class="border-b hidden group-aria-pressed:inline"><span data-en="Stop demo">结束演示</span></span>
+   </button>
+   <button id="wave-toggle" class="pointer-events-auto min-h-11 group" aria-pressed="false">
+     <span class="border-b group-hover:border-transparent group-aria-pressed:hidden"><span data-en="Pause animation">暂停动画</span></span>
+     <span class="border-b hidden group-aria-pressed:inline"><span data-en="Play animation">播放动画</span></span>
+   </button>
+  </div>
  </div>
- <div id="status" class="absolute bottom-dock pc:bottom-overlay compact:bottom-3 inset-x-gutter flex flex-wrap items-center gap-x-3 gap-y-1 compact:gap-y-0 pr-24 text-note compact:text-micro text-body" data-opening>
-   <span class="whitespace-nowrap"><span data-en="Open for collaborations">开放合作</span></span>
-   <span class="whitespace-nowrap"><span data-en="AI delivery &amp; branding">AI 交付与品牌项目</span></span>
-   <span class="whitespace-nowrap"><span data-en="Dates on request">档期面议</span></span>
-   <span class="whitespace-nowrap"><span data-en="Shanghai / Remote">上海 / 远程</span></span>
-  </div>
 </section>
 <section id="collaboration" class="relative isolate overflow-clip" aria-label="与 AI 共创" data-en-aria-label="Creating with AI">
 <div class="frame min-h-svh content-center py-36 pc:py-28">

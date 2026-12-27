@@ -18,6 +18,7 @@ add_action('admin_menu',static function(){
 });
 function viola_field_label($key){
     $labels=[
+        'showPortrait'=>'使用半调肖像首屏','portraitImage'=>'替换肖像图片（选填，上传后原图会公开）','profileLabel'=>'首屏定位','portraitHint'=>'肖像交互说明','demo'=>'演示交互','stopDemo'=>'结束演示',
         'zh'=>'中文','en'=>'English','name'=>'名称','chineseName'=>'中文名','location'=>'所在地','email'=>'公开收件邮箱','social'=>'社交链接',
         'href'=>'网址','response'=>'预计回复时间','services'=>'项目类型','availability'=>'档期','workMode'=>'合作地点','pastEmployer'=>'曾任职于',
         'portrait'=>'肖像','status'=>'状态','role'=>'角色 / 身份','languages'=>'工作语言','bio'=>'个人介绍','siteTitle'=>'网页标题','timezone'=>'时区',
@@ -49,7 +50,7 @@ function viola_clean($raw,$schema,$key){
     if($key==='email' && $entered!=='' && !is_email($entered))wp_die('请检查收件邮箱。');
     if($key==='timezone' && !in_array($entered,timezone_identifiers_list(),true))wp_die('请选择有效时区。');
     if($key==='id')return sanitize_key($entered);
-    if(in_array($key,['url','href','video','poster','image','portrait'],true)){
+    if(in_array($key,['url','href','video','poster','image','portrait','portraitImage'],true)){
         if(preg_match('~^/(images|films)/[a-zA-Z0-9_.-]+$~D',$entered))return $entered;
         return esc_url_raw($entered,['https','http']);
     }
@@ -80,7 +81,7 @@ function viola_input($name,$key,$value){
         foreach(timezone_identifiers_list() as $id)echo '<option '.selected($value,$id,false).'>'.esc_html($id).'</option>';
         echo '</select>';
     }else{
-        $media=in_array($key,['image','video','poster','portrait'],true);
+        $media=in_array($key,['image','video','poster','portrait','portraitImage'],true);
         if(!$media && ($key==='zh'||$key==='en'||strlen($value)>90)){
             echo '<textarea class="large-text" name="'.$field.'" rows="'.(strlen($value)>90?4:2).'">'.esc_textarea($value).'</textarea>';
         }else{
@@ -123,7 +124,7 @@ function viola_editor(){
       'cases'=>'正式案例需取消概念标记，并补齐客户类型、年份、结果和可核实的出处网址。',
       'studio'=>'英文宣言按动画片段编辑。建议保持短句。影像按顺序嵌入前两句，每段各选一个视频和封面。',
       'testimonials'=>'引言、姓名、职务与出处的中英文全部填好后才会显示。',
-      'metrics'=>'留空的数值不会显示。','hero'=>'定位句可用换行控制手机排版。VIOLA 使用定制字形，其他名字自动切换为动态文本。',
+      'metrics'=>'留空的数值不会显示。','hero'=>'默认使用已有网点数据，未包含原照。可选用公开照片替换。关闭半调肖像会切换为波动字标。',
     ];
     echo '<div class="wrap"><h1>作品集内容</h1><nav class="nav-tab-wrapper">';
     foreach($tabs as $id=>$title)echo '<a class="nav-tab '.($tab===$id?'nav-tab-active':'').'" href="'.esc_url(admin_url('admin.php?page=viola&tab='.$id)).'">'.esc_html($title).'</a>';

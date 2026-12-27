@@ -1,3 +1,4 @@
+<?php if ($hero['showPortrait']) { require __DIR__.'/portrait.php'; return; } ?>
 <section class="frame relative min-h-svh items-center content-center pt-[calc(var(--header)+var(--spacing)*2)] pb-28 compact:pb-20" id="top" <?=viola_attr($ui['intro'])?>>
  <div class="col-span-full flex justify-end items-center gap-3 text-muted text-note mb-2 pc:mb-0 compact:mb-0" id="wave-tools">
    <span data-hint><?=viola_text($hero['hint'])?></span><span data-still hidden><?=viola_text($hero['still'])?></span>

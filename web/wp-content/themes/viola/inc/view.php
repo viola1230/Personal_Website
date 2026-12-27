@@ -9,7 +9,10 @@ function viola_content() {
     if ($data===null) {
         $data=viola_defaults();
         if (!defined('VIOLA_STATIC')) {
-            foreach ($data as $key=>$value) $data[$key]=get_option('viola_'.$key,$value);
+            foreach ($data as $key=>$value) {
+                $saved=get_option('viola_'.$key,$value);
+                $data[$key]=array_is_list($value) ? $saved : array_replace($value,$saved);
+            }
         }
     }
     return $data;

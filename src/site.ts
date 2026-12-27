@@ -1,3 +1,4 @@
+import { portrait } from "./halftone";
 import { gsap } from "gsap";
 import { wave } from "./wave";
 import { studio } from "./studio";
@@ -211,7 +212,8 @@ contact();
 cursor();
 entrance();
 studio(reduced);
-wave(reduced);
+if (byId("portrait")) portrait();
+else wave(reduced);
 new ResizeObserver(scrollState).observe(document.body);
 addEventListener("scroll", scrollState, { passive: true });
 addEventListener("resize", scrollState);

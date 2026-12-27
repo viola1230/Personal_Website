@@ -61,6 +61,31 @@
           "color": "#BCBCB9"
         },
         {
+          "slug": "portrait",
+          "name": "portrait",
+          "color": "#08070B"
+        },
+        {
+          "slug": "portrait-ink",
+          "name": "portrait-ink",
+          "color": "#F5F2FF"
+        },
+        {
+          "slug": "portrait-type",
+          "name": "portrait-type",
+          "color": "#9451FF"
+        },
+        {
+          "slug": "portrait-dot",
+          "name": "portrait-dot",
+          "color": "#050309"
+        },
+        {
+          "slug": "portrait-fill",
+          "name": "portrait-fill",
+          "color": "#9151FF"
+        },
+        {
           "slug": "accent",
           "name": "accent",
           "color": "#7C1DFF"
