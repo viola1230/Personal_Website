@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Collaboration from "./Collaboration";
-import ViolaWave from "./ViolaWave";
+import Portrait from "./Portrait";
 import { useEffect, useState } from "react";
 import {
   capabilities,
@@ -101,40 +101,7 @@ function Header({ lang, toggle }: { lang: Lang; toggle: () => void }) {
   );
 }
 
-function Intro({ lang }: { lang: Lang }) {
-  return (
-    <section className="hero frame" id="top">
-      <div className="intro-copy">
-        <ViolaWave lang={lang} />
-        <div className="hero-caption">
-          <div>
-            <div className="line-window">
-              <p className="tagline rise">{hero.tagline[lang]}</p>
-            </div>
-            <div className="line-window summary">
-              <p className="rise">{hero.intro[lang]}</p>
-            </div>
-          </div>
-          <div className="line-window action">
-            <a href="#work" className="primary pill rise">
-              {ui.explore[lang]}
-              <Arrow angle={90} />
-            </a>
-          </div>
-        </div>
-      </div>
-      <div className="line-window status-window">
-        <div className="status rise">
-          {[profile.status, profile.services, profile.availability, profile.workMode].map(
-            (item, index) => (
-              <span key={index}>{item[lang]}</span>
-            ),
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
+
 
 function Work({ lang }: { lang: Lang }) {
   return (
@@ -344,7 +311,7 @@ export default function Home() {
       <Effects />
       <Header lang={lang} toggle={toggle} />
       <main>
-        <Intro lang={lang} />
+        <Portrait lang={lang} />
         <Collaboration lang={lang} />
         {evidence.length > 0 && (
           <section className="frame evidence" id="outcomes" aria-label={ui.evidence[lang]}>
