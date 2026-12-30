@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When AI follows the conversation, the team can skip the recap.">
+<meta property="og:title" content="Workspace · Viola Huang">
+<meta property="og:description" content="When AI follows the conversation, the team can skip the recap.">
+<link rel="icon" href="../../web/wp-content/themes/viola/assets/icon.svg">
+<link rel="alternate" hreflang="zh" href="../../work/workspace/?lang=zh">
+<script>
+(()=>{const root=document.documentElement,params=new URLSearchParams(location.search);
+let lang=params.get('lang')
+try{
+ if(localStorage.theme==='dark')root.dataset.theme='dark'
+ if(localStorage.motion==='off')root.dataset.still=''
+ if(!['en','zh'].includes(lang))lang=localStorage.lang
+ else localStorage.lang=lang
+}catch{}
+if(['zh','en'].includes(lang)&&!root.lang.startsWith(lang)&&true){
+ const url=new URL(document.querySelector('[hreflang]').href)
+ params.set('lang',lang);url.search=params;url.hash=location.hash;location.replace(url)
+}
+})()
+</script>
+<title>Workspace · Viola Huang</title>
+<link rel="stylesheet" href="../../web/wp-content/themes/viola/assets/css/site.css">
+<script defer src="../../web/wp-content/themes/viola/assets/js/site.js"></script>
+</head>
+<body data-page="workspace" data-lang="en">
+<a class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-canvas" href="#main">Skip to content</a>
+<header id="mast"><div id="progress"></div>
+<nav class="frame" aria-label="Main navigation">
+ <a class="wordmark" href="../../index.en.html?lang=en#top">Viola Huang <span>黄蕙</span></a>
+ <span class="hidden wide:block col-span-2 text-note">Creative GenAI · Shanghai</span>
+ <a class="action desktop:hidden" href="../../index.en.html?lang=en#work">Work</a>
+ <div class="nav-links">
+ <a class="action" data-nav="work" href="../../index.en.html?lang=en#work">Work</a><a class="action" data-nav="agents" href="../../index.en.html?lang=en#agents">Agents</a><a class="action" data-nav="products" href="../../index.en.html?lang=en#products">Products</a><a class="action" data-nav="about" href="../../index.en.html?lang=en#about">About</a> </div>
+ <div class="tools">
+ <button class="circle" id="style-toggle" data-dark="Use dark theme" data-light="Use light theme" aria-label="Use dark theme"><span class="symbol" aria-hidden="true"></span></button>
+ <a class="action" id="language" href="../../work/workspace/?lang=zh" aria-label="Switch to Chinese">EN / 中</a>
+  <a href="../../index.en.html?lang=en#contact" class="pill primary hidden desktop:inline-flex">Contact ↗</a>
+ <button class="circle desktop:hidden" id="menu-open" aria-label="Menu" aria-expanded="false">☰</button>
+ </div>
+</nav>
+</header>
+<dialog id="menu">
+ <button class="circle ml-auto" data-close aria-label="Close">×</button>
+ <a href="../../index.en.html?lang=en#work" class="action text-sub">Work ↗</a><a href="../../index.en.html?lang=en#agents" class="action text-sub">Agents ↗</a><a href="../../index.en.html?lang=en#products" class="action text-sub">Products ↗</a><a href="../../index.en.html?lang=en#about" class="action text-sub">About ↗</a><a href="../../index.en.html?lang=en#contact" class="action text-sub">Contact ↗</a> </dialog>
+<main id="main">
+ <section id="top" class="frame project-top gap-y-7">
+ <div class="col-span-full"><div class="switches justify-between"><a data-return class="action" href="../../index.en.html?lang=en#workspace">↙ Back to source</a><button class="pill" data-share>Copy project link ↗</button></div></div>
+ <div class="col-span-full pc:col-span-4"><div class="eyebrow">Product &amp; GTM</div><h2>Workspace</h2></div>
+ <div class="col-span-full pc:col-span-8 space-y-6"><h1 class="text-title font-serif leading-display">When AI follows the conversation, the team can skip the recap.</h1>
+ <div class="switches"><span class="badge">Internal use by 8 people · Preparing for market</span>Go-to-market &amp; product feedback</div>
+ <p>I focused the first demo on one handoff. Start with the original message, verify its source, then check the task and owner.</p><p>The team builds with Claude Code. I lead go-to-market and collect product feedback. Use is currently internal.</p></div></section>
+  <section class="chapter frame gap-y-6">
+ <div class="col-span-full pc:col-span-5 space-y-6"><h2>Context over control</h2><p>Decisions made in chat and meetings often need explaining all over again when work starts.</p><p>Context over control. One agent organizes the tasks, another checks owners and acceptance criteria. A person decides whether to send them.</p></div>
+ <div class="col-span-full pc:col-start-7 pc:col-span-6"><div class="demo"><figure class=""><a class="art group" href="../../web/wp-content/themes/viola/assets/work/demo.jpg" data-open="demo" data-label="Workspace" data-info="Demo cover" data-cover="../../web/wp-content/themes/viola/assets/work/demo.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/demo.jpg" alt="Workspace · Demo cover"><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Demo cover</figcaption></figure><p class="note mt-4">Messages are rewritten and instructions illustrative. The recording ends at review. No tasks were sent.</p></div></div></section>
+ <section class="chapter frame gap-y-6" id="launch">
+ <div class="col-span-full pc:col-span-5"><h2>Launch materials</h2><p class="mt-6">Planned test · Can a team complete its first assignment and reuse the workflow for the next task?</p></div>
+ <div class="col-span-full pc:col-span-6 pc:col-start-7"><div data-steps="launch"><div class="switches mb-5"><button data-select="0" class="pill"><img class="size-8 rounded-chip object-cover" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/source.jpg" alt="Finding the original message · Rewritten example and task list">01</button><button data-select="1" class="pill"><img class="size-8 rounded-chip object-cover" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/review.jpg" alt="Reviewing owners · Assignment preview">02</button></div><div data-panel><figure class=""><a class="art group" href="../../web/wp-content/themes/viola/assets/work/source.jpg" data-open="source" data-label="Finding the original message" data-info="Rewritten example and task list" data-cover="../../web/wp-content/themes/viola/assets/work/source.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/source.jpg" alt="Finding the original message · Rewritten example and task list"><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Rewritten example and task list</figcaption></figure></div><div data-panel><figure class=""><a class="art group" href="../../web/wp-content/themes/viola/assets/work/review.jpg" data-open="review" data-label="Reviewing owners" data-info="Assignment preview" data-cover="../../web/wp-content/themes/viola/assets/work/review.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/review.jpg" alt="Reviewing owners · Assignment preview"><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Assignment preview</figcaption></figure></div><div class="switches mt-3"><button class="circle" data-delta="-1" aria-label="Previous">←</button><span data-count aria-live="polite"></span><button class="circle" data-delta="1" aria-label="Next">→</button></div></div></div></section>
+  <div class="frame my-section-gap"><div class="col-span-full switches justify-between"><a data-return class="action" href="../../index.en.html?lang=en#workspace">↙ Back to source</a>
+ <a class="pill primary" href="../../index.en.html?lang=en#work">View work ↗</a>
+ </div></div>
+</main>
+<footer id="contact" tabindex="-1">
+ <div class="frame gap-y-8">
+ <h2 class="col-span-full pc:col-span-4">Get in touch</h2>
+ <div class="col-span-full pc:col-span-8">
+ <a class="email" href="mailto:viola1230@foxmail.com">viola1230@foxmail.com</a>
+ <div class="switches mt-5">
+ <button class="pill" data-copy="viola1230@foxmail.com">Copy email</button> <a class="action" href="#top">Back to top ↑</a>
+ </div></div>
+ <div class="signature">Viola Huang</div>
+ </div>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+ <div class="flex items-center justify-between gap-3">
+ <h2 class="text-sub" id="viewer-title"></h2>
+ <div class="flex gap-2">
+ <button id="zoom" class="circle" aria-label="Zoom">＋</button>
+ <button class="circle" data-close autofocus aria-label="Close">×</button></div>
+ </div>
+ <div id="screen"></div>
+ <div id="waiting" role="status" hidden>Loading…</div>
+ <div id="failed" role="alert" hidden>Media unavailable <button class="pill">Retry</button></div>
+ <div id="choices" class="switches"></div><a id="post" class="action" rel="noopener" target="_blank" hidden>Original post ↗</a><p id="info" class="note"></p>
+</dialog>
+<div id="feedback" role="status" data-ok="Copied" data-fail="Select and copy" hidden></div>
+</body></html>

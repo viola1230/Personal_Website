@@ -13,82 +13,92 @@
         {
           "slug": "canvas",
           "name": "canvas",
-          "color": "#050505"
+          "color": "#FAF8EE"
         },
         {
           "slug": "ink",
           "name": "ink",
-          "color": "#F5F5F2"
+          "color": "#221B37"
         },
         {
           "slug": "body",
           "name": "body",
-          "color": "#C9C9C6"
+          "color": "#342B49"
         },
         {
           "slug": "muted",
           "name": "muted",
-          "color": "#B2B2AF"
+          "color": "#635B70"
         },
         {
           "slug": "faint",
           "name": "faint",
-          "color": "#A5A5A2"
+          "color": "#636361"
         },
         {
           "slug": "rule",
           "name": "rule",
-          "color": "#262626"
+          "color": "#DDD6CA"
         },
         {
           "slug": "end",
           "name": "end",
-          "color": "#E5E5E3"
+          "color": "#F3EFDB"
         },
         {
           "slug": "end-ink",
           "name": "end-ink",
-          "color": "#0A0A0A"
+          "color": "#F5F5F2"
         },
         {
           "slug": "end-muted",
           "name": "end-muted",
-          "color": "#50504E"
+          "color": "#BFBFBB"
         },
         {
           "slug": "end-rule",
           "name": "end-rule",
-          "color": "#BCBCB9"
+          "color": "#515151"
         },
         {
           "slug": "portrait",
           "name": "portrait",
-          "color": "#08070B"
+          "color": "#F3EFDB"
         },
         {
           "slug": "portrait-ink",
           "name": "portrait-ink",
-          "color": "#F5F2FF"
+          "color": "#281567"
         },
         {
           "slug": "portrait-type",
           "name": "portrait-type",
-          "color": "#9451FF"
+          "color": "#37118D"
         },
         {
           "slug": "portrait-dot",
           "name": "portrait-dot",
-          "color": "#050309"
+          "color": "#191716"
         },
         {
           "slug": "portrait-fill",
           "name": "portrait-fill",
-          "color": "#9151FF"
+          "color": "#F3EFDB"
         },
         {
           "slug": "accent",
           "name": "accent",
-          "color": "#7C1DFF"
+          "color": "#37118D"
+        },
+        {
+          "slug": "soft",
+          "name": "soft",
+          "color": "#ECE7DF"
+        },
+        {
+          "slug": "on-primary",
+          "name": "on-primary",
+          "color": "#FAF8EE"
         }
       ]
     },
@@ -114,12 +124,12 @@
         {
           "slug": "note",
           "name": "note",
-          "size": "clamp(.8125rem,1.02vw,.9375rem)"
+          "size": "clamp(.875rem,1vw,.97rem)"
         },
         {
           "slug": "read",
           "name": "read",
-          "size": "clamp(1rem,1.18vw,1.3125rem)"
+          "size": "clamp(1rem,1.18vw,1.125rem)"
         },
         {
           "slug": "sub",
@@ -134,7 +144,7 @@
         {
           "slug": "title",
           "name": "title",
-          "size": "clamp(2.95rem,6vw,7.75rem)"
+          "size": "clamp(1.8rem,4.25vw,4rem)"
         }
       ]
     }

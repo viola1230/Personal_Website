@@ -11,7 +11,13 @@ const rebuild = () => {
 rebuild();
 for (const root of ["src", "web/wp-content/themes/viola"]) {
   watch(root, { recursive: true }, (_, name) => {
-    if (!name || name === "generated.css" || name === "theme.json" || /^assets\/(js|css)/.test(name))
+    if (
+      !name ||
+      name === "generated.css" ||
+      name.endsWith("fallback.svg") ||
+      name === "theme.json" ||
+      /^assets\/(js|css)/.test(name)
+    )
       return;
     clearTimeout(timer);
     timer = setTimeout(rebuild, 180);

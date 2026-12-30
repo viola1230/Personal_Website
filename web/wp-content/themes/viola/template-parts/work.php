@@ -1,32 +1,30 @@
-<section id="work" class="section" <?=viola_attr($ui['work'])?>>
-<?php viola_heading('work'); ?>
-<div class="space-y-chapter">
-<?php foreach($data['cases'] as $index=>$case):
- $n=viola_num($index+1);
- $verified=!$case['concept'] && $case['year'] && viola_url($case['source']) && $case['clientType']['zh'] && $case['clientType']['en'] && $case['result']['zh'] && $case['result']['en'];
-?>
-<article id="case-<?=$n?>" class="frame gap-y-row">
- <div class="col-span-full pc:col-span-4 eyebrow self-center"><?=$n?> &nbsp;/&nbsp; <?=viola_text($case['category'])?></div>
- <div class="col-span-full pc:col-span-8 flex items-center gap-4 flex-wrap">
-  <h3 class="text-head"><?=viola_text($case['title'])?></h3>
-  <?php if($verified):?><span class="text-muted"><?=viola_text($case['clientType'])?> · <?=viola_escape($case['year'])?></span>
-  <?php else:?><span class="badge"><?=viola_text($ui['concept'])?></span><?php endif;?>
- </div>
- <a class="relative group col-span-full rounded-frame overflow-hidden" data-art href="#details-<?=$n?>" <?=viola_attr($case['title'])?>>
-  <img class="art aspect-phone pc:aspect-case" width="1800" height="880" loading="lazy" src="<?=viola_url($case['image'])?>" <?=viola_attr($case['alt'],'alt')?>>
-  <span class="pointer-events-none absolute left-1/2 top-1/2 -translate-1/2 bg-label text-black rounded-full size-badge inline-flex justify-center items-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity"><?=viola_text($ui['view'])?></span>
- </a>
- <dl id="details-<?=$n?>" class="subgrid">
-  <?php foreach(['problem'=>'problem','role'=>'role','delivery'=>'delivery',($verified?'outcome':'target')=>($verified?'result':'metric')] as $label=>$value):?>
-  <div class="subgrid py-5 border-t border-rule wide:col-start-5 wide:col-end-13">
-    <dt class="col-span-1 pc:col-span-3 wide:col-span-2 text-muted text-note pt-1"><?=viola_text($ui[$label])?></dt>
-    <dd class="col-span-3 pc:col-span-9 wide:col-span-6"><?=viola_text($case[$value])?>
-     <?php if($label==='outcome'):?><a href="<?=viola_url($case['source'])?>"><?=viola_text($ui['source'])?> ↗</a><?php endif;?>
-    </dd>
-  </div>
-  <?php endforeach;?>
- </dl>
-</article>
-<?php endforeach;?>
+<?php $list=vitems('gallery');?>
+<section class="chapter" id="brand">
+<div class="frame mb-section-gap gap-y-5">
+ <div class="col-span-full pc:col-span-5"><div class="eyebrow">01　/　<?=ve(viola_content()['spadenoir']['title']['en'])?></div>
+ <h2><?=v('spadenoir','title')?></h2><p class="mt-4"><?=v('spadenoir','role')?> · <?=v('spadenoir','stage')?></p></div>
+ <div class="col-span-full pc:col-start-7 pc:col-span-6 space-y-5"><h3><?=v('spadenoir','problem')?></h3>
+ <p><?=v('spadenoir','decision')?></p><div class="switches"><?php vcase('spadenoir');?><a class="pill" href="#agents"><?=v('spadenoir','pipeline')?> ↓</a></div></div>
 </div>
-</section>
+<div id="work">
+ <div class="frame gap-y-5 mb-5">
+ <?php vheading('spadenoir','work','col-span-full');?>
+ <?php if($list):?>
+ <div class="col-span-full flex flex-wrap items-center justify-between gap-y-3">
+ <div class="switches" id="filters">
+ <?php foreach(['all','film','image','board'] as $kind):if($kind!=='all'&&!in_array($kind,array_column($list,'kind'),true))continue;?>
+ <button class="pill" data-filter="<?=$kind?>" aria-pressed="<?=$kind==='all'?'true':'false'?>"><?=vu($kind)?></button>
+ <?php endforeach;?></div>
+ <div class="switches"><span id="index" class="note mr-2" aria-live="polite"></span>
+ <button class="circle" data-move="-1" aria-label="<?=vu('prev')?>">←</button><button class="circle" data-move="1" aria-label="<?=vu('next')?>">→</button></div>
+ </div><?php endif;?></div>
+ <div id="gallery"><div id="track">
+ <?php foreach(array_values($list) as $i=>$m):
+  $id=$m['id'];$path=$id==='boards'?vlink('spadenoir','boards'):($id==='aurora'&&!$m['video']?'#agents':'');?>
+ <a <?=$path?'class="poster" href="'.$path.'"':vmedia($m,'poster','',true)?> data-kind="<?=ve($m['kind'])?>" data-card="<?=ve($id)?>" draggable="false">
+ <?php if($m['image'])vpicture($m);else echo '<span class="process-print">✳<br>15″</span>';?>
+ <i class="sequence"><?=vn($i+1)?></i><span class="media-icon"><?=$m['video']?'▶':'↗'?></span>
+ <span class="caption"><strong><?=vt($m['label'])?></strong><?=vt($m['caption'])?><?=$m['video']?'　/　'.ve($m['duration']).vu('seconds'):($m['kind']==='film'&&!$path?' · '.vu('still'):'')?></span>
+ </a>
+ <?php endforeach;?></div></div>
+</div></section>

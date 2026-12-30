@@ -1,660 +1,1413 @@
 {
-  "capabilities": [
-    {
-      "title": {
-        "zh": "AI / FDE 交付",
-        "en": "AI / FDE delivery"
-      },
-      "items": [
-        {
-          "zh": "现场调研与需求定义",
-          "en": "Field research and problem definition"
-        },
-        {
-          "zh": "AI 产品原型与验证",
-          "en": "AI prototyping and validation"
-        },
-        {
-          "zh": "工作流设计与自动化",
-          "en": "Workflow design and automation"
-        },
-        {
-          "zh": "评估、人工复核与交接",
-          "en": "Evaluation, human review and handover"
-        }
-      ]
+  "profile": {
+    "title": {
+      "zh": "黄蕙 Viola Huang · Marketing Engineer",
+      "en": "Viola Huang · Marketing Engineer"
     },
-    {
-      "title": {
-        "zh": "营销 / 品牌",
-        "en": "Marketing / Brand"
-      },
-      "items": [
-        {
-          "zh": "产品定位与价值表达",
-          "en": "Product positioning and messaging"
-        },
-        {
-          "zh": "品牌叙事与语气指南",
-          "en": "Brand narrative and voice guidelines"
-        },
-        {
-          "zh": "营销内容策划与制作",
-          "en": "Campaign planning and content production"
-        },
-        {
-          "zh": "中英日多语言内容适配",
-          "en": "Content adaptation in Chinese, English and Japanese"
-        }
-      ]
-    }
-  ],
-  "cases": [
-    {
-      "concept": true,
-      "title": {
-        "zh": "从访谈到产品决策",
-        "en": "From interviews to decisions"
-      },
-      "category": {
-        "zh": "AI 工作流",
-        "en": "AI workflows"
-      },
-      "clientType": {
-        "zh": "",
-        "en": ""
-      },
-      "year": "",
-      "source": "",
-      "image": "/images/flow.webp",
-      "alt": {
-        "zh": "层叠的透明玻璃板",
-        "en": "Stacked glass sheets in grayscale"
-      },
-      "problem": {
-        "zh": "访谈记录散落各处，产品团队如何在评审时迅速找到支持某个判断的原话？",
-        "en": "When interview notes are scattered, how can a product team quickly find the quotes behind a decision?"
-      },
-      "role": {
-        "zh": "以 FDE 的角色梳理研究流程，和产品经理一起定义什么样的引用才可信。",
-        "en": "As the FDE, map the research process and agree with product managers on what counts as a reliable citation."
-      },
-      "delivery": {
-        "zh": "设计一条可追溯的工作流。AI 提取主题、关联原文，研究员核对语境，再决定哪些证据进入评审。",
-        "en": "Design a traceable workflow. AI groups themes and links the source material. A researcher checks the context and decides what goes into the review."
-      },
-      "metric": {
-        "zh": "证据查找耗时变化",
-        "en": "Change in time to find evidence"
-      },
-      "result": {
-        "zh": "",
-        "en": ""
-      }
+    "headline": {
+      "zh": "我用 AI 做品牌、搭 Agent，把产品推向市场。",
+      "en": "I run a one-person brand with AI, build agents and bring products to market."
     },
-    {
-      "concept": true,
-      "title": {
-        "zh": "同一个品牌，三种语言",
-        "en": "One voice across three languages"
-      },
-      "category": {
-        "zh": "品牌与内容",
-        "en": "Brand & content"
-      },
-      "clientType": {
-        "zh": "",
-        "en": ""
-      },
-      "year": "",
-      "source": "",
-      "image": "/images/print.webp",
-      "alt": {
-        "zh": "两本品牌手册的黑白模型",
-        "en": "Two monochrome brand book mockups"
-      },
-      "problem": {
-        "zh": "同一句产品承诺，翻译后意思准确，读起来却不像同一个品牌。如何让本地编辑保留判断空间？",
-        "en": "Accurate translations of a product promise can still sound like different brands. How can local editors keep room for judgment?"
-      },
-      "role": {
-        "zh": "从产品定位出发，划分必须一致的事实和可以因市场而异的表达。",
-        "en": "Start with positioning. Separate facts that must stay consistent from language that can vary by market."
-      },
-      "delivery": {
-        "zh": "设计中英日语气指南、示例库与审稿流程。AI 标出术语偏差，编辑决定语气和文化取舍。",
-        "en": "Draft a Chinese, English and Japanese voice guide, examples and a review process. AI flags inconsistent terms. Editors make the cultural and tonal calls."
-      },
-      "metric": {
-        "zh": "单篇平均修改轮次变化",
-        "en": "Change in review rounds per piece"
-      },
-      "result": {
-        "zh": "",
-        "en": ""
-      }
-    }
-  ],
-  "experiments": [
-    {
-      "title": {
-        "zh": "访谈信号筛选器",
-        "en": "Interview signals"
-      },
-      "tag": {
-        "zh": "AI 原型",
-        "en": "AI demo"
-      },
-      "image": "/images/signal.webp",
-      "tested": false,
-      "url": "",
-      "hypothesis": {
-        "zh": "如果每条摘要都能跳回原话，产品经理能否更快判断一条需求是否值得跟进？",
-        "en": "Would linking each summary to the exact quote help a PM decide faster which requests to pursue?"
-      }
+    "work": {
+      "zh": "看作品",
+      "en": "View work"
     },
-    {
-      "title": {
-        "zh": "一份简报，多种开场",
-        "en": "One brief, many openings"
-      },
-      "tag": {
-        "zh": "内容实验",
-        "en": "Marketing"
-      },
-      "image": "/images/letter.webp",
-      "tested": false,
-      "url": "",
-      "hypothesis": {
-        "zh": "保持产品卖点不变，只改写开场场景，能否让更多目标读者继续阅读？",
-        "en": "If the product promise stays the same, can changing the opening scene keep more target readers engaged?"
-      }
-    },
-    {
-      "title": {
-        "zh": "跨语言的品牌语气",
-        "en": "Voice across languages"
-      },
-      "tag": {
-        "zh": "品牌研究",
-        "en": "Brand"
-      },
-      "image": "/images/form.webp",
-      "tested": false,
-      "url": "",
-      "hypothesis": {
-        "zh": "用成对的正反例说明品牌语气，能否减少不同语言编辑之间的审稿分歧？",
-        "en": "Could paired examples of what fits and what doesn’t reduce disagreements among editors working in different languages?"
-      }
-    }
-  ],
-  "hero": {
-    "name": "VIOLA",
-    "tagline": {
-      "zh": "把产品与营销判断，\n做成能落地的 AI 交付。",
-      "en": "I bring product and marketing judgment to applied AI."
+    "projects": {
+      "zh": "看项目",
+      "en": "Explore projects"
     },
     "hint": {
-      "zh": "移动或按住，改变字形",
-      "en": "Move or hold to shape the letters"
-    },
-    "still": {
-      "zh": "动画已暂停",
-      "en": "Motion paused"
-    },
-    "play": {
-      "zh": "播放动画",
-      "en": "Play animation"
-    },
-    "pause": {
-      "zh": "暂停动画",
-      "en": "Pause animation"
-    },
-    "intro": {
-      "zh": "从大厂产品经理到 AI / FDE。过去，我在用户、业务与工程之间定义问题。现在，我亲手搭建 AI 工作流，对交付结果负责。",
-      "en": "From big tech PM to AI / FDE. I used to translate user needs into product decisions. Now I build AI workflows and own the outcome."
-    },
-    "showPortrait": true,
-    "portraitImage": "",
-    "profileLabel": {
-      "zh": "Creative GenAI",
-      "en": "Creative GenAI"
-    },
-    "portraitHint": {
       "zh": "滑过肖像，长按打散网点",
-      "en": "Move over the portrait. Hold to scatter."
+      "en": "Move over the portrait. Press to scatter."
     },
     "demo": {
       "zh": "演示交互",
-      "en": "Demo"
+      "en": "Try demo"
     },
-    "stopDemo": {
+    "stop": {
       "zh": "结束演示",
-      "en": "Stop demo"
-    }
-  },
-  "metrics": [
-    {
-      "label": {
-        "zh": "已交付项目",
-        "en": "Projects delivered"
-      },
-      "value": ""
-    },
-    {
-      "label": {
-        "zh": "工作流每月节省工时",
-        "en": "Hours saved per month"
-      },
-      "value": ""
-    },
-    {
-      "label": {
-        "zh": "团队持续使用率",
-        "en": "Team retention rate"
-      },
-      "value": ""
-    }
-  ],
-  "navLinks": [
-    {
-      "id": "work",
-      "label": {
-        "zh": "案例",
-        "en": "Work"
-      }
-    },
-    {
-      "id": "method",
-      "label": {
-        "zh": "方法",
-        "en": "Method"
-      }
-    },
-    {
-      "id": "about",
-      "label": {
-        "zh": "关于",
-        "en": "About"
-      }
-    }
-  ],
-  "offers": [
-    {
-      "title": {
-        "zh": "顾问",
-        "en": "Advisory"
-      },
-      "text": {
-        "zh": "一起梳理现有流程，判断哪里值得引入 AI，哪里应该维持人工处理。",
-        "en": "We review your process and decide where AI is worth trying and where people should stay hands-on."
-      }
-    },
-    {
-      "title": {
-        "zh": "项目",
-        "en": "Projects"
-      },
-      "text": {
-        "zh": "从具体业务问题出发，共同完成 AI 工作流、产品原型或品牌内容的设计与交付。",
-        "en": "We start with a business problem and build an AI workflow, a product prototype or brand content together."
-      }
-    },
-    {
-      "title": {
-        "zh": "分享",
-        "en": "Talks"
-      },
-      "text": {
-        "zh": "围绕产品判断、AI 实践或多语言内容，为团队准备专题分享与工作坊。",
-        "en": "I run talks and workshops on product judgment, applied AI and multilingual content."
-      }
-    }
-  ],
-  "principles": [
-    {
-      "title": {
-        "zh": "从现场的一次操作开始",
-        "en": "Watch the work happen"
-      },
-      "text": {
-        "zh": "请使用者带我走一遍真实任务。哪一步在等人，哪一步在重复录入，哪一步最怕出错？先找出值得改变的环节。",
-        "en": "I ask someone to walk me through a real task. Where do they wait, repeat an entry or worry about a mistake? That tells us what is worth changing."
-      }
-    },
-    {
-      "title": {
-        "zh": "先约定怎样算做好",
-        "en": "Agree on what good looks like"
-      },
-      "text": {
-        "zh": "选一组典型样本，也保留容易犯错的例外。和团队一起记录当前做法的时间与质量，用同一组样本验收。",
-        "en": "I collect typical examples and tricky exceptions. We record time and quality for the current process and use those same examples to test the new one."
-      }
-    },
-    {
-      "title": {
-        "zh": "把决定权留给人",
-        "en": "Keep people in charge"
-      },
-      "text": {
-        "zh": "让 AI 做提取、归类、比对和初稿。遇到证据不足、涉及客户承诺或需要对外发布时，流程停下，交给明确的负责人确认。",
-        "en": "AI can extract, classify, compare and draft. When evidence is thin, a client commitment is involved or something is going public, the workflow stops for a named reviewer."
-      }
-    },
-    {
-      "title": {
-        "zh": "交付之后，团队能接手",
-        "en": "Design for handover"
-      },
-      "text": {
-        "zh": "把错误记录、人工接管入口和操作说明一起交付。让团队在没有我在场时，也能定位问题、调整流程。",
-        "en": "I include error logs, a manual fallback and operating instructions so the team can diagnose problems and adjust the workflow without me."
-      }
-    }
-  ],
-  "profile": {
-    "name": "Viola Huang",
-    "chineseName": "黄蕙",
-    "location": {
-      "zh": "上海",
-      "en": "Shanghai"
-    },
-    "email": "",
-    "social": {
-      "name": "GitHub",
-      "href": "https://github.com/viola1230"
-    },
-    "response": {
-      "zh": "",
-      "en": ""
-    },
-    "services": {
-      "zh": "AI 交付与品牌项目",
-      "en": "AI delivery & branding"
-    },
-    "availability": {
-      "zh": "档期面议",
-      "en": "Dates on request"
-    },
-    "workMode": {
-      "zh": "上海 / 远程",
-      "en": "Shanghai / Remote"
-    },
-    "pastEmployer": "",
-    "portrait": "",
-    "status": {
-      "zh": "开放合作",
-      "en": "Open for collaborations"
-    },
-    "role": {
-      "zh": "AI / FDE · 产品与营销",
-      "en": "AI / FDE · Product & Marketing"
-    },
-    "languages": {
-      "zh": "中文 · 英语 · 日语",
-      "en": "Chinese · English · Japanese"
-    },
-    "bio": [
-      {
-        "zh": "我叫黄蕙，常驻上海，使用中文、英语和日语工作。过去在互联网大厂做产品经理，我常常需要把同一个问题讲给三种人听。用户在意能否解决眼前的麻烦，业务关心投入是否值得，工程团队需要清楚的边界。",
-        "en": "I’m Viola Huang, based in Shanghai. I work in Chinese, English and Japanese. As a product manager at a large tech company, I had to explain the same problem to three audiences. Users wanted a practical fix, business teams needed to justify the cost, and engineers needed clear boundaries."
-      },
-      {
-        "zh": "现在，我转向 AI 与前线部署工程（FDE），把这份判断带到客户现场。我自己搭建工作流，和使用它的人一起测试，也做营销内容与品牌项目。能否交给团队独立使用，是我判断项目是否完成的标准。",
-        "en": "I’m moving into AI and forward deployed engineering (FDE). I build workflows alongside the people who will use them, and I also work on marketing content and brand projects. For me, a project is ready when the team can run it on its own."
-      }
-    ],
-    "timezone": "Asia/Shanghai",
-    "siteTitle": {
-      "zh": "黄蕙 · AI / FDE · 产品与营销",
-      "en": "Viola Huang · AI / FDE · Product & Marketing"
-    }
-  },
-  "studio": {
-    "replay": {
-      "zh": "重播协作动画",
-      "en": "Replay collaboration"
+      "en": "End demo"
     },
     "pause": {
-      "zh": "暂停视频",
-      "en": "Pause videos"
+      "zh": "暂停动画",
+      "en": "Pause motion"
     },
     "play": {
-      "zh": "播放视频",
-      "en": "Play videos"
-    },
-    "first": {
-      "start": "I",
-      "verb": "create",
-      "with": "with",
-      "keyword": "AI"
-    },
-    "second": {
-      "start": "I",
-      "verb": "design",
-      "middle": "how AI",
-      "end": "creates."
-    },
-    "third": {
-      "start": "I",
-      "verb": "help",
-      "middle": "people use",
-      "end": "what we",
-      "draft": "make",
-      "final": "build"
-    },
-    "films": [
-      {
-        "video": "/films/knot.mp4",
-        "poster": "/films/knot.webp"
-      },
-      {
-        "video": "/films/leaves.mp4",
-        "poster": "/films/leaves.webp"
-      }
-    ],
-    "replayLabel": "Replay",
-    "members": {
-      "researcher": "RESEARCHER",
-      "strategist": "STRATEGIST",
-      "director": "DIRECTOR",
-      "creator": "CREATOR",
-      "editor": "EDITOR"
-    }
-  },
-  "testimonials": [
-    {
-      "quote": {
-        "zh": "",
-        "en": ""
-      },
-      "name": {
-        "zh": "",
-        "en": ""
-      },
-      "role": {
-        "zh": "",
-        "en": ""
-      },
-      "source": {
-        "zh": "",
-        "en": ""
-      },
-      "url": ""
-    }
-  ],
-  "ui": {
-    "intro": {
-      "zh": "首页",
-      "en": "Overview"
-    },
-    "team": {
-      "zh": "与 AI 共创",
-      "en": "Creating with AI"
-    },
-    "home": {
-      "zh": "回到首页",
-      "en": "Home"
-    },
-    "contact": {
-      "zh": "联系我",
-      "en": "Contact"
-    },
-    "toggle": {
-      "zh": "切换至英文",
-      "en": "Switch to Chinese"
-    },
-    "view": {
-      "zh": "查看",
-      "en": "View"
-    },
-    "explore": {
-      "zh": "查看代表案例",
-      "en": "View selected work"
-    },
-    "quotes": {
-      "zh": "合作评价",
-      "en": "Testimonials"
-    },
-    "evidence": {
-      "zh": "交付数据",
-      "en": "Outcomes"
-    },
-    "work": {
-      "zh": "代表案例",
-      "en": "Selected work"
-    },
-    "method": {
-      "zh": "我如何工作",
-      "en": "How I work"
-    },
-    "lab": {
-      "zh": "实验与作品",
-      "en": "Experiments"
-    },
-    "skills": {
-      "zh": "能力",
-      "en": "Capabilities"
+      "zh": "播放动画",
+      "en": "Play motion"
     },
     "about": {
       "zh": "关于我",
       "en": "About me"
     },
-    "collaborate": {
-      "zh": "一起工作",
-      "en": "Work with me"
+    "bio": {
+      "zh": "我是黄蕙，住在上海，用中文、英文和日语工作。做产品经理时，我在用户、市场和工程之间厘清需求。从 2024 年 8 月起，我开始把 AI 用在自己的品牌和产品工作里。",
+      "en": "I’m Viola Huang, based in Shanghai. I work in Mandarin, English and Japanese. As a product manager, I translated between users, markets and engineers. In August 2024 I started using AI in depth across my own brand and product work."
     },
-    "problem": {
-      "zh": "问题",
-      "en": "Problem"
+    "question": {
+      "zh": "我最想和创意产品团队一起研究的，是品牌做完第一条满意的视频之后，为什么愿意带着下一批商品回来。",
+      "en": "What brings a brand back with its next collection after the first video it loves? That’s the question I want to explore with creative product teams."
     },
-    "role": {
-      "zh": "我的角色",
-      "en": "My role"
+    "tools": {
+      "zh": "工作工具",
+      "en": "Tools I use"
     },
-    "delivery": {
-      "zh": "交付物",
-      "en": "Deliverable"
+    "toolText": {
+      "zh": "Codex 用于制作流程，Workspace 用于账号运营协作。",
+      "en": "I use Codex for production workflows and Workspace to coordinate account operations."
     },
-    "outcome": {
-      "zh": "指标",
-      "en": "Metric"
+    "contact": {
+      "zh": "和我聊聊",
+      "en": "Get in touch"
     },
-    "target": {
-      "zh": "拟验证指标",
-      "en": "Proposed metric"
+    "name": "Viola Huang",
+    "chineseName": "黄蕙",
+    "role": "Marketing Engineer",
+    "location": "Creative GenAI · Shanghai",
+    "email": "viola1230@foxmail.com",
+    "cvZh": "",
+    "cvEn": "",
+    "portraitImage": ""
+  },
+  "ui": {
+    "skip": {
+      "zh": "跳到正文",
+      "en": "Skip to content"
     },
-    "source": {
-      "zh": "查看依据",
-      "en": "View source"
-    },
-    "concept": {
-      "zh": "概念案例",
-      "en": "Concept case"
-    },
-    "proposal": {
-      "zh": "实验设想",
-      "en": "Experiment idea"
-    },
-    "previous": {
-      "zh": "曾任职于",
-      "en": "Previously at"
-    },
-    "style": {
-      "zh": "样式",
-      "en": "Style"
-    },
-    "dark": {
-      "zh": "深色",
-      "en": "Dark"
-    },
-    "light": {
-      "zh": "浅色",
-      "en": "Light"
-    },
-    "write": {
-      "zh": "写给 Viola",
-      "en": "Write to Viola"
-    },
-    "sender": {
-      "zh": "姓名",
-      "en": "Name"
-    },
-    "contactInfo": {
-      "zh": "联系方式",
-      "en": "Contact details"
-    },
-    "emailOrPhone": {
-      "zh": "邮箱或电话",
-      "en": "Email or phone"
-    },
-    "message": {
-      "zh": "项目介绍",
-      "en": "Project brief"
-    },
-    "placeholder": {
-      "zh": "你想解决什么问题？欢迎写下项目背景和计划。",
-      "en": "What problem would you like to solve? Share your context and plans."
-    },
-    "send": {
-      "zh": "发送",
-      "en": "Send"
-    },
-    "subject": {
-      "zh": "合作意向",
-      "en": "Collaboration inquiry"
-    },
-    "unavailable": {
-      "zh": "收件邮箱尚未设置，暂时无法发送。",
-      "en": "Sending is disabled until a recipient email is configured."
-    },
-    "response": {
-      "zh": "预计回复时间",
-      "en": "Expected reply"
-    },
-    "unconfirmed": {
-      "zh": "待确认",
-      "en": "To be confirmed"
-    },
-    "mail": {
-      "zh": "将在邮件应用中打开草稿，请确认后发送。",
-      "en": "Review and send the draft in your email app."
-    },
-    "top": {
-      "zh": "回到顶部",
-      "en": "Back to top"
-    },
-    "styleLabel": "Style",
-    "zhLabel": "中",
-    "enLabel": "EN",
     "nav": {
       "zh": "主导航",
       "en": "Main navigation"
     },
-    "skip": {
-      "zh": "跳到正文",
-      "en": "Skip to content"
+    "work": {
+      "zh": "作品",
+      "en": "Work"
+    },
+    "agents": {
+      "zh": "Agent",
+      "en": "Agents"
+    },
+    "products": {
+      "zh": "产品",
+      "en": "Products"
+    },
+    "about": {
+      "zh": "关于",
+      "en": "About"
+    },
+    "contact": {
+      "zh": "联系",
+      "en": "Contact"
+    },
+    "light": {
+      "zh": "切换浅色",
+      "en": "Use light theme"
+    },
+    "dark": {
+      "zh": "切换深色",
+      "en": "Use dark theme"
+    },
+    "lang": {
+      "zh": "切换至英语",
+      "en": "Switch to Chinese"
+    },
+    "menu": {
+      "zh": "菜单",
+      "en": "Menu"
+    },
+    "close": {
+      "zh": "关闭",
+      "en": "Close"
+    },
+    "cvZh": {
+      "zh": "中文简历 PDF · 新窗口",
+      "en": "Chinese CV PDF · New tab"
+    },
+    "cvEn": {
+      "zh": "English CV PDF · 新窗口",
+      "en": "English CV PDF · New tab"
+    },
+    "copy": {
+      "zh": "复制邮箱",
+      "en": "Copy email"
+    },
+    "copied": {
+      "zh": "已复制",
+      "en": "Copied"
+    },
+    "manual": {
+      "zh": "请手动复制",
+      "en": "Select and copy"
+    },
+    "share": {
+      "zh": "复制项目链接",
+      "en": "Copy project link"
+    },
+    "home": {
+      "zh": "回到顶部",
+      "en": "Back to top"
+    },
+    "return": {
+      "zh": "回到来源",
+      "en": "Back to source"
+    },
+    "nextCase": {
+      "zh": "下一案例",
+      "en": "Next case"
+    },
+    "read": {
+      "zh": "查看完整案例",
+      "en": "Read case study"
+    },
+    "prev": {
+      "zh": "上一项",
+      "en": "Previous"
+    },
+    "next": {
+      "zh": "下一项",
+      "en": "Next"
+    },
+    "previous": {
+      "zh": "上一步",
+      "en": "Previous step"
+    },
+    "forward": {
+      "zh": "下一步",
+      "en": "Next step"
+    },
+    "reset": {
+      "zh": "重新走一遍",
+      "en": "Start over"
+    },
+    "role": {
+      "zh": "我的职责",
+      "en": "My role"
+    },
+    "stage": {
+      "zh": "阶段",
+      "en": "Stage"
+    },
+    "decision": {
+      "zh": "我的决定",
+      "en": "My decision"
+    },
+    "result": {
+      "zh": "结果与边界",
+      "en": "Outcome and limits"
+    },
+    "notFound": {
+      "zh": "未找到项目",
+      "en": "Project not found"
+    },
+    "all": {
+      "zh": "全部",
+      "en": "All"
+    },
+    "film": {
+      "zh": "短片",
+      "en": "Films"
+    },
+    "image": {
+      "zh": "图像",
+      "en": "Images"
+    },
+    "board": {
+      "zh": "分镜",
+      "en": "Boards"
+    },
+    "watch": {
+      "zh": "播放完整影片",
+      "en": "Play full video"
+    },
+    "still": {
+      "zh": "海报",
+      "en": "Poster"
+    },
+    "zoom": {
+      "zh": "缩放",
+      "en": "Zoom"
+    },
+    "loading": {
+      "zh": "加载中…",
+      "en": "Loading…"
+    },
+    "error": {
+      "zh": "媒体暂时无法加载",
+      "en": "Media unavailable"
+    },
+    "retry": {
+      "zh": "重试",
+      "en": "Retry"
+    },
+    "silent": {
+      "zh": "静音 · 内嵌字幕",
+      "en": "Silent · Embedded captions"
+    },
+    "sound": {
+      "zh": "有声",
+      "en": "With audio"
+    },
+    "seconds": {
+      "zh": "秒",
+      "en": "s"
+    },
+    "expand": {
+      "zh": "查看全文",
+      "en": "Read all"
+    },
+    "post": {
+      "zh": "查看原帖",
+      "en": "Original post"
+    },
+    "fromStart": {
+      "zh": "从头看完整影片",
+      "en": "Play from the beginning"
+    },
+    "reference": {
+      "zh": "示意",
+      "en": "Illustration"
     }
+  },
+  "studio": {
+    "first": {
+      "zh": "我用 AI 经营",
+      "en": "I run"
+    },
+    "brand": {
+      "zh": "黑桃丝",
+      "en": "Spade Noir with AI"
+    },
+    "second": {
+      "zh": "我搭",
+      "en": "I build"
+    },
+    "task": {
+      "zh": "把任务交给它。",
+      "en": "and put them to work."
+    },
+    "luna": {
+      "zh": "看迹测",
+      "en": "See Lunawell"
+    },
+    "third": {
+      "zh": "我负责把",
+      "en": "I bring"
+    },
+    "market": {
+      "zh": "推向市场。",
+      "en": "to market."
+    },
+    "credit": {
+      "zh": "黑桃丝 · 本人自述 · 截至 2026 年 12 月",
+      "en": "Spade Noir · Self-reported · December 2026"
+    },
+    "note": {
+      "zh": "协作动效示意",
+      "en": "Collaboration simulation"
+    },
+    "replay": {
+      "zh": "重播",
+      "en": "Replay"
+    },
+    "projects": {
+      "zh": "项目实践",
+      "en": "Projects"
+    },
+    "roles": [
+      "PLANNER",
+      "DIRECTOR",
+      "BUILDER",
+      "EDITOR",
+      "PRODUCT"
+    ],
+    "agent": {
+      "zh": "Agent",
+      "en": "agents"
+    }
+  },
+  "numbers": [
+    {
+      "value": "5",
+      "unit": {
+        "zh": "万",
+        "en": "0K"
+      },
+      "label": {
+        "zh": "矩阵粉丝",
+        "en": "Followers across accounts"
+      }
+    },
+    {
+      "value": "5",
+      "unit": {
+        "zh": "条",
+        "en": ""
+      },
+      "label": {
+        "zh": "日均产量",
+        "en": "Videos a day"
+      }
+    },
+    {
+      "value": "1",
+      "unit": {
+        "zh": "人",
+        "en": ""
+      },
+      "label": {
+        "zh": "独立运营",
+        "en": "Solo operator"
+      }
+    },
+    {
+      "value": "6",
+      "unit": {
+        "zh": "个月",
+        "en": " mo"
+      },
+      "label": {
+        "zh": "无新增实拍",
+        "en": "Without new shoots"
+      }
+    }
+  ],
+  "spadenoir": {
+    "title": {
+      "zh": "黑桃丝",
+      "en": "Spade Noir"
+    },
+    "chapter": {
+      "zh": "品牌创意",
+      "en": "Brand & creative"
+    },
+    "headline": {
+      "zh": "我怎样一个人经营黑桃丝",
+      "en": "Running Spade Noir on my own"
+    },
+    "role": {
+      "zh": "创始人、独立运营",
+      "en": "Founder & sole operator"
+    },
+    "stage": {
+      "zh": "持续运营",
+      "en": "Ongoing"
+    },
+    "problem": {
+      "zh": "同样是黑色，怎样让人一眼看出材质与穿搭的差别？",
+      "en": "How can a viewer tell one black fabric or look from another at a glance?"
+    },
+    "decision": {
+      "zh": "我先定商品与造型，再选画面。哑光看轮廓，透黑看光线，波点看间距，蕾丝则需要近景。",
+      "en": "I choose the product and look before the shot. Silhouettes show matte finishes, backlight reveals sheerness, spacing defines dots, and lace needs a close-up."
+    },
+    "result": {
+      "zh": "选题、造型和最后一遍复核由我负责。工具承担重复的制作步骤。",
+      "en": "I own the brief, styling and final review. Tools handle repeated production steps."
+    },
+    "work": {
+      "zh": "创意作品",
+      "en": "Selected work"
+    },
+    "visual": {
+      "zh": "黑的谱系",
+      "en": "A spectrum of black"
+    },
+    "boards": {
+      "zh": "同一套造型，三个开头",
+      "en": "One look, three openings"
+    },
+    "cuts": {
+      "zh": "短片与改稿",
+      "en": "Films and revisions"
+    },
+    "pipeline": {
+      "zh": "视频生产线的三次演进",
+      "en": "Three iterations of the production line"
+    },
+    "notes": {
+      "zh": "改稿手记",
+      "en": "Revision notes"
+    },
+    "revision": {
+      "zh": "极光波点的初版以问题开场。修订版从整套造型切到织物细节。聚会或约会是这套造型的使用建议，不能据此排除整个款式的通勤场景。",
+      "en": "The first Aurora Dots cut opened with a question. The revision moves from a full look to a textile close-up. A party or date suits this outfit, but that doesn’t rule out the style for work."
+    },
+    "original": {
+      "zh": "听原提问",
+      "en": "Hear the first question"
+    },
+    "revised": {
+      "zh": "听修改后口播",
+      "en": "Hear the revised voiceover"
+    },
+    "cutText": {
+      "zh": "《双色波点》用两种色彩建立品牌母题。《山茶花》把不同颜色的细节剪在一起，方便直接比较。",
+      "en": "Two-Tone Dots sets up the brand motif through a pair of colors. Camellia intercuts details to let viewers compare shades."
+    },
+    "evolution": {
+      "zh": "最早在客户端反复描述款式。后来用 Codex 把步骤写成可复用的指令，再把商品库接入 Web 工作台。发现造型偏差后，回写规则，用受影响的商品重新测试。",
+      "en": "I started by describing products repeatedly in a client. I turned those steps into reusable instructions with Codex, then connected the catalog to a web workbench. After a styling error, I update the rule and retest affected products."
+    },
+    "future": {
+      "zh": "下一步 · 用工作台制作 Workspace 内容。",
+      "en": "Next step · Produce Workspace content with the workbench."
+    }
+  },
+  "lunawell": {
+    "title": {
+      "zh": "迹测",
+      "en": "Lunawell"
+    },
+    "chapter": {
+      "zh": "健康咨询 Agent",
+      "en": "Health consultation agent"
+    },
+    "headline": {
+      "zh": "咨询师下班后，用户的问题怎么办？",
+      "en": "What happens after the consultant signs off?"
+    },
+    "role": {
+      "zh": "项目统筹、产品经理、市场战略",
+      "en": "Project lead, product manager & market strategy"
+    },
+    "stage": {
+      "zh": "已上线",
+      "en": "Live"
+    },
+    "problem": {
+      "zh": "用户希望在下次咨询前整理记录，专业解读仍需要咨询师。",
+      "en": "People need to organize their records before a visit. Interpretation still belongs to a professional."
+    },
+    "decision": {
+      "zh": "我提出把全天候咨询与档案结合，设计对话流程，推动小程序上线。",
+      "en": "I proposed pairing round-the-clock intake with a personal record, designed the conversation flow and brought the mini program to launch."
+    },
+    "result": {
+      "zh": "品牌调研覆盖 150 人、6 类人群。小程序已上线，客户反馈正面，实际使用规模受购买人数限制。",
+      "en": "The brand study covered 150 people in six groups. The mini program is live with positive client feedback. Reach is limited to purchasers."
+    },
+    "team": {
+      "zh": "团队将 DeepSeek 和检索增强生成接入知识库，支持对话、补充档案与后续跟进。",
+      "en": "The team connected DeepSeek and retrieval-augmented generation to a knowledge base for conversations, record updates and follow-up."
+    },
+    "handoff": {
+      "zh": "看对话如何交接",
+      "en": "See the handoff"
+    },
+    "simulation": {
+      "zh": "对话示意 · 虚构情景",
+      "en": "Illustrative dialogue · Fictional scenario"
+    },
+    "future": {
+      "zh": "如果继续迭代",
+      "en": "What I would test next"
+    },
+    "test": {
+      "zh": "用户需要咨询师时，能否找到服务入口，知道接下来由谁跟进？",
+      "en": "Can someone find the service entry point and tell who will follow up?"
+    }
+  },
+  "workspace": {
+    "title": {
+      "zh": "Workspace",
+      "en": "Workspace"
+    },
+    "chapter": {
+      "zh": "产品与市场",
+      "en": "Product & GTM"
+    },
+    "headline": {
+      "zh": "让 AI 跟上群里的讨论，团队就能少讲一遍背景。",
+      "en": "When AI follows the conversation, the team can skip the recap."
+    },
+    "role": {
+      "zh": "GTM、需求反馈",
+      "en": "Go-to-market & product feedback"
+    },
+    "stage": {
+      "zh": "8 人内部使用 · 商业化筹备中",
+      "en": "Internal use by 8 people · Preparing for market"
+    },
+    "problem": {
+      "zh": "群里做的决定、会上的分工，到了执行时常常要重新解释。",
+      "en": "Decisions made in chat and meetings often need explaining all over again when work starts."
+    },
+    "decision": {
+      "zh": "我把首次演示聚焦在一次分工上。从群里的原话出发，让人先核对来源，再判断任务和执行者是否合适。",
+      "en": "I focused the first demo on one handoff. Start with the original message, verify its source, then check the task and owner."
+    },
+    "result": {
+      "zh": "团队用 Claude Code 开发。我负责推向市场和收集需求反馈。当前只在团队内部使用。",
+      "en": "The team builds with Claude Code. I lead go-to-market and collect product feedback. Use is currently internal."
+    },
+    "note": {
+      "zh": "消息经改写，指令含示意，实拍至核对分工预览。未实际派发。",
+      "en": "Messages are rewritten and instructions illustrative. The recording ends at review. No tasks were sent."
+    },
+    "launch": {
+      "zh": "首发材料",
+      "en": "Launch materials"
+    },
+    "test": {
+      "zh": "拟验证 · 团队能否完成第一次分工，又是否愿意在下一个任务中复用？",
+      "en": "Planned test · Can a team complete its first assignment and reuse the workflow for the next task?"
+    },
+    "wide": {
+      "zh": "横版",
+      "en": "Landscape"
+    },
+    "tall": {
+      "zh": "竖版",
+      "en": "Portrait"
+    },
+    "source": {
+      "zh": "追溯原话",
+      "en": "Trace source"
+    },
+    "assign": {
+      "zh": "分配任务",
+      "en": "Assign tasks"
+    },
+    "review": {
+      "zh": "核对分工",
+      "en": "Review owners"
+    },
+    "context": {
+      "zh": "先保留上下文，再让人调整分工。一个 Agent 整理事项，另一个核对执行者与交付标准，最后由人决定是否派发。",
+      "en": "Context over control. One agent organizes the tasks, another checks owners and acceptance criteria. A person decides whether to send them."
+    },
+    "motto": {
+      "zh": "Context over control",
+      "en": "Context over control"
+    }
+  },
+  "process": {
+    "title": {
+      "zh": "做出一张满意的图以后，明天的五条视频怎么办？",
+      "en": "One great image today. What about five videos tomorrow?"
+    },
+    "intro": {
+      "zh": "我每天花两小时管账号，主要在做选择。竞品、参考笔记、选题由我判断，Workspace 群组里的 Agent 辅助研究、拟稿、发布、回复与复盘。",
+      "en": "I spend two hours a day managing the accounts, mostly making choices. I select competitors, references and topics. Agents in a Workspace group help research, draft, publish, reply and review."
+    },
+    "brief": {
+      "zh": "用极光波点做一支 15 秒产品短片，先看整套穿搭，再看织物细节。",
+      "en": "Make a 15-second Aurora Dots film. Start with the full look, then show the fabric."
+    },
+    "note": {
+      "zh": "独立视频工作台 · 流程示意",
+      "en": "Video workbench · Process simulation"
+    },
+    "read": {
+      "zh": "查看工作台演进",
+      "en": "Explore the workbench"
+    }
+  },
+  "pipeline": [
+    {
+      "label": {
+        "zh": "确认需求",
+        "en": "Brief"
+      },
+      "text": {
+        "zh": "我确认选题和结构。",
+        "en": "I set the subject and sequence."
+      },
+      "evidence": {
+        "zh": "极光波点 / 15 秒产品片 / 穿搭到细节",
+        "en": "Aurora Dots / 15 seconds / Outfit to detail"
+      }
+    },
+    {
+      "label": {
+        "zh": "选材",
+        "en": "Source"
+      },
+      "text": {
+        "zh": "先查款式和色号，缺图时调整镜头或口播。",
+        "en": "Match style and shade first. Adapt the shot or voiceover if a reference is missing."
+      },
+      "evidence": {
+        "zh": "素材标签 / 商品、色号、造型、实物参考",
+        "en": "Catalog tags / Product, color, look and reference"
+      }
+    },
+    {
+      "label": {
+        "zh": "制作",
+        "en": "Produce"
+      },
+      "text": {
+        "zh": "AI 起草，程序编排画面，本机配音。",
+        "en": "AI drafts copy, software sequences images and a local voice track is added."
+      },
+      "evidence": {
+        "zh": "分镜 → 字幕 → 成片",
+        "en": "Storyboard → Captions → Cut"
+      }
+    },
+    {
+      "label": {
+        "zh": "复核",
+        "en": "Review"
+      },
+      "text": {
+        "zh": "我核对适用场景，发现偏差就回到相应步骤。",
+        "en": "I review the occasion and go back to the step that introduced the error."
+      },
+      "evidence": {
+        "zh": "更新造型规则，再用同款素材复测",
+        "en": "Revise the styling rule, then retest the same item"
+      }
+    }
+  ],
+  "handoff": [
+    {
+      "label": {
+        "zh": "用户问题",
+        "en": "Request"
+      },
+      "text": {
+        "zh": "用户　我想把之前的记录整理好，下次咨询时一起看。",
+        "en": "User　I’d like to organize my records for my next visit."
+      },
+      "evidence": {
+        "zh": "来源 · 用户主动提供的记录",
+        "en": "Source · Records provided by the user"
+      }
+    },
+    {
+      "label": {
+        "zh": "补充信息",
+        "en": "Clarify"
+      },
+      "text": {
+        "zh": "Agent　想整理哪个时段的记录？",
+        "en": "Agent　Which period should we cover?"
+      },
+      "evidence": {
+        "zh": "待补充 · 起止日期　—",
+        "en": "Missing · Date range　—"
+      }
+    },
+    {
+      "label": {
+        "zh": "核对档案",
+        "en": "Check"
+      },
+      "text": {
+        "zh": "用户　这条我确认了，另一条还要再问一下。",
+        "en": "User　I can confirm this entry. I need to ask about the other one."
+      },
+      "evidence": {
+        "zh": "已确认 · 本人核对的记录　/　待确认 · 疑问项",
+        "en": "Confirmed · Reviewed entry / Pending · Open question"
+      }
+    },
+    {
+      "label": {
+        "zh": "交给咨询师",
+        "en": "Handoff"
+      },
+      "text": {
+        "zh": "Agent　我会把你标记的问题交给咨询师跟进。",
+        "en": "Agent　I’ll pass your flagged question to the consultant."
+      },
+      "evidence": {
+        "zh": "交接理由 · 记录需要专业解读　/　来源 · 用户标记",
+        "en": "Reason · Professional interpretation / Source · User flag"
+      }
+    }
+  ],
+  "extra": {
+    "pivot": {
+      "zh": "PivotTrend · 个人 AI 辅助开发，每天使用约 1 小时",
+      "en": "PivotTrend · Personal AI-assisted development, about an hour a day"
+    },
+    "pivotBody": {
+      "zh": "交易信号沿用已有来源。Mira、JQ、胡子观币、IBKR 和复盘记录放在同一研究流程里。100 多份销量仅指 A 股「聪明钱看板」。",
+      "en": "Signals come from existing sources. I use Mira, JQ, Huziguanbi, IBKR and review notes in one research workflow. Over 100 sales refer only to the separate A-share Smart Money dashboard."
+    },
+    "shop": {
+      "zh": "诺特兰德 · 客户与项目负责人，商城 Demo 阶段",
+      "en": "Nuotelande · Client and project lead, store demo"
+    },
+    "shopBody": {
+      "zh": "范围涵盖国内小程序与跨境分销。按同类商城 Demo 估算，团队少至少三人，用时约为八分之一。",
+      "en": "The scope covers a domestic mini program and cross-border distribution. A comparable store demo suggests at least three fewer people and roughly one eighth of the time. These are estimates."
+    },
+    "lab": {
+      "zh": "实验",
+      "en": "Experiments"
+    },
+    "skill": {
+      "zh": "REDSkill · 原创小红书 Skill",
+      "en": "REDSkill · Original Xiaohongshu skill"
+    },
+    "test": {
+      "zh": "虚构改约测试",
+      "en": "Fictional rescheduling test"
+    },
+    "testBody": {
+      "zh": "对方说「能不能改到下周？」时，先确认具体日期和双方空档，避免直接答应一个未经确认的时间。",
+      "en": "When someone asks “Can we move this to next week?”, check the exact date and availability before committing to a time."
+    },
+    "rank": {
+      "zh": "历史截图 · 第 45 名，740 人，992 次",
+      "en": "Historical snapshot · Ranked 45th, 740 people, 992 uses"
+    }
+  },
+  "media": [
+    {
+      "id": "dots",
+      "published": true,
+      "kind": "film",
+      "label": {
+        "zh": "双色波点",
+        "en": "Two-Tone Dots"
+      },
+      "caption": {
+        "zh": "品牌短片",
+        "en": "Brand film"
+      },
+      "image": "/work/dots.jpg",
+      "video": "",
+      "preview": "",
+      "audio": true,
+      "duration": "15",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "rain",
+      "published": true,
+      "kind": "image",
+      "label": {
+        "zh": "雨街 · 黑莓紫",
+        "en": "Rain in blackberry"
+      },
+      "caption": {
+        "zh": "色彩实验",
+        "en": "Color study"
+      },
+      "image": "/work/rain.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "cream",
+      "published": true,
+      "kind": "image",
+      "label": {
+        "zh": "奶油色午后",
+        "en": "Cream afternoon"
+      },
+      "caption": {
+        "zh": "场景生成 · 构图节选",
+        "en": "Scene study · Detail"
+      },
+      "image": "/work/gallery.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "mirror",
+      "published": true,
+      "kind": "image",
+      "label": {
+        "zh": "镜中画廊",
+        "en": "Mirror gallery"
+      },
+      "caption": {
+        "zh": "穿搭创意 · 构图节选",
+        "en": "Styling · Detail"
+      },
+      "image": "/work/gallery.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "camellia",
+      "published": true,
+      "kind": "film",
+      "label": {
+        "zh": "山茶花",
+        "en": "Camellia"
+      },
+      "caption": {
+        "zh": "双色混剪 · 构图节选",
+        "en": "Two-color cut · Detail"
+      },
+      "image": "/work/cuts.jpg",
+      "video": "",
+      "preview": "",
+      "audio": true,
+      "duration": "15",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "aurora",
+      "published": true,
+      "kind": "film",
+      "label": {
+        "zh": "极光波点",
+        "en": "Aurora Dots"
+      },
+      "caption": {
+        "zh": "制作流程",
+        "en": "Production process"
+      },
+      "image": "",
+      "video": "",
+      "preview": "",
+      "audio": true,
+      "duration": "15",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "seoul",
+      "published": false,
+      "kind": "image",
+      "label": {
+        "zh": "首尔咖啡馆",
+        "en": "Seoul café"
+      },
+      "caption": {
+        "zh": "场景创意",
+        "en": "Setting study"
+      },
+      "image": "",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "boards",
+      "published": true,
+      "kind": "board",
+      "label": {
+        "zh": "三个开头",
+        "en": "Three openings"
+      },
+      "caption": {
+        "zh": "三版分镜",
+        "en": "Three storyboards"
+      },
+      "image": "/work/color.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "color",
+      "published": true,
+      "kind": "image",
+      "label": {
+        "zh": "选色",
+        "en": "Color"
+      },
+      "caption": {
+        "zh": "产品 · 先看棕色半裙和袜子的颜色关系。",
+        "en": "Product · Start with the color pairing of skirt and tights."
+      },
+      "image": "/work/color.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "outfit",
+      "published": true,
+      "kind": "image",
+      "label": {
+        "zh": "穿搭",
+        "en": "Styling"
+      },
+      "caption": {
+        "zh": "通勤 · 让同一套造型进入上班的场景。",
+        "en": "Commute · Place the same outfit in a workday."
+      },
+      "image": "/work/outfit.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "mood",
+      "published": true,
+      "kind": "image",
+      "label": {
+        "zh": "情绪",
+        "en": "Mood"
+      },
+      "caption": {
+        "zh": "午后 · 先交代光线，再看衣料。",
+        "en": "Afternoon · Establish the light before the fabric."
+      },
+      "image": "/work/mood.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "brand",
+      "published": true,
+      "kind": "image",
+      "label": {
+        "zh": "黑桃丝",
+        "en": "Spade Noir"
+      },
+      "caption": {
+        "zh": "品牌手册",
+        "en": "Brand book"
+      },
+      "image": "/work/brand.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "luna",
+      "published": true,
+      "kind": "image",
+      "label": {
+        "zh": "迹测",
+        "en": "Lunawell"
+      },
+      "caption": {
+        "zh": "品牌物料",
+        "en": "Brand material"
+      },
+      "image": "/work/luna.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "demo",
+      "published": true,
+      "kind": "image",
+      "label": {
+        "zh": "Workspace",
+        "en": "Workspace"
+      },
+      "caption": {
+        "zh": "产品演示封面",
+        "en": "Demo cover"
+      },
+      "image": "/work/demo.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "source",
+      "published": true,
+      "kind": "image",
+      "label": {
+        "zh": "群里说过的话，怎么找回来？",
+        "en": "Finding the original message"
+      },
+      "caption": {
+        "zh": "改写示例与事项库",
+        "en": "Rewritten example and task list"
+      },
+      "image": "/work/source.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "review",
+      "published": true,
+      "kind": "image",
+      "label": {
+        "zh": "核对分工",
+        "en": "Reviewing owners"
+      },
+      "caption": {
+        "zh": "分工预览",
+        "en": "Assignment preview"
+      },
+      "image": "/work/review.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "slide2",
+      "published": false,
+      "kind": "image",
+      "label": {
+        "zh": "首发材料",
+        "en": "Launch materials"
+      },
+      "caption": {
+        "zh": "2",
+        "en": "2"
+      },
+      "image": "",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "slide4",
+      "published": false,
+      "kind": "image",
+      "label": {
+        "zh": "首发材料",
+        "en": "Launch materials"
+      },
+      "caption": {
+        "zh": "4",
+        "en": "4"
+      },
+      "image": "",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "slide5",
+      "published": false,
+      "kind": "image",
+      "label": {
+        "zh": "首发材料",
+        "en": "Launch materials"
+      },
+      "caption": {
+        "zh": "5",
+        "en": "5"
+      },
+      "image": "",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "slide6",
+      "published": false,
+      "kind": "image",
+      "label": {
+        "zh": "首发材料",
+        "en": "Launch materials"
+      },
+      "caption": {
+        "zh": "6",
+        "en": "6"
+      },
+      "image": "",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "rank",
+      "published": false,
+      "kind": "image",
+      "label": {
+        "zh": "历史榜单",
+        "en": "Historical ranking"
+      },
+      "caption": {
+        "zh": "历史榜单",
+        "en": "Historical ranking"
+      },
+      "image": "",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "store",
+      "published": false,
+      "kind": "film",
+      "label": {
+        "zh": "商城 Demo",
+        "en": "Store demo"
+      },
+      "caption": {
+        "zh": "商城 Demo",
+        "en": "Store demo"
+      },
+      "image": "",
+      "video": "",
+      "preview": "",
+      "audio": true,
+      "duration": "",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "initial",
+      "published": false,
+      "kind": "film",
+      "label": {
+        "zh": "极光波点初版",
+        "en": "Aurora Dots first cut"
+      },
+      "caption": {
+        "zh": "极光波点初版",
+        "en": "Aurora Dots first cut"
+      },
+      "image": "",
+      "video": "",
+      "preview": "",
+      "audio": true,
+      "duration": "15",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "wide",
+      "published": false,
+      "kind": "film",
+      "label": {
+        "zh": "横版",
+        "en": "Landscape"
+      },
+      "caption": {
+        "zh": "横版",
+        "en": "Landscape"
+      },
+      "image": "/work/demo.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "42",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "tall",
+      "published": false,
+      "kind": "film",
+      "label": {
+        "zh": "竖版",
+        "en": "Portrait"
+      },
+      "caption": {
+        "zh": "竖版",
+        "en": "Portrait"
+      },
+      "image": "/work/demo.jpg",
+      "video": "",
+      "preview": "",
+      "audio": false,
+      "duration": "30",
+      "source": "",
+      "date": "",
+      "performance": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "ref": "dots"
+    },
+    {
+      "ref": "rain"
+    },
+    {
+      "ref": "cream"
+    },
+    {
+      "ref": "mirror"
+    },
+    {
+      "ref": "camellia"
+    },
+    {
+      "ref": "aurora"
+    },
+    {
+      "ref": "seoul"
+    },
+    {
+      "ref": "boards"
+    }
+  ],
+  "launch": [
+    {
+      "ref": "source"
+    },
+    {
+      "ref": "slide2"
+    },
+    {
+      "ref": "review"
+    },
+    {
+      "ref": "slide4"
+    },
+    {
+      "ref": "slide5"
+    },
+    {
+      "ref": "slide6"
+    }
+  ],
+  "clips": {
+    "initial": "0.12,2.42",
+    "aurora": "4.74,8.52",
+    "wide": "10,14.5,28.5",
+    "tall": "7,10,20"
   }
 }

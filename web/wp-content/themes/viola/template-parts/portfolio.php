@@ -1,95 +1,41 @@
 <?php
-defined('ABSPATH') || defined('VIOLA_STATIC') || exit;
-$data=viola_content(); $ui=$data['ui']; $person=$data['profile'];
-$hero=$data['hero']; $studio=$data['studio'];
-$metrics=array_filter($data['metrics'],fn($m)=>trim($m['value'])!=='');
-$quotes=array_filter($data['testimonials'],static function($q){
- foreach(['name','role','quote','source'] as $field) if(!trim($q[$field]['zh']) || !trim($q[$field]['en']))return false;
- return true;
-});
+defined('ABSPATH')||defined('VIOLA_STATIC')||exit;
 ?>
 <main id="main">
-<?php require __DIR__.'/hero.php'; require __DIR__.'/studio.php'; ?>
-<?php if($metrics): ?>
-<section id="outcomes" class="section" <?=viola_attr($ui['evidence'])?>>
- <?php viola_heading('evidence'); ?>
- <dl class="frame gap-y-row">
- <?php foreach($metrics as $metric): ?>
-  <div class="col-span-2 pc:col-span-3 border-t border-rule pt-5 flex flex-col-reverse gap-3">
-   <dt><?=viola_text($metric['label'])?></dt><dd class="text-xlstat font-serif"><?=viola_escape($metric['value'])?></dd>
-  </div>
- <?php endforeach; ?>
- </dl>
+<?php foreach(['hero','studio','work'] as $part)require __DIR__.'/'.$part.'.php';?>
+<section class="chapter frame gap-y-6" id="agents">
+ <div class="col-span-full pc:col-span-5"><div class="eyebrow">02　/　AGENTS</div>
+ <h2><?=v('process','title')?></h2><p class="mt-5"><?=v('process','intro')?></p></div>
+ <div class="col-span-full pc:col-start-7 pc:col-span-6"><div class="eyebrow"><?=v('process','note')?></div>
+ <h3 class="mb-6"><?=v('process','brief')?></h3><?php vsteps('pipeline');?></div>
 </section>
-<?php endif;?>
-<?php require __DIR__.'/work.php'; ?>
-<section id="method" class="section" <?=viola_attr($ui['method'])?>>
- <?php viola_heading('method'); ?>
- <ol>
- <?php foreach($data['principles'] as $i=>$row): ?>
- <li class="frame" data-reveal>
-  <div class="subgrid border-t border-rule py-row gap-y-4">
-    <span class="eyebrow col-span-1 pt-1"><?=viola_num($i+1)?></span>
-    <h3 class="col-span-3 pc:col-span-5"><?=viola_text($row['title'])?></h3>
-    <p class="col-span-full pc:col-span-6"><?=viola_text($row['text'])?></p>
-  </div>
- </li>
- <?php endforeach;?>
- </ol>
-</section>
-<section id="lab" class="section" <?=viola_attr($ui['lab'])?>>
- <?php viola_heading('lab'); ?>
- <div class="frame gap-y-section-gap">
- <?php foreach($data['experiments'] as $item): $url=viola_url($item['url']); ?>
- <article class="col-span-full pc:col-span-4 group space-y-4" data-reveal>
-   <?php if($url):?><a href="<?=$url?>"><?php endif;?>
-   <div class="overflow-hidden rounded-frame relative">
-    <img class="art aspect-lab" width="900" height="780" loading="lazy" src="<?=viola_url($item['image'])?>" <?=viola_attr($item['title'],'alt')?>>
-    <span class="absolute bottom-4 left-4 bg-label text-black rounded-full px-4 py-2 text-note opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"><?=viola_text($item['tag'])?></span>
-   </div>
-   <?php if($url): ?></a><?php endif; ?>
-   <div class="flex flex-wrap gap-2 items-center text-note text-muted"><?=viola_text($item['tag'])?><?php if(!$item['tested']):?><span class="badge"><?=viola_text($ui['proposal'])?></span><?php endif;?></div>
-   <h3><?=viola_text($item['title'])?><?php if($url)echo viola_arrow('inline -rotate-45');?></h3>
-   <p><?=viola_text($item['hypothesis'])?></p>
- </article>
- <?php endforeach;?>
+<?php foreach(['lunawell','workspace'] as $slug):$luna=$slug==='lunawell';?>
+<section class="chapter" id="<?=$luna?'luna':'products'?>">
+ <div class="frame gap-y-7" <?=$luna?'':'id="workspace"'?>>
+ <div class="col-span-full pc:col-span-5">
+ <div class="eyebrow"><?=$luna?'02.2　/　'.ve(viola_content()['lunawell']['title']['en']):'03　/　PRODUCTS'?></div>
+ <h2><a href="<?=vlink($slug)?>" data-case><?=v($slug,'title')?> ↗</a></h2>
+ <div class="switches mt-5"><span class="badge"><?=v($slug,'stage')?></span><?=v($slug,'role')?></div>
  </div>
-</section>
-<section id="skills" class="section" <?=viola_attr($ui['skills'])?>>
- <?php viola_heading('skills'); ?>
- <div class="frame gap-y-section-gap">
- <?php foreach($data['capabilities'] as $col):?>
-  <div class="col-span-full pc:col-span-6" data-reveal>
-   <h3 class="mb-row"><?=viola_text($col['title'])?></h3>
-   <ul><?php foreach($col['items'] as $item):?><li class="border-t border-rule py-4 text-body text-read"><?=viola_text($item)?></li><?php endforeach;?></ul>
-  </div>
- <?php endforeach;?>
+ <div class="col-span-full pc:col-span-6 pc:col-start-7 space-y-5"><h3><?=v($slug,'headline')?></h3>
+ <p><?=v($slug,'decision')?></p>
+ <?php if($luna):?><p><?=v($slug,'team')?></p><?php endif;?>
+ <p><?=v($slug,'result')?></p>
+ <div class="switches"><?php vcase($slug);if($luna)vcase($slug,'handoff',v($slug,'handoff'));?></div>
  </div>
-</section>
-<section id="about" class="section" <?=viola_attr($ui['about'])?>>
- <?php viola_heading('about'); ?>
- <div class="frame gap-y-6" data-reveal>
-  <div class="col-span-full pc:col-span-4 space-y-3">
-   <?php if(viola_url($person['portrait'])):?><img class="size-36 object-cover rounded-frame" src="<?=viola_url($person['portrait'])?>" loading="lazy" alt="<?=viola_escape($person['name'])?>"><?php endif;?>
-   <h3><?=viola_escape($person['name'])?> · <?=viola_escape($person['chineseName'])?></h3>
-   <div class="text-muted"><?=viola_text($person['location'])?> · <?=viola_text($person['languages'])?></div>
-   <?php if($person['pastEmployer']):?><div><?=viola_text($ui['previous'])?> <?=viola_escape($person['pastEmployer'])?></div><?php endif;?>
-  </div>
-  <div class="col-span-full pc:col-span-8 space-y-row"><?php foreach($person['bio'] as $copy):?><p><?=viola_text($copy)?></p><?php endforeach;?></div>
+ <div class="col-span-full pc:col-span-8 pc:col-start-3 mt-5"><?php if($luna)vfigure('luna');else vdemo();?></div>
+ <details class="col-span-full mt-6"><summary><?=v('extra',$luna?'pivot':'shop')?></summary><p><?=v('extra',$luna?'pivotBody':'shopBody')?></p><?php if(!$luna)vfigure('store');?></details>
  </div>
+</section><?php endforeach;?>
+<section id="lab" class="frame chapter gap-y-6">
+ <?php vheading('extra','lab','col-span-full pc:col-span-4');?>
+ <div class="col-span-full pc:col-span-8"><h3><?=v('extra','skill')?></h3>
+ <details class="mt-6"><summary><?=v('extra','test')?></summary><p><?=v('extra','testBody')?></p>
+ <?php if(vm('rank')):vfigure('rank');?><p><?=v('extra','rank')?></p><?php endif;?></details></div>
 </section>
-<?php if($quotes): ?>
-<section id="testimonials" class="section" <?=viola_attr($ui['quotes'])?>>
- <?php viola_heading('quotes'); ?>
- <?php foreach($quotes as $quote):?>
- <figure class="frame py-row" data-reveal>
-  <blockquote class="col-span-full pc:col-span-8 pc:col-start-5 font-serif text-sub"><?=viola_text($quote['quote'])?></blockquote>
-  <figcaption class="col-span-full pc:col-span-8 pc:col-start-5 text-muted mt-4">
-    <?=viola_text($quote['name'])?> · <?=viola_text($quote['role'])?> ·
-    <?php if(viola_url($quote['url'])):?><a href="<?=viola_url($quote['url'])?>"><?=viola_text($quote['source'])?> ↗</a><?php else: echo viola_text($quote['source']);endif; ?>
-  </figcaption>
- </figure>
- <?php endforeach;?>
-</section>
-<?php endif;?>
-</main>
+<section id="about" class="frame chapter gap-y-6">
+ <?php vheading('profile','about','col-span-full pc:col-span-4');?>
+ <div class="col-span-full pc:col-span-8 space-y-6"><p><?=v('profile','bio')?></p>
+ <details><summary><?=v('profile','tools')?></summary><p><?=v('profile','toolText')?></p></details>
+ <h3><?=v('profile','question')?></h3></div>
+</section></main>

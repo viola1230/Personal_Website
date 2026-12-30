@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Running Spade Noir on my own">
+<meta property="og:title" content="Spade Noir · Viola Huang">
+<meta property="og:description" content="Running Spade Noir on my own">
+<link rel="icon" href="../../web/wp-content/themes/viola/assets/icon.svg">
+<link rel="alternate" hreflang="zh" href="../../work/spadenoir/?lang=zh">
+<script>
+(()=>{const root=document.documentElement,params=new URLSearchParams(location.search);
+let lang=params.get('lang')
+try{
+ if(localStorage.theme==='dark')root.dataset.theme='dark'
+ if(localStorage.motion==='off')root.dataset.still=''
+ if(!['en','zh'].includes(lang))lang=localStorage.lang
+ else localStorage.lang=lang
+}catch{}
+if(['zh','en'].includes(lang)&&!root.lang.startsWith(lang)&&true){
+ const url=new URL(document.querySelector('[hreflang]').href)
+ params.set('lang',lang);url.search=params;url.hash=location.hash;location.replace(url)
+}
+})()
+</script>
+<title>Spade Noir · Viola Huang</title>
+<link rel="stylesheet" href="../../web/wp-content/themes/viola/assets/css/site.css">
+<script defer src="../../web/wp-content/themes/viola/assets/js/site.js"></script>
+</head>
+<body data-page="spadenoir" data-lang="en">
+<a class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-canvas" href="#main">Skip to content</a>
+<header id="mast"><div id="progress"></div>
+<nav class="frame" aria-label="Main navigation">
+ <a class="wordmark" href="../../index.en.html?lang=en#top">Viola Huang <span>黄蕙</span></a>
+ <span class="hidden wide:block col-span-2 text-note">Creative GenAI · Shanghai</span>
+ <a class="action desktop:hidden" href="../../index.en.html?lang=en#work">Work</a>
+ <div class="nav-links">
+ <a class="action" data-nav="work" href="../../index.en.html?lang=en#work">Work</a><a class="action" data-nav="agents" href="../../index.en.html?lang=en#agents">Agents</a><a class="action" data-nav="products" href="../../index.en.html?lang=en#products">Products</a><a class="action" data-nav="about" href="../../index.en.html?lang=en#about">About</a> </div>
+ <div class="tools">
+ <button class="circle" id="style-toggle" data-dark="Use dark theme" data-light="Use light theme" aria-label="Use dark theme"><span class="symbol" aria-hidden="true"></span></button>
+ <a class="action" id="language" href="../../work/spadenoir/?lang=zh" aria-label="Switch to Chinese">EN / 中</a>
+  <a href="../../index.en.html?lang=en#contact" class="pill primary hidden desktop:inline-flex">Contact ↗</a>
+ <button class="circle desktop:hidden" id="menu-open" aria-label="Menu" aria-expanded="false">☰</button>
+ </div>
+</nav>
+</header>
+<dialog id="menu">
+ <button class="circle ml-auto" data-close aria-label="Close">×</button>
+ <a href="../../index.en.html?lang=en#work" class="action text-sub">Work ↗</a><a href="../../index.en.html?lang=en#agents" class="action text-sub">Agents ↗</a><a href="../../index.en.html?lang=en#products" class="action text-sub">Products ↗</a><a href="../../index.en.html?lang=en#about" class="action text-sub">About ↗</a><a href="../../index.en.html?lang=en#contact" class="action text-sub">Contact ↗</a> </dialog>
+<main id="main">
+ <section id="top" class="frame project-top gap-y-7">
+ <div class="col-span-full"><div class="switches justify-between"><a data-return class="action" href="../../index.en.html?lang=en#brand">↙ Back to source</a><button class="pill" data-share>Copy project link ↗</button></div></div>
+ <div class="col-span-full pc:col-span-4"><div class="eyebrow">Brand &amp; creative</div><h2>Spade Noir</h2></div>
+ <div class="col-span-full pc:col-span-8 space-y-6"><h1 class="text-title font-serif leading-display">Running Spade Noir on my own</h1>
+ <div class="switches"><span class="badge">Ongoing</span>Founder &amp; sole operator</div>
+ <p>I choose the product and look before the shot. Silhouettes show matte finishes, backlight reveals sheerness, spacing defines dots, and lace needs a close-up.</p><p>I own the brief, styling and final review. Tools handle repeated production steps.</p></div></section>
+  <div class="frame"><div class="col-span-full switches"><a class="pill" href="#visual">A spectrum of black ↓</a><a class="pill" href="#boards">One look, three openings ↓</a><a class="pill" href="#cuts">Films and revisions ↓</a><a class="pill" href="#pipeline">Three iterations of the production line ↓</a></div></div>
+ <section id="visual" class="chapter frame gap-y-6">
+ <div class="col-span-full wide:col-span-5"><div class="pinned" data-sticky>
+ <figure class=""><a class="art group" href="../../web/wp-content/themes/viola/assets/work/brand.jpg" data-open="brand" data-label="Spade Noir" data-info="Brand book" data-cover="../../web/wp-content/themes/viola/assets/work/brand.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/brand.jpg" alt="Spade Noir · Brand book"><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Brand book</figcaption></figure><figure class=""><a class="art group" href="../../web/wp-content/themes/viola/assets/work/rain.jpg" data-open="rain" data-label="Rain in blackberry" data-info="Color study" data-cover="../../web/wp-content/themes/viola/assets/work/rain.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/rain.jpg" alt="Rain in blackberry · Color study"><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Color study</figcaption></figure><figure class=""><a class="art group" href="../../web/wp-content/themes/viola/assets/work/dots.jpg" data-open="dots" data-label="Two-Tone Dots" data-info="Brand film · Poster" data-cover="../../web/wp-content/themes/viola/assets/work/dots.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/dots.jpg" alt="Two-Tone Dots · Brand film"><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Brand film</figcaption></figure></div></div>
+ <div class="col-span-full wide:col-start-7 wide:col-span-6">
+ <div class="reading"><h2>A spectrum of black</h2><p>How can a viewer tell one black fabric or look from another at a glance?</p></div>
+ <div class="reading"><h3>Rain in blackberry</h3><p>I choose the product and look before the shot. Silhouettes show matte finishes, backlight reveals sheerness, spacing defines dots, and lace needs a close-up.</p></div>
+ <div class="reading"><h3>Two-Tone Dots</h3><p>Two-Tone Dots sets up the brand motif through a pair of colors. Camellia intercuts details to let viewers compare shades.</p></div>
+ </div></section>
+ <section class="chapter frame gap-y-6" id="boards">
+ <h2 class="col-span-full pc:col-span-5">One look, three openings</h2>
+ <div class="col-span-full pc:col-start-7 pc:col-span-6"><div data-steps="boards"><div class="switches mb-5"><button data-select="0" class="pill">Color</button><button data-select="1" class="pill">Styling</button><button data-select="2" class="pill">Mood</button></div><div data-panel><figure class=""><a class="art group" href="../../web/wp-content/themes/viola/assets/work/color.jpg" data-open="color" data-label="Color" data-info="Product · Start with the color pairing of skirt and tights." data-cover="../../web/wp-content/themes/viola/assets/work/color.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/color.jpg" alt="Color · Product · Start with the color pairing of skirt and tights."><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Product · Start with the color pairing of skirt and tights.</figcaption></figure></div><div data-panel><figure class=""><a class="art group" href="../../web/wp-content/themes/viola/assets/work/outfit.jpg" data-open="outfit" data-label="Styling" data-info="Commute · Place the same outfit in a workday." data-cover="../../web/wp-content/themes/viola/assets/work/outfit.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/outfit.jpg" alt="Styling · Commute · Place the same outfit in a workday."><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Commute · Place the same outfit in a workday.</figcaption></figure></div><div data-panel><figure class=""><a class="art group" href="../../web/wp-content/themes/viola/assets/work/mood.jpg" data-open="mood" data-label="Mood" data-info="Afternoon · Establish the light before the fabric." data-cover="../../web/wp-content/themes/viola/assets/work/mood.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/mood.jpg" alt="Mood · Afternoon · Establish the light before the fabric."><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Afternoon · Establish the light before the fabric.</figcaption></figure></div><div class="switches mt-3"><button class="circle" data-delta="-1" aria-label="Previous">←</button><span data-count aria-live="polite"></span><button class="circle" data-delta="1" aria-label="Next">→</button></div></div></div></section>
+ <section class="chapter frame gap-y-6" id="cuts">
+ <h2 class="col-span-full">Films and revisions</h2>
+ <figure class="col-span-full pc:col-span-6"><a class="art group" href="../../web/wp-content/themes/viola/assets/work/dots.jpg" data-open="dots" data-label="Two-Tone Dots" data-info="Brand film · Poster" data-cover="../../web/wp-content/themes/viola/assets/work/dots.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/dots.jpg" alt="Two-Tone Dots · Brand film"><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Brand film</figcaption></figure><figure class="col-span-full pc:col-span-6"><a class="art group" href="../../web/wp-content/themes/viola/assets/work/cuts.jpg" data-open="camellia" data-label="Camellia" data-info="Two-color cut · Detail · Poster" data-cover="../../web/wp-content/themes/viola/assets/work/cuts.jpg"><svg class="w-full max-h-evidence object-contain" viewBox="1092 355 315 389" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Camellia · Two-color cut · Detail"><image width="1440" height="900" href="../../web/wp-content/themes/viola/assets/work/cuts.jpg"/></svg><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Two-color cut · Detail</figcaption></figure> <details class="col-span-full"><summary>Revision notes</summary><p>The first Aurora Dots cut opened with a question. The revision moves from a full look to a textile close-up. A party or date suits this outfit, but that doesn’t rule out the style for work.</p>
+  <div id="listen"></div></details></section>
+ <section class="chapter frame gap-y-6" id="pipeline">
+ <div class="col-span-full pc:col-span-5 space-y-5"><h2>Three iterations of the production line</h2><p>I started by describing products repeatedly in a client. I turned those steps into reusable instructions with Codex, then connected the catalog to a web workbench. After a styling error, I update the rule and retest affected products.</p><p>Next step · Produce Workspace content with the workbench.</p></div>
+ <div class="col-span-full pc:col-span-6 pc:col-start-7"><div class="eyebrow">Video workbench · Process simulation</div><div class="steps" data-steps="pipeline"><div class="switches"><button class="pill" data-select="0">01 Brief</button><button class="pill" data-select="1">02 Source</button><button class="pill" data-select="2">03 Produce</button><button class="pill" data-select="3">04 Review</button></div><div aria-live="polite"><div data-panel class="step-panel"><span class="step-no">01</span><div><h3>Brief</h3><p class="my-4">I set the subject and sequence.</p><div class="note">Aurora Dots / 15 seconds / Outfit to detail</div></div></div><div data-panel class="step-panel"><span class="step-no">02</span><div><h3>Source</h3><p class="my-4">Match style and shade first. Adapt the shot or voiceover if a reference is missing.</p><div class="note">Catalog tags / Product, color, look and reference</div></div></div><div data-panel class="step-panel"><span class="step-no">03</span><div><h3>Produce</h3><p class="my-4">AI drafts copy, software sequences images and a local voice track is added.</p><div class="note">Storyboard → Captions → Cut</div></div></div><div data-panel class="step-panel"><span class="step-no">04</span><div><h3>Review</h3><p class="my-4">I review the occasion and go back to the step that introduced the error.</p><div class="note">Revise the styling rule, then retest the same item</div></div></div></div><div class="switches mt-4"><button class="pill" data-delta="-1">← Previous step</button><button class="pill" data-delta="1">Next step →</button><button class="pill" data-reset>↺ Start over</button></div></div></div></section>
+  <div class="frame my-section-gap"><div class="col-span-full switches justify-between"><a data-return class="action" href="../../index.en.html?lang=en#brand">↙ Back to source</a>
+ <a class="pill primary" data-case href="../../work/lunawell/index.en.html?lang=en">Next case · Lunawell ↗</a></div></div>
+</main>
+<footer id="contact" tabindex="-1">
+ <div class="frame gap-y-8">
+ <h2 class="col-span-full pc:col-span-4">Get in touch</h2>
+ <div class="col-span-full pc:col-span-8">
+ <a class="email" href="mailto:viola1230@foxmail.com">viola1230@foxmail.com</a>
+ <div class="switches mt-5">
+ <button class="pill" data-copy="viola1230@foxmail.com">Copy email</button> <a class="action" href="#top">Back to top ↑</a>
+ </div></div>
+ <div class="signature">Viola Huang</div>
+ </div>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+ <div class="flex items-center justify-between gap-3">
+ <h2 class="text-sub" id="viewer-title"></h2>
+ <div class="flex gap-2">
+ <button id="zoom" class="circle" aria-label="Zoom">＋</button>
+ <button class="circle" data-close autofocus aria-label="Close">×</button></div>
+ </div>
+ <div id="screen"></div>
+ <div id="waiting" role="status" hidden>Loading…</div>
+ <div id="failed" role="alert" hidden>Media unavailable <button class="pill">Retry</button></div>
+ <div id="choices" class="switches"></div><a id="post" class="action" rel="noopener" target="_blank" hidden>Original post ↗</a><p id="info" class="note"></p>
+</dialog>
+<div id="feedback" role="status" data-ok="Copied" data-fail="Select and copy" hidden></div>
+</body></html>

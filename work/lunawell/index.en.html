@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What happens after the consultant signs off?">
+<meta property="og:title" content="Lunawell · Viola Huang">
+<meta property="og:description" content="What happens after the consultant signs off?">
+<link rel="icon" href="../../web/wp-content/themes/viola/assets/icon.svg">
+<link rel="alternate" hreflang="zh" href="../../work/lunawell/?lang=zh">
+<script>
+(()=>{const root=document.documentElement,params=new URLSearchParams(location.search);
+let lang=params.get('lang')
+try{
+ if(localStorage.theme==='dark')root.dataset.theme='dark'
+ if(localStorage.motion==='off')root.dataset.still=''
+ if(!['en','zh'].includes(lang))lang=localStorage.lang
+ else localStorage.lang=lang
+}catch{}
+if(['zh','en'].includes(lang)&&!root.lang.startsWith(lang)&&true){
+ const url=new URL(document.querySelector('[hreflang]').href)
+ params.set('lang',lang);url.search=params;url.hash=location.hash;location.replace(url)
+}
+})()
+</script>
+<title>Lunawell · Viola Huang</title>
+<link rel="stylesheet" href="../../web/wp-content/themes/viola/assets/css/site.css">
+<script defer src="../../web/wp-content/themes/viola/assets/js/site.js"></script>
+</head>
+<body data-page="lunawell" data-lang="en">
+<a class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-canvas" href="#main">Skip to content</a>
+<header id="mast"><div id="progress"></div>
+<nav class="frame" aria-label="Main navigation">
+ <a class="wordmark" href="../../index.en.html?lang=en#top">Viola Huang <span>黄蕙</span></a>
+ <span class="hidden wide:block col-span-2 text-note">Creative GenAI · Shanghai</span>
+ <a class="action desktop:hidden" href="../../index.en.html?lang=en#work">Work</a>
+ <div class="nav-links">
+ <a class="action" data-nav="work" href="../../index.en.html?lang=en#work">Work</a><a class="action" data-nav="agents" href="../../index.en.html?lang=en#agents">Agents</a><a class="action" data-nav="products" href="../../index.en.html?lang=en#products">Products</a><a class="action" data-nav="about" href="../../index.en.html?lang=en#about">About</a> </div>
+ <div class="tools">
+ <button class="circle" id="style-toggle" data-dark="Use dark theme" data-light="Use light theme" aria-label="Use dark theme"><span class="symbol" aria-hidden="true"></span></button>
+ <a class="action" id="language" href="../../work/lunawell/?lang=zh" aria-label="Switch to Chinese">EN / 中</a>
+  <a href="../../index.en.html?lang=en#contact" class="pill primary hidden desktop:inline-flex">Contact ↗</a>
+ <button class="circle desktop:hidden" id="menu-open" aria-label="Menu" aria-expanded="false">☰</button>
+ </div>
+</nav>
+</header>
+<dialog id="menu">
+ <button class="circle ml-auto" data-close aria-label="Close">×</button>
+ <a href="../../index.en.html?lang=en#work" class="action text-sub">Work ↗</a><a href="../../index.en.html?lang=en#agents" class="action text-sub">Agents ↗</a><a href="../../index.en.html?lang=en#products" class="action text-sub">Products ↗</a><a href="../../index.en.html?lang=en#about" class="action text-sub">About ↗</a><a href="../../index.en.html?lang=en#contact" class="action text-sub">Contact ↗</a> </dialog>
+<main id="main">
+ <section id="top" class="frame project-top gap-y-7">
+ <div class="col-span-full"><div class="switches justify-between"><a data-return class="action" href="../../index.en.html?lang=en#luna">↙ Back to source</a><button class="pill" data-share>Copy project link ↗</button></div></div>
+ <div class="col-span-full pc:col-span-4"><div class="eyebrow">Health consultation agent</div><h2>Lunawell</h2></div>
+ <div class="col-span-full pc:col-span-8 space-y-6"><h1 class="text-title font-serif leading-display">What happens after the consultant signs off?</h1>
+ <div class="switches"><span class="badge">Live</span>Project lead, product manager &amp; market strategy</div>
+ <p>I proposed pairing round-the-clock intake with a personal record, designed the conversation flow and brought the mini program to launch.</p><p>The brand study covered 150 people in six groups. The mini program is live with positive client feedback. Reach is limited to purchasers.</p></div></section>
+  <section class="chapter frame gap-y-6" id="handoff">
+ <div class="col-span-full pc:col-span-5 space-y-5"><h2>See the handoff</h2><p>The team connected DeepSeek and retrieval-augmented generation to a knowledge base for conversations, record updates and follow-up.</p><figure class=""><a class="art group" href="../../web/wp-content/themes/viola/assets/work/luna.jpg" data-open="luna" data-label="Lunawell" data-info="Brand material" data-cover="../../web/wp-content/themes/viola/assets/work/luna.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/luna.jpg" alt="Lunawell · Brand material"><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Brand material</figcaption></figure></div>
+ <div class="col-span-full pc:col-span-6 pc:col-start-7"><div class="eyebrow">Illustrative dialogue · Fictional scenario</div><div class="steps" data-steps="handoff"><div class="switches"><button class="pill" data-select="0">01 Request</button><button class="pill" data-select="1">02 Clarify</button><button class="pill" data-select="2">03 Check</button><button class="pill" data-select="3">04 Handoff</button><button class="pill" data-select="all">Read all</button></div><div aria-live="polite"><div data-panel class="step-panel"><span class="step-no">01</span><div><h3>Request</h3><p class="my-4">User　I’d like to organize my records for my next visit.</p><div class="note">Source · Records provided by the user</div></div></div><div data-panel class="step-panel"><span class="step-no">02</span><div><h3>Clarify</h3><p class="my-4">Agent　Which period should we cover?</p><div class="note">Missing · Date range　—</div></div></div><div data-panel class="step-panel"><span class="step-no">03</span><div><h3>Check</h3><p class="my-4">User　I can confirm this entry. I need to ask about the other one.</p><div class="note">Confirmed · Reviewed entry / Pending · Open question</div></div></div><div data-panel class="step-panel"><span class="step-no">04</span><div><h3>Handoff</h3><p class="my-4">Agent　I’ll pass your flagged question to the consultant.</p><div class="note">Reason · Professional interpretation / Source · User flag</div></div></div></div><div class="switches mt-4"><button class="pill" data-delta="-1">← Previous step</button><button class="pill" data-delta="1">Next step →</button><button class="pill" data-reset>↺ Start over</button></div></div></div></section>
+ <div class="frame gap-y-5"><h3 class="col-span-full pc:col-span-5">What I would test next</h3><p class="col-span-full pc:col-span-6 pc:col-start-7">Can someone find the service entry point and tell who will follow up?</p></div>
+  <div class="frame my-section-gap"><div class="col-span-full switches justify-between"><a data-return class="action" href="../../index.en.html?lang=en#luna">↙ Back to source</a>
+ <a class="pill primary" data-case href="../../work/workspace/index.en.html?lang=en">Next case · Workspace ↗</a></div></div>
+</main>
+<footer id="contact" tabindex="-1">
+ <div class="frame gap-y-8">
+ <h2 class="col-span-full pc:col-span-4">Get in touch</h2>
+ <div class="col-span-full pc:col-span-8">
+ <a class="email" href="mailto:viola1230@foxmail.com">viola1230@foxmail.com</a>
+ <div class="switches mt-5">
+ <button class="pill" data-copy="viola1230@foxmail.com">Copy email</button> <a class="action" href="#top">Back to top ↑</a>
+ </div></div>
+ <div class="signature">Viola Huang</div>
+ </div>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+ <div class="flex items-center justify-between gap-3">
+ <h2 class="text-sub" id="viewer-title"></h2>
+ <div class="flex gap-2">
+ <button id="zoom" class="circle" aria-label="Zoom">＋</button>
+ <button class="circle" data-close autofocus aria-label="Close">×</button></div>
+ </div>
+ <div id="screen"></div>
+ <div id="waiting" role="status" hidden>Loading…</div>
+ <div id="failed" role="alert" hidden>Media unavailable <button class="pill">Retry</button></div>
+ <div id="choices" class="switches"></div><a id="post" class="action" rel="noopener" target="_blank" hidden>Original post ↗</a><p id="info" class="note"></p>
+</dialog>
+<div id="feedback" role="status" data-ok="Copied" data-fail="Select and copy" hidden></div>
+</body></html>

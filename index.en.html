@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="I run a one-person brand with AI, build agents and bring products to market.">
+<meta property="og:title" content="Viola Huang · Marketing Engineer">
+<meta property="og:description" content="I run a one-person brand with AI, build agents and bring products to market.">
+<link rel="icon" href="./web/wp-content/themes/viola/assets/icon.svg">
+<link rel="alternate" hreflang="zh" href="./?lang=zh">
+<script>
+(()=>{const root=document.documentElement,params=new URLSearchParams(location.search);
+let lang=params.get('lang')
+try{
+ if(localStorage.theme==='dark')root.dataset.theme='dark'
+ if(localStorage.motion==='off')root.dataset.still=''
+ if(!['en','zh'].includes(lang))lang=localStorage.lang
+ else localStorage.lang=lang
+}catch{}
+if(['zh','en'].includes(lang)&&!root.lang.startsWith(lang)&&true){
+ const url=new URL(document.querySelector('[hreflang]').href)
+ params.set('lang',lang);url.search=params;url.hash=location.hash;location.replace(url)
+}
+})()
+</script>
+<title>Viola Huang · Marketing Engineer</title>
+<link rel="stylesheet" href="./web/wp-content/themes/viola/assets/css/site.css">
+<script defer src="./web/wp-content/themes/viola/assets/js/site.js"></script>
+</head>
+<body data-page="" data-lang="en">
+<a class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-canvas" href="#main">Skip to content</a>
+<header id="mast"><div id="progress"></div>
+<nav class="frame" aria-label="Main navigation">
+ <a class="wordmark" href="#top">Viola Huang <span>黄蕙</span></a>
+ <span class="hidden wide:block col-span-2 text-note">Creative GenAI · Shanghai</span>
+ <a class="action desktop:hidden" href="#work">Work</a>
+ <div class="nav-links">
+ <a class="action" data-nav="work" href="#work">Work</a><a class="action" data-nav="agents" href="#agents">Agents</a><a class="action" data-nav="products" href="#products">Products</a><a class="action" data-nav="about" href="#about">About</a> </div>
+ <div class="tools">
+ <button class="circle" id="style-toggle" data-dark="Use dark theme" data-light="Use light theme" aria-label="Use dark theme"><span class="symbol" aria-hidden="true"></span></button>
+ <a class="action" id="language" href="./?lang=zh" aria-label="Switch to Chinese">EN / 中</a>
+  <a href="#contact" class="pill primary hidden desktop:inline-flex">Contact ↗</a>
+ <button class="circle desktop:hidden" id="menu-open" aria-label="Menu" aria-expanded="false">☰</button>
+ </div>
+</nav>
+</header>
+<dialog id="menu">
+ <button class="circle ml-auto" data-close aria-label="Close">×</button>
+ <a href="#work" class="action text-sub">Work ↗</a><a href="#agents" class="action text-sub">Agents ↗</a><a href="#products" class="action text-sub">Products ↗</a><a href="#about" class="action text-sub">About ↗</a><a href="#contact" class="action text-sub">Contact ↗</a> </dialog>
+<main id="main">
+<section id="top" class="relative isolate overflow-clip bg-portrait text-portrait-ink">
+ <h1 class="absolute inset-0 select-none font-black grid place-items-center">
+  <span class="sr-only">黄蕙 Viola Huang</span>
+  <canvas id="portrait" data-name="Viola Huang" class="absolute inset-0 block size-full touch-pan-y touch-pinch-zoom" aria-hidden="true"></canvas>
+  <span class="fallback" aria-hidden="true"><img src="./web/wp-content/themes/viola/assets/fallback.svg" alt="">Viola Huang</span>
+  <span class="absolute inset-0 pointer-events-none" data-print></span>
+  <span class="absolute inset-0 pointer-events-none" data-grain></span>
+ </h1>
+  <div class="frame relative pointer-events-none">
+ <div id="byline">
+ <strong class="font-semibold tracking-tight text-press-label">Marketing Engineer</strong>
+ <div class="wide:hidden text-note mt-1">Creative GenAI · Shanghai</div>
+ <p class="mt-2 leading-relaxed text-inherit text-balance">I run a one-person brand with AI, build agents and bring products to market.</p>
+ <div class="switches mt-5"><a class="pill primary" href="#work">View work ↓</a><a class="pill" href="#projects">Explore projects ↓</a></div>
+ </div></div>
+ <div class="frame absolute bottom-dock inset-x-0 pointer-events-none">
+ <div id="portrait-tools" class="col-span-full">
+ <span class="hidden desktop:block text-note mb-2" data-hint>Move over the portrait. Press to scatter.</span>
+ <div class="switches">
+ <button id="demo" class="pill" aria-pressed="false"><span>Try demo</span><span>End demo</span></button>
+ <button id="wave-toggle" class="pill" aria-pressed="false"><span>Pause motion</span><span>Play motion</span></button>
+ </div></div></div>
+</section>
+<section class="chapter" id="results">
+ <div class="frame"><div class="col-span-full relative">
+ <div class="flex justify-between items-center mb-section-gap">
+ <span class="note">Collaboration simulation</span>
+ <div class="switches"><button class="pill" id="replay">↺ Replay</button><button class="circle" id="finish" aria-label="Pause motion">Ⅱ</button></div></div>
+ <div class="statements">
+ <div><a href="#brand" data-target="brand">I run <em>Spade Noir with AI</em> ↗</a> <a class="inline-preview" href="./web/wp-content/themes/viola/assets/work/dots.jpg" data-open="dots" data-label="Two-Tone Dots" data-info="Brand film · Poster" data-cover="./web/wp-content/themes/viola/assets/work/dots.jpg" aria-label="Two-Tone Dots · Poster"><img class="size-full object-cover" loading="lazy" src="./web/wp-content/themes/viola/assets/work/dots.jpg" alt="Two-Tone Dots · Brand film"><span aria-hidden="true">↗</span></a></div>
+ <div><a href="#agents">I build <em data-target="agents">agents</em> and put them to work.</a> <a class="pill align-middle" href="#luna" data-target="luna">See Lunawell ↗</a></div>
+ <div><a href="#workspace">I bring <em data-target="product">Workspace</em> to market. ↗</a> <a class="inline-preview" href="./web/wp-content/themes/viola/assets/work/demo.jpg" data-open="demo" data-label="Workspace" data-info="Demo cover" data-cover="./web/wp-content/themes/viola/assets/work/demo.jpg" aria-label="Workspace · Poster"><img class="size-full object-cover" loading="lazy" src="./web/wp-content/themes/viola/assets/work/demo.jpg" alt="Workspace · Demo cover"><span aria-hidden="true">↗</span></a></div>
+ </div>
+ <div class="agents-layer absolute inset-0 pointer-events-none" aria-hidden="true">
+  <div class="pointer" data-role="0"><svg width="22" height="25" viewBox="0 0 22 25"><path d="M2 2L5 22L10 15L20 14Z" stroke="white" stroke-width="2" fill="currentColor" stroke-linejoin="round"/></svg><span>PLANNER</span></div>
+  <div class="pointer" data-role="1"><svg width="22" height="25" viewBox="0 0 22 25"><path d="M2 2L5 22L10 15L20 14Z" stroke="white" stroke-width="2" fill="currentColor" stroke-linejoin="round"/></svg><span>DIRECTOR</span></div>
+  <div class="pointer" data-role="2"><svg width="22" height="25" viewBox="0 0 22 25"><path d="M2 2L5 22L10 15L20 14Z" stroke="white" stroke-width="2" fill="currentColor" stroke-linejoin="round"/></svg><span>BUILDER</span></div>
+  <div class="pointer" data-role="3"><svg width="22" height="25" viewBox="0 0 22 25"><path d="M2 2L5 22L10 15L20 14Z" stroke="white" stroke-width="2" fill="currentColor" stroke-linejoin="round"/></svg><span>EDITOR</span></div>
+  <div class="pointer" data-role="4"><svg width="22" height="25" viewBox="0 0 22 25"><path d="M2 2L5 22L10 15L20 14Z" stroke="white" stroke-width="2" fill="currentColor" stroke-linejoin="round"/></svg><span>PRODUCT</span></div>
+ </div></div>
+ <div class="note col-span-full border-b border-rule pb-4 mt-section-gap">Spade Noir · Self-reported · December 2026</div>
+  <div class="col-span-2 pc:col-span-3 pt-5"><strong class="block text-xlstat font-display leading-none">50K</strong><p>Followers across accounts</p></div>
+  <div class="col-span-2 pc:col-span-3 pt-5"><strong class="block text-xlstat font-display leading-none">5</strong><p>Videos a day</p></div>
+  <div class="col-span-2 pc:col-span-3 pt-5"><strong class="block text-xlstat font-display leading-none">1</strong><p>Solo operator</p></div>
+  <div class="col-span-2 pc:col-span-3 pt-5"><strong class="block text-xlstat font-display leading-none">6 mo</strong><p>Without new shoots</p></div>
+ </div>
+</section>
+<section id="projects" class="frame gap-y-6 chapter">
+ <h2 class="col-span-full mb-4">Projects</h2>  <a href="#brand" class="poster col-span-full pc:col-span-4 aspect-project">
+ <template data-artwork><img class="size-full object-cover" loading="lazy" src="./web/wp-content/themes/viola/assets/work/brand.jpg" alt="Spade Noir · Brand book"></template><noscript><img class="size-full object-cover" loading="lazy" src="./web/wp-content/themes/viola/assets/work/brand.jpg" alt="Spade Noir · Brand book"></noscript> <span class="media-icon">↘</span>
+ <span class="caption"><strong>Spade Noir</strong>Ongoing</span>
+ </a>
+  <a href="#luna" class="poster col-span-full pc:col-span-4 aspect-project">
+ <template data-artwork><img class="size-full object-cover" loading="lazy" src="./web/wp-content/themes/viola/assets/work/luna.jpg" alt="Lunawell · Brand material"></template><noscript><img class="size-full object-cover" loading="lazy" src="./web/wp-content/themes/viola/assets/work/luna.jpg" alt="Lunawell · Brand material"></noscript> <span class="media-icon">↘</span>
+ <span class="caption"><strong>Lunawell</strong>Live</span>
+ </a>
+  <a href="#workspace" class="poster col-span-full pc:col-span-4 aspect-project">
+ <template data-artwork><img class="size-full object-cover" loading="lazy" src="./web/wp-content/themes/viola/assets/work/source.jpg" alt="Finding the original message · Rewritten example and task list"></template><noscript><img class="size-full object-cover" loading="lazy" src="./web/wp-content/themes/viola/assets/work/source.jpg" alt="Finding the original message · Rewritten example and task list"></noscript> <span class="media-icon">↘</span>
+ <span class="caption"><strong>Workspace</strong>Internal use by 8 people · Preparing for market</span>
+ </a>
+ </section>
+<section class="chapter" id="brand">
+<div class="frame mb-section-gap gap-y-5">
+ <div class="col-span-full pc:col-span-5"><div class="eyebrow">01　/　Spade Noir</div>
+ <h2>Spade Noir</h2><p class="mt-4">Founder &amp; sole operator · Ongoing</p></div>
+ <div class="col-span-full pc:col-start-7 pc:col-span-6 space-y-5"><h3>How can a viewer tell one black fabric or look from another at a glance?</h3>
+ <p>I choose the product and look before the shot. Silhouettes show matte finishes, backlight reveals sheerness, spacing defines dots, and lace needs a close-up.</p><div class="switches"><a class="pill primary" data-case href="./work/spadenoir/index.en.html?lang=en">Read case study ↗</a><a class="pill" href="#agents">Three iterations of the production line ↓</a></div></div>
+</div>
+<div id="work">
+ <div class="frame gap-y-5 mb-5">
+ <h2 class="col-span-full">Selected work</h2>  <div class="col-span-full flex flex-wrap items-center justify-between gap-y-3">
+ <div class="switches" id="filters">
+  <button class="pill" data-filter="all" aria-pressed="true">All</button>
+  <button class="pill" data-filter="film" aria-pressed="false">Films</button>
+  <button class="pill" data-filter="image" aria-pressed="false">Images</button>
+  <button class="pill" data-filter="board" aria-pressed="false">Boards</button>
+ </div>
+ <div class="switches"><span id="index" class="note mr-2" aria-live="polite"></span>
+ <button class="circle" data-move="-1" aria-label="Previous">←</button><button class="circle" data-move="1" aria-label="Next">→</button></div>
+ </div></div>
+ <div id="gallery"><div id="track">
+  <a class="poster" href="./web/wp-content/themes/viola/assets/work/dots.jpg" data-open="dots" data-label="Two-Tone Dots" data-info="Brand film · Poster" data-cover="./web/wp-content/themes/viola/assets/work/dots.jpg" data-kind="film" data-card="dots" draggable="false">
+ <img class="size-full object-cover" loading="lazy" src="./web/wp-content/themes/viola/assets/work/dots.jpg" alt="Two-Tone Dots · Brand film"> <i class="sequence">01</i><span class="media-icon">↗</span>
+ <span class="caption"><strong>Two-Tone Dots</strong>Brand film · Poster</span>
+ </a>
+  <a class="poster" href="./web/wp-content/themes/viola/assets/work/rain.jpg" data-open="rain" data-label="Rain in blackberry" data-info="Color study" data-cover="./web/wp-content/themes/viola/assets/work/rain.jpg" data-kind="image" data-card="rain" draggable="false">
+ <template data-artwork><img class="size-full object-cover" loading="lazy" src="./web/wp-content/themes/viola/assets/work/rain.jpg" alt="Rain in blackberry · Color study"></template><noscript><img class="size-full object-cover" loading="lazy" src="./web/wp-content/themes/viola/assets/work/rain.jpg" alt="Rain in blackberry · Color study"></noscript> <i class="sequence">02</i><span class="media-icon">↗</span>
+ <span class="caption"><strong>Rain in blackberry</strong>Color study</span>
+ </a>
+  <a class="poster" href="./web/wp-content/themes/viola/assets/work/gallery.jpg" data-open="cream" data-label="Cream afternoon" data-info="Scene study · Detail" data-cover="./web/wp-content/themes/viola/assets/work/gallery.jpg" data-kind="image" data-card="cream" draggable="false">
+ <template data-artwork><svg class="size-full object-cover" viewBox="737 355 316 389" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cream afternoon · Scene study · Detail"><image width="1440" height="900" href="./web/wp-content/themes/viola/assets/work/gallery.jpg"/></svg></template><noscript><svg class="size-full object-cover" viewBox="737 355 316 389" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cream afternoon · Scene study · Detail"><image width="1440" height="900" href="./web/wp-content/themes/viola/assets/work/gallery.jpg"/></svg></noscript> <i class="sequence">03</i><span class="media-icon">↗</span>
+ <span class="caption"><strong>Cream afternoon</strong>Scene study · Detail</span>
+ </a>
+  <a class="poster" href="./web/wp-content/themes/viola/assets/work/gallery.jpg" data-open="mirror" data-label="Mirror gallery" data-info="Styling · Detail" data-cover="./web/wp-content/themes/viola/assets/work/gallery.jpg" data-kind="image" data-card="mirror" draggable="false">
+ <template data-artwork><svg class="size-full object-cover" viewBox="1092 355 315 389" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mirror gallery · Styling · Detail"><image width="1440" height="900" href="./web/wp-content/themes/viola/assets/work/gallery.jpg"/></svg></template><noscript><svg class="size-full object-cover" viewBox="1092 355 315 389" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mirror gallery · Styling · Detail"><image width="1440" height="900" href="./web/wp-content/themes/viola/assets/work/gallery.jpg"/></svg></noscript> <i class="sequence">04</i><span class="media-icon">↗</span>
+ <span class="caption"><strong>Mirror gallery</strong>Styling · Detail</span>
+ </a>
+  <a class="poster" href="./web/wp-content/themes/viola/assets/work/cuts.jpg" data-open="camellia" data-label="Camellia" data-info="Two-color cut · Detail · Poster" data-cover="./web/wp-content/themes/viola/assets/work/cuts.jpg" data-kind="film" data-card="camellia" draggable="false">
+ <template data-artwork><svg class="size-full object-cover" viewBox="1092 355 315 389" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Camellia · Two-color cut · Detail"><image width="1440" height="900" href="./web/wp-content/themes/viola/assets/work/cuts.jpg"/></svg></template><noscript><svg class="size-full object-cover" viewBox="1092 355 315 389" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Camellia · Two-color cut · Detail"><image width="1440" height="900" href="./web/wp-content/themes/viola/assets/work/cuts.jpg"/></svg></noscript> <i class="sequence">05</i><span class="media-icon">↗</span>
+ <span class="caption"><strong>Camellia</strong>Two-color cut · Detail · Poster</span>
+ </a>
+  <a class="poster" href="#agents" data-kind="film" data-card="aurora" draggable="false">
+ <span class="process-print">✳<br>15″</span> <i class="sequence">06</i><span class="media-icon">↗</span>
+ <span class="caption"><strong>Aurora Dots</strong>Production process</span>
+ </a>
+  <a class="poster" href="./work/spadenoir/index.en.html?lang=en#boards" data-kind="board" data-card="boards" draggable="false">
+ <template data-artwork><img class="size-full object-cover" loading="lazy" src="./web/wp-content/themes/viola/assets/work/color.jpg" alt="Three openings · Three storyboards"></template><noscript><img class="size-full object-cover" loading="lazy" src="./web/wp-content/themes/viola/assets/work/color.jpg" alt="Three openings · Three storyboards"></noscript> <i class="sequence">07</i><span class="media-icon">↗</span>
+ <span class="caption"><strong>Three openings</strong>Three storyboards</span>
+ </a>
+ </div></div>
+</div></section>
+<section class="chapter frame gap-y-6" id="agents">
+ <div class="col-span-full pc:col-span-5"><div class="eyebrow">02　/　AGENTS</div>
+ <h2>One great image today. What about five videos tomorrow?</h2><p class="mt-5">I spend two hours a day managing the accounts, mostly making choices. I select competitors, references and topics. Agents in a Workspace group help research, draft, publish, reply and review.</p></div>
+ <div class="col-span-full pc:col-start-7 pc:col-span-6"><div class="eyebrow">Video workbench · Process simulation</div>
+ <h3 class="mb-6">Make a 15-second Aurora Dots film. Start with the full look, then show the fabric.</h3><div class="steps" data-steps="pipeline"><div class="switches"><button class="pill" data-select="0">01 Brief</button><button class="pill" data-select="1">02 Source</button><button class="pill" data-select="2">03 Produce</button><button class="pill" data-select="3">04 Review</button></div><div aria-live="polite"><div data-panel class="step-panel"><span class="step-no">01</span><div><h3>Brief</h3><p class="my-4">I set the subject and sequence.</p><div class="note">Aurora Dots / 15 seconds / Outfit to detail</div></div></div><div data-panel class="step-panel"><span class="step-no">02</span><div><h3>Source</h3><p class="my-4">Match style and shade first. Adapt the shot or voiceover if a reference is missing.</p><div class="note">Catalog tags / Product, color, look and reference</div></div></div><div data-panel class="step-panel"><span class="step-no">03</span><div><h3>Produce</h3><p class="my-4">AI drafts copy, software sequences images and a local voice track is added.</p><div class="note">Storyboard → Captions → Cut</div></div></div><div data-panel class="step-panel"><span class="step-no">04</span><div><h3>Review</h3><p class="my-4">I review the occasion and go back to the step that introduced the error.</p><div class="note">Revise the styling rule, then retest the same item</div><a class="pill primary" data-case href="./work/spadenoir/index.en.html?lang=en#pipeline">Explore the workbench ↗</a></div></div></div><div class="switches mt-4"><button class="pill" data-delta="-1">← Previous step</button><button class="pill" data-delta="1">Next step →</button><button class="pill" data-reset>↺ Start over</button></div></div></div>
+</section>
+<section class="chapter" id="luna">
+ <div class="frame gap-y-7" >
+ <div class="col-span-full pc:col-span-5">
+ <div class="eyebrow">02.2　/　Lunawell</div>
+ <h2><a href="./work/lunawell/index.en.html?lang=en" data-case>Lunawell ↗</a></h2>
+ <div class="switches mt-5"><span class="badge">Live</span>Project lead, product manager &amp; market strategy</div>
+ </div>
+ <div class="col-span-full pc:col-span-6 pc:col-start-7 space-y-5"><h3>What happens after the consultant signs off?</h3>
+ <p>I proposed pairing round-the-clock intake with a personal record, designed the conversation flow and brought the mini program to launch.</p>
+ <p>The team connected DeepSeek and retrieval-augmented generation to a knowledge base for conversations, record updates and follow-up.</p> <p>The brand study covered 150 people in six groups. The mini program is live with positive client feedback. Reach is limited to purchasers.</p>
+ <div class="switches"><a class="pill primary" data-case href="./work/lunawell/index.en.html?lang=en">Read case study ↗</a><a class="pill primary" data-case href="./work/lunawell/index.en.html?lang=en#handoff">See the handoff ↗</a></div>
+ </div>
+ <div class="col-span-full pc:col-span-8 pc:col-start-3 mt-5"><figure class=""><a class="art group" href="./web/wp-content/themes/viola/assets/work/luna.jpg" data-open="luna" data-label="Lunawell" data-info="Brand material" data-cover="./web/wp-content/themes/viola/assets/work/luna.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="./web/wp-content/themes/viola/assets/work/luna.jpg" alt="Lunawell · Brand material"><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Brand material</figcaption></figure></div>
+ <details class="col-span-full mt-6"><summary>PivotTrend · Personal AI-assisted development, about an hour a day</summary><p>Signals come from existing sources. I use Mira, JQ, Huziguanbi, IBKR and review notes in one research workflow. Over 100 sales refer only to the separate A-share Smart Money dashboard.</p></details>
+ </div>
+</section><section class="chapter" id="products">
+ <div class="frame gap-y-7" id="workspace">
+ <div class="col-span-full pc:col-span-5">
+ <div class="eyebrow">03　/　PRODUCTS</div>
+ <h2><a href="./work/workspace/index.en.html?lang=en" data-case>Workspace ↗</a></h2>
+ <div class="switches mt-5"><span class="badge">Internal use by 8 people · Preparing for market</span>Go-to-market &amp; product feedback</div>
+ </div>
+ <div class="col-span-full pc:col-span-6 pc:col-start-7 space-y-5"><h3>When AI follows the conversation, the team can skip the recap.</h3>
+ <p>I focused the first demo on one handoff. Start with the original message, verify its source, then check the task and owner.</p>
+  <p>The team builds with Claude Code. I lead go-to-market and collect product feedback. Use is currently internal.</p>
+ <div class="switches"><a class="pill primary" data-case href="./work/workspace/index.en.html?lang=en">Read case study ↗</a></div>
+ </div>
+ <div class="col-span-full pc:col-span-8 pc:col-start-3 mt-5"><div class="demo"><figure class=""><a class="art group" href="./web/wp-content/themes/viola/assets/work/demo.jpg" data-open="demo" data-label="Workspace" data-info="Demo cover" data-cover="./web/wp-content/themes/viola/assets/work/demo.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="./web/wp-content/themes/viola/assets/work/demo.jpg" alt="Workspace · Demo cover"><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">Demo cover</figcaption></figure><p class="note mt-4">Messages are rewritten and instructions illustrative. The recording ends at review. No tasks were sent.</p></div></div>
+ <details class="col-span-full mt-6"><summary>Nuotelande · Client and project lead, store demo</summary><p>The scope covers a domestic mini program and cross-border distribution. A comparable store demo suggests at least three fewer people and roughly one eighth of the time. These are estimates.</p></details>
+ </div>
+</section><section id="lab" class="frame chapter gap-y-6">
+ <h2 class="col-span-full pc:col-span-4">Experiments</h2> <div class="col-span-full pc:col-span-8"><h3>REDSkill · Original Xiaohongshu skill</h3>
+ <details class="mt-6"><summary>Fictional rescheduling test</summary><p>When someone asks “Can we move this to next week?”, check the exact date and availability before committing to a time.</p>
+ </details></div>
+</section>
+<section id="about" class="frame chapter gap-y-6">
+ <h2 class="col-span-full pc:col-span-4">About me</h2> <div class="col-span-full pc:col-span-8 space-y-6"><p>I’m Viola Huang, based in Shanghai. I work in Mandarin, English and Japanese. As a product manager, I translated between users, markets and engineers. In August 2024 I started using AI in depth across my own brand and product work.</p>
+ <details><summary>Tools I use</summary><p>I use Codex for production workflows and Workspace to coordinate account operations.</p></details>
+ <h3>What brings a brand back with its next collection after the first video it loves? That’s the question I want to explore with creative product teams.</h3></div>
+</section></main>
+<footer id="contact" tabindex="-1">
+ <div class="frame gap-y-8">
+ <h2 class="col-span-full pc:col-span-4">Get in touch</h2>
+ <div class="col-span-full pc:col-span-8">
+ <a class="email" href="mailto:viola1230@foxmail.com">viola1230@foxmail.com</a>
+ <div class="switches mt-5">
+ <button class="pill" data-copy="viola1230@foxmail.com">Copy email</button> <a class="action" href="#top">Back to top ↑</a>
+ </div></div>
+ <div class="signature">Viola Huang</div>
+ </div>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+ <div class="flex items-center justify-between gap-3">
+ <h2 class="text-sub" id="viewer-title"></h2>
+ <div class="flex gap-2">
+ <button id="zoom" class="circle" aria-label="Zoom">＋</button>
+ <button class="circle" data-close autofocus aria-label="Close">×</button></div>
+ </div>
+ <div id="screen"></div>
+ <div id="waiting" role="status" hidden>Loading…</div>
+ <div id="failed" role="alert" hidden>Media unavailable <button class="pill">Retry</button></div>
+ <div id="choices" class="switches"></div><a id="post" class="action" rel="noopener" target="_blank" hidden>Original post ↗</a><p id="info" class="note"></p>
+</dialog>
+<div id="feedback" role="status" data-ok="Copied" data-fail="Select and copy" hidden></div>
+</body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="I run a one-person brand with AI, build agents and bring products to market.">
+<meta property="og:title" content="Project not found">
+<meta property="og:description" content="I run a one-person brand with AI, build agents and bring products to market.">
+<link rel="icon" href="./web/wp-content/themes/viola/assets/icon.svg">
+<link rel="alternate" hreflang="zh" href="./404.html?lang=zh">
+<script>
+(()=>{const root=document.documentElement,params=new URLSearchParams(location.search);
+let lang=params.get('lang')
+try{
+ if(localStorage.theme==='dark')root.dataset.theme='dark'
+ if(localStorage.motion==='off')root.dataset.still=''
+ if(!['en','zh'].includes(lang))lang=localStorage.lang
+ else localStorage.lang=lang
+}catch{}
+if(['zh','en'].includes(lang)&&!root.lang.startsWith(lang)&&false){
+ const url=new URL(document.querySelector('[hreflang]').href)
+ params.set('lang',lang);url.search=params;url.hash=location.hash;location.replace(url)
+}
+})()
+</script>
+<title>Project not found</title>
+<link rel="stylesheet" href="./web/wp-content/themes/viola/assets/css/site.css">
+<script defer src="./web/wp-content/themes/viola/assets/js/site.js"></script>
+</head>
+<body data-page="404" data-lang="en">
+<a class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-canvas" href="#main">Skip to content</a>
+<header id="mast"><div id="progress"></div>
+<nav class="frame" aria-label="Main navigation">
+ <a class="wordmark" href="./index.en.html?lang=en#top">Viola Huang <span>黄蕙</span></a>
+ <span class="hidden wide:block col-span-2 text-note">Creative GenAI · Shanghai</span>
+ <a class="action desktop:hidden" href="./index.en.html?lang=en#work">Work</a>
+ <div class="nav-links">
+ <a class="action" data-nav="work" href="./index.en.html?lang=en#work">Work</a><a class="action" data-nav="agents" href="./index.en.html?lang=en#agents">Agents</a><a class="action" data-nav="products" href="./index.en.html?lang=en#products">Products</a><a class="action" data-nav="about" href="./index.en.html?lang=en#about">About</a> </div>
+ <div class="tools">
+ <button class="circle" id="style-toggle" data-dark="Use dark theme" data-light="Use light theme" aria-label="Use dark theme"><span class="symbol" aria-hidden="true"></span></button>
+ <a class="action" id="language" href="./404.html?lang=zh" aria-label="Switch to Chinese">EN / 中</a>
+  <a href="./index.en.html?lang=en#contact" class="pill primary hidden desktop:inline-flex">Contact ↗</a>
+ <button class="circle desktop:hidden" id="menu-open" aria-label="Menu" aria-expanded="false">☰</button>
+ </div>
+</nav>
+</header>
+<dialog id="menu">
+ <button class="circle ml-auto" data-close aria-label="Close">×</button>
+ <a href="./index.en.html?lang=en#work" class="action text-sub">Work ↗</a><a href="./index.en.html?lang=en#agents" class="action text-sub">Agents ↗</a><a href="./index.en.html?lang=en#products" class="action text-sub">Products ↗</a><a href="./index.en.html?lang=en#about" class="action text-sub">About ↗</a><a href="./index.en.html?lang=en#contact" class="action text-sub">Contact ↗</a> </dialog>
+<main id="main" class="chapter frame"><h1 id="top" class="col-span-full text-title">Project not found</h1>
+<div class="col-span-full switches"><a class="pill primary" data-case href="./work/spadenoir/index.en.html?lang=en">Spade Noir ↗</a><a class="pill primary" data-case href="./work/lunawell/index.en.html?lang=en">Lunawell ↗</a><a class="pill primary" data-case href="./work/workspace/index.en.html?lang=en">Workspace ↗</a></div></main>
+<footer id="contact" tabindex="-1">
+ <div class="frame gap-y-8">
+ <h2 class="col-span-full pc:col-span-4">Get in touch</h2>
+ <div class="col-span-full pc:col-span-8">
+ <a class="email" href="mailto:viola1230@foxmail.com">viola1230@foxmail.com</a>
+ <div class="switches mt-5">
+ <button class="pill" data-copy="viola1230@foxmail.com">Copy email</button> <a class="action" href="#top">Back to top ↑</a>
+ </div></div>
+ <div class="signature">Viola Huang</div>
+ </div>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+ <div class="flex items-center justify-between gap-3">
+ <h2 class="text-sub" id="viewer-title"></h2>
+ <div class="flex gap-2">
+ <button id="zoom" class="circle" aria-label="Zoom">＋</button>
+ <button class="circle" data-close autofocus aria-label="Close">×</button></div>
+ </div>
+ <div id="screen"></div>
+ <div id="waiting" role="status" hidden>Loading…</div>
+ <div id="failed" role="alert" hidden>Media unavailable <button class="pill">Retry</button></div>
+ <div id="choices" class="switches"></div><a id="post" class="action" rel="noopener" target="_blank" hidden>Original post ↗</a><p id="info" class="note"></p>
+</dialog>
+<div id="feedback" role="status" data-ok="Copied" data-fail="Select and copy" hidden></div>
+</body></html>

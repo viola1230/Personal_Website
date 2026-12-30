@@ -4,4 +4,3 @@
 set -euo pipefail
 cd /var/www/html
 php scripts/export.php --wordpress
-node scripts/portable.mjs --wordpress

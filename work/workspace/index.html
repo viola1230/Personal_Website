@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="让 AI 跟上群里的讨论，团队就能少讲一遍背景。">
+<meta property="og:title" content="Workspace · Viola Huang">
+<meta property="og:description" content="让 AI 跟上群里的讨论，团队就能少讲一遍背景。">
+<link rel="icon" href="../../web/wp-content/themes/viola/assets/icon.svg">
+<link rel="alternate" hreflang="en" href="../../work/workspace/index.en.html?lang=en">
+<script>
+(()=>{const root=document.documentElement,params=new URLSearchParams(location.search);
+let lang=params.get('lang')
+try{
+ if(localStorage.theme==='dark')root.dataset.theme='dark'
+ if(localStorage.motion==='off')root.dataset.still=''
+ if(!['en','zh'].includes(lang))lang=localStorage.lang
+ else localStorage.lang=lang
+}catch{}
+if(['zh','en'].includes(lang)&&!root.lang.startsWith(lang)&&true){
+ const url=new URL(document.querySelector('[hreflang]').href)
+ params.set('lang',lang);url.search=params;url.hash=location.hash;location.replace(url)
+}
+})()
+</script>
+<title>Workspace · Viola Huang</title>
+<link rel="stylesheet" href="../../web/wp-content/themes/viola/assets/css/site.css">
+<script defer src="../../web/wp-content/themes/viola/assets/js/site.js"></script>
+</head>
+<body data-page="workspace" data-lang="zh">
+<a class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-canvas" href="#main">跳到正文</a>
+<header id="mast"><div id="progress"></div>
+<nav class="frame" aria-label="主导航">
+ <a class="wordmark" href="../../?lang=zh#top">Viola Huang <span>黄蕙</span></a>
+ <span class="hidden wide:block col-span-2 text-note">Creative GenAI · Shanghai</span>
+ <a class="action desktop:hidden" href="../../?lang=zh#work">作品</a>
+ <div class="nav-links">
+ <a class="action" data-nav="work" href="../../?lang=zh#work">作品</a><a class="action" data-nav="agents" href="../../?lang=zh#agents">Agent</a><a class="action" data-nav="products" href="../../?lang=zh#products">产品</a><a class="action" data-nav="about" href="../../?lang=zh#about">关于</a> </div>
+ <div class="tools">
+ <button class="circle" id="style-toggle" data-dark="切换深色" data-light="切换浅色" aria-label="切换深色"><span class="symbol" aria-hidden="true"></span></button>
+ <a class="action" id="language" href="../../work/workspace/index.en.html?lang=en" aria-label="切换至英语">中 / EN</a>
+  <a href="../../?lang=zh#contact" class="pill primary hidden desktop:inline-flex">联系 ↗</a>
+ <button class="circle desktop:hidden" id="menu-open" aria-label="菜单" aria-expanded="false">☰</button>
+ </div>
+</nav>
+</header>
+<dialog id="menu">
+ <button class="circle ml-auto" data-close aria-label="关闭">×</button>
+ <a href="../../?lang=zh#work" class="action text-sub">作品 ↗</a><a href="../../?lang=zh#agents" class="action text-sub">Agent ↗</a><a href="../../?lang=zh#products" class="action text-sub">产品 ↗</a><a href="../../?lang=zh#about" class="action text-sub">关于 ↗</a><a href="../../?lang=zh#contact" class="action text-sub">联系 ↗</a> </dialog>
+<main id="main">
+ <section id="top" class="frame project-top gap-y-7">
+ <div class="col-span-full"><div class="switches justify-between"><a data-return class="action" href="../../?lang=zh#workspace">↙ 回到来源</a><button class="pill" data-share>复制项目链接 ↗</button></div></div>
+ <div class="col-span-full pc:col-span-4"><div class="eyebrow">产品与市场</div><h2>Workspace</h2></div>
+ <div class="col-span-full pc:col-span-8 space-y-6"><h1 class="text-title font-serif leading-display">让 AI 跟上群里的讨论，团队就能少讲一遍背景。</h1>
+ <div class="switches"><span class="badge">8 人内部使用 · 商业化筹备中</span>GTM、需求反馈</div>
+ <p>我把首次演示聚焦在一次分工上。从群里的原话出发，让人先核对来源，再判断任务和执行者是否合适。</p><p>团队用 Claude Code 开发。我负责推向市场和收集需求反馈。当前只在团队内部使用。</p></div></section>
+  <section class="chapter frame gap-y-6">
+ <div class="col-span-full pc:col-span-5 space-y-6"><h2>Context over control</h2><p>群里做的决定、会上的分工，到了执行时常常要重新解释。</p><p>先保留上下文，再让人调整分工。一个 Agent 整理事项，另一个核对执行者与交付标准，最后由人决定是否派发。</p></div>
+ <div class="col-span-full pc:col-start-7 pc:col-span-6"><div class="demo"><figure class=""><a class="art group" href="../../web/wp-content/themes/viola/assets/work/demo.jpg" data-open="demo" data-label="Workspace" data-info="产品演示封面" data-cover="../../web/wp-content/themes/viola/assets/work/demo.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/demo.jpg" alt="Workspace · 产品演示封面"><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">产品演示封面</figcaption></figure><p class="note mt-4">消息经改写，指令含示意，实拍至核对分工预览。未实际派发。</p></div></div></section>
+ <section class="chapter frame gap-y-6" id="launch">
+ <div class="col-span-full pc:col-span-5"><h2>首发材料</h2><p class="mt-6">拟验证 · 团队能否完成第一次分工，又是否愿意在下一个任务中复用？</p></div>
+ <div class="col-span-full pc:col-span-6 pc:col-start-7"><div data-steps="launch"><div class="switches mb-5"><button data-select="0" class="pill"><img class="size-8 rounded-chip object-cover" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/source.jpg" alt="群里说过的话，怎么找回来？ · 改写示例与事项库">01</button><button data-select="1" class="pill"><img class="size-8 rounded-chip object-cover" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/review.jpg" alt="核对分工 · 分工预览">02</button></div><div data-panel><figure class=""><a class="art group" href="../../web/wp-content/themes/viola/assets/work/source.jpg" data-open="source" data-label="群里说过的话，怎么找回来？" data-info="改写示例与事项库" data-cover="../../web/wp-content/themes/viola/assets/work/source.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/source.jpg" alt="群里说过的话，怎么找回来？ · 改写示例与事项库"><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">改写示例与事项库</figcaption></figure></div><div data-panel><figure class=""><a class="art group" href="../../web/wp-content/themes/viola/assets/work/review.jpg" data-open="review" data-label="核对分工" data-info="分工预览" data-cover="../../web/wp-content/themes/viola/assets/work/review.jpg"><img class="w-full max-h-evidence object-contain" loading="lazy" src="../../web/wp-content/themes/viola/assets/work/review.jpg" alt="核对分工 · 分工预览"><span class="media-icon" aria-hidden="true">↗</span></a><figcaption class="note mt-3">分工预览</figcaption></figure></div><div class="switches mt-3"><button class="circle" data-delta="-1" aria-label="上一项">←</button><span data-count aria-live="polite"></span><button class="circle" data-delta="1" aria-label="下一项">→</button></div></div></div></section>
+  <div class="frame my-section-gap"><div class="col-span-full switches justify-between"><a data-return class="action" href="../../?lang=zh#workspace">↙ 回到来源</a>
+ <a class="pill primary" href="../../?lang=zh#work">看作品 ↗</a>
+ </div></div>
+</main>
+<footer id="contact" tabindex="-1">
+ <div class="frame gap-y-8">
+ <h2 class="col-span-full pc:col-span-4">和我聊聊</h2>
+ <div class="col-span-full pc:col-span-8">
+ <a class="email" href="mailto:viola1230@foxmail.com">viola1230@foxmail.com</a>
+ <div class="switches mt-5">
+ <button class="pill" data-copy="viola1230@foxmail.com">复制邮箱</button> <a class="action" href="#top">回到顶部 ↑</a>
+ </div></div>
+ <div class="signature">Viola Huang</div>
+ </div>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+ <div class="flex items-center justify-between gap-3">
+ <h2 class="text-sub" id="viewer-title"></h2>
+ <div class="flex gap-2">
+ <button id="zoom" class="circle" aria-label="缩放">＋</button>
+ <button class="circle" data-close autofocus aria-label="关闭">×</button></div>
+ </div>
+ <div id="screen"></div>
+ <div id="waiting" role="status" hidden>加载中…</div>
+ <div id="failed" role="alert" hidden>媒体暂时无法加载 <button class="pill">重试</button></div>
+ <div id="choices" class="switches"></div><a id="post" class="action" rel="noopener" target="_blank" hidden>查看原帖 ↗</a><p id="info" class="note"></p>
+</dialog>
+<div id="feedback" role="status" data-ok="已复制" data-fail="请手动复制" hidden></div>
+</body></html>

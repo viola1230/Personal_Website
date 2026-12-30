@@ -13,3 +13,6 @@ next-env.d.ts
 !/web/wp-content/themes/viola/
 /src/generated.css
 /snapshot/
+
+/dist.build-*
+/snapshot.build-*

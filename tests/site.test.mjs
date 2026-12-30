@@ -1,45 +1,93 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 const theme = "web/wp-content/themes/viola";
-const read = (path) => readFileSync(path, "utf8");
-const html = read("dist/index.html");
-test("PHP templates and editor parse", () => {
-  for (const file of readdirSync(theme, { recursive: true }).filter((file) => file.endsWith(".php"))) {
-    execFileSync("php", ["-l", theme + "/" + file]);
+const read = (p) => readFileSync(p, "utf8");
+const pages = readdirSync("dist", { recursive: true }).filter((f) =>
+  f.endsWith(".html"),
+);
+test("all theme templates parse", () => {
+  for (const f of readdirSync(theme, { recursive: true }).filter((f) =>
+    f.endsWith(".php"),
+  ))
+    execFileSync("php", ["-l", theme + "/" + f]);
+});
+test("four bilingual pages and two localized missing project pages", () => {
+  assert.equal(pages.length, 10);
+  for (const file of pages) {
+    const path = "dist/" + file,
+      html = read(path);
+    assert.match(
+      html,
+      file.includes(".en.") ? /<html lang="en"/ : /<html lang="zh-CN"/,
+    );
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, file);
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, file);
+    assert.doesNotMatch(
+      html,
+      /TODO|Warning:|Fatal error:|<\?php|Next\.js|<form|data:video|\.mp4|\/workspace\/scratch/,
+    );
+    assert.match(html, /mailto:viola1230@foxmail.com/);
+    for (const [, asset] of html.matchAll(
+      /(?:href|src|poster|data-cover)="([^"]+)"/g,
+    )) {
+      if (/^(mailto|https?):/.test(asset)) continue;
+      const [base, id] = asset.split("#"),
+        local = base.split("?")[0];
+      let dest = local ? resolve(dirname(path), local) : path;
+      if (local.endsWith("/")) dest += "/index.html";
+      assert(existsSync(dest), file + " > " + asset);
+      if (id)
+        assert(read(dest).includes('id="' + id + '"'), file + " > " + asset);
+    }
   }
 });
-test("one page with valid anchors, matching local media and no unpublished values", () => {
-  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+test("approved material and project IDs, no mock video or hidden evidence", () => {
+  const data = JSON.parse(read(theme + "/data/content.json"));
+  const ids = data.media.map((m) => m.id);
   assert.equal(ids.length, new Set(ids).size);
-  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(id), id);
-  for (const [, asset] of html.matchAll(/(?:href|src|poster)="(\.\/assets\/[^"]+)"/g))
-    assert(existsSync("dist/" + asset), asset);
-  assert.doesNotMatch(html, /TODO|Next\.js|<\?php|Warning:|Fatal error:/);
-  assert.deepEqual(
-    ids.filter((id) => /^case-/.test(id)),
-    ["case-01", "case-02"],
-  );
-  assert(!ids.includes("testimonials") && !ids.includes("outcomes"));
-  assert.match(html, /aria-describedby="send-note" disabled/);
+  assert.equal(data.gallery.length, 8);
+  for (const { ref } of [...data.gallery, ...data.launch])
+    assert(ids.includes(ref));
+  const home = read("dist/index.html");
+  for (const key of [
+    "top",
+    "results",
+    "projects",
+    "work",
+    "brand",
+    "agents",
+    "luna",
+    "products",
+    "workspace",
+    "lab",
+    "about",
+    "contact",
+  ])
+    assert(home.includes('id="' + key + '"'));
+  assert(!home.includes('data-card="seoul"'));
+  assert.equal((home.match(/data-card="/g) || []).length, 7);
+  assert(!home.includes("992"));
+  assert(!existsSync("dist/assets/films"));
+  assert(!existsSync("dist/viola.html"));
+  assert.deepEqual(data.clips, {
+    initial: "0.12,2.42",
+    aurora: "4.74,8.52",
+    wide: "10,14.5,28.5",
+    tall: "7,10,20",
+  });
 });
-test("portable build embeds fonts, motion code, two films and artwork", () => {
-  const portable = read("dist/viola.html");
-  assert.doesNotMatch(portable, /(src|href|poster)="\.\/assets|url\(\.\.\//);
-  assert.equal(portable.match(/data:video\/mp4;base64/g)?.length, 2);
-  assert.equal(portable.match(/data:font\/woff2;base64/g)?.length, 3);
-  assert.match(portable, /data:image\/webp;base64/);
-});
-test("WordPress presets and compiled CSS come from the design tokens", () => {
-  const tokens = JSON.parse(read("src/tokens.json"));
-  const config = JSON.parse(read(theme + "/theme.json"));
+test("grid and colors come from design tokens", () => {
+  const tokens = JSON.parse(read("src/tokens.json")),
+    config = JSON.parse(read(theme + "/theme.json"));
   const css = read("dist/assets/css/site.css");
   assert.equal(tokens.grid.mobile, 4);
   assert.equal(tokens.grid.pc, 12);
   for (const item of config.settings.color.palette)
-    assert.equal(item.color, tokens.dark[item.slug] ?? tokens.palette[item.slug]);
+    assert.equal(item.color, tokens.light[item.slug]);
   for (const count of [4, 12]) assert(css.includes("--grid-tracks:" + count));
-  assert.match(css, /grid-template-columns:subgrid/);
   assert.match(css, /grid-template-columns:repeat\(var\(--grid-tracks\)/);
 });

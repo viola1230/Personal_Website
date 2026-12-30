@@ -41,7 +41,8 @@ function mountPortrait(canvas, packed, notify) {
   const plate = document.createElement("canvas"),
     ink = plate.getContext("2d");
   let width, height, scale, step, dark, points, title, base, accent;
-  let paused = reduced.matches,
+  const limited = () => reduced.matches || root.hasAttribute("data-still");
+  let paused = limited(),
     visible = false,
     start = 0,
     last = 0;
@@ -55,7 +56,11 @@ function mountPortrait(canvas, packed, notify) {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height) return;
-    scale = Math.min(2, Math.max(1.5, devicePixelRatio), settings.maxResolution / width);
+    scale = Math.min(
+      2,
+      Math.max(1.5, devicePixelRatio),
+      settings.maxResolution / width,
+    );
     dark = root.dataset.theme !== "light";
     const colors = dark ? night : day;
     base = colors.portrait;
@@ -63,14 +68,21 @@ function mountPortrait(canvas, packed, notify) {
     canvas.width = plate.width = width * scale;
     canvas.height = plate.height = height * scale;
     for (const g of [ink, ctx]) g.setTransform(scale, 0, 0, scale, 0, 0);
-    const mobile = width < grid.breakpoint;
-    const [ratio, cap, center, offset, fontSize] = mobile ? settings.mobile : settings.desktop;
+    const mobile = width < grid.desktop;
+    const [ratio, cap, center, offset, fontSize] = mobile
+      ? width >= grid.dual
+        ? settings.tablet
+        : settings.mobile
+      : settings.desktop;
     const size = Math.min(width * ratio, height * cap);
     step = size / settings.printCols;
     const left = width * center - size * 0.49,
       top = mobile
         ? Math.max(
-            canvas.closest("section").querySelector("a").getBoundingClientRect().bottom -
+            canvas
+              .closest("section")
+              .querySelector("#byline")
+              .getBoundingClientRect().bottom -
               canvas.getBoundingClientRect().top,
             height * offset,
           )
@@ -92,7 +104,8 @@ function mountPortrait(canvas, packed, notify) {
         b = top + row * step;
       if (b > height + step || random() > u * 5) continue;
       const shade = dark ? 1 - (1 - darkness) * Math.min(1, u * 5) : darkness;
-      if (shade > 0.55) reverse.rect(a - step * 0.6, b - step * 0.6, step * 1.2, step * 1.2);
+      if (shade > 0.55)
+        reverse.rect(a - step * 0.6, b - step * 0.6, step * 1.2, step * 1.2);
       const r = step * (0.1 + 0.55 * shade + 0.06 * (random() - 0.5));
       ink.fillRect(a - step * 0.52, b - step * 0.52, step * 1.04, step * 1.04);
       dots.moveTo(a + r, b);
@@ -112,34 +125,59 @@ function mountPortrait(canvas, packed, notify) {
     ink.fill(dots);
     const fadeEnd = Math.min(height, top + 1.5 * size);
     if (mobile || fadeEnd < height) {
-      const fade = ink.createLinearGradient(0, fadeEnd - size * 0.23, 0, fadeEnd);
+      const fade = ink.createLinearGradient(
+        0,
+        fadeEnd - size * 0.23,
+        0,
+        fadeEnd,
+      );
       fade.addColorStop(0, base + "00");
       fade.addColorStop(1, base);
       ink.fillStyle = fade;
       ink.fillRect(0, fadeEnd - size * 0.23, width, size * 0.24);
     }
     const head = canvas.closest("section").querySelector(".frame");
-    const inset = (width - head.clientWidth) / 2 + parseFloat(getComputedStyle(head).paddingRight);
+    const inset =
+      (width - head.clientWidth) / 2 +
+      parseFloat(getComputedStyle(head).paddingRight);
     const words = canvas.dataset.name.toUpperCase().trim().split(/\s+/);
-    const lines = words.length > 1 ? [words.slice(0, -1).join(" "), words.at(-1)] : words;
+    const lines =
+      words.length > 1 ? [words.slice(0, -1).join(" "), words.at(-1)] : words;
     const family = type["font-sans"];
     let font = Math.min(width * fontSize, height * settings.titleCeiling);
     ink.font = settings.fontWeight + " " + font + "px " + family;
-    const maxLine = Math.max(...lines.map((word) => ink.measureText(word).width));
-    font *= Math.min(1, ((width - 2 * inset) * (mobile ? 1 : 0.58)) / Math.max(1, maxLine));
-    const baseline = height - Math.max(
-      height * settings.titleInset,
-      innerHeight - document.querySelector("#style-toggle").getBoundingClientRect().top + inset * 0.18,
+    const maxLine = Math.max(
+      ...lines.map((word) => ink.measureText(word).width),
     );
+    font *= Math.min(
+      1,
+      ((width - 2 * inset) * (mobile ? 1 : 0.58)) / Math.max(1, maxLine),
+    );
+    const baseline =
+      height -
+      Math.max(
+        height * settings.titleInset,
+        mobile
+          ? height -
+              document.querySelector("#portrait-tools").getBoundingClientRect()
+                .top +
+              canvas.getBoundingClientRect().top +
+              settings.bottomGap
+          : 0,
+      );
     title = (g, color) => {
       g.font = settings.fontWeight + " " + font + "px " + family;
       g.letterSpacing = font * settings.tracking + "px";
       g.fillStyle = g.strokeStyle = color;
       g.lineWidth = font * settings.stroke;
       g.lineJoin = "round";
-      const tx = width - inset - Math.max(...lines.map((word) => g.measureText(word).width));
+      const tx =
+        width -
+        inset -
+        Math.max(...lines.map((word) => g.measureText(word).width));
       for (const [i, word] of lines.entries()) {
-        const h = baseline - (lines.length - 1 - i) * font * settings.lineHeight;
+        const h =
+          baseline - (lines.length - 1 - i) * font * settings.lineHeight;
         g.strokeText(word, tx, h);
         g.fillText(word, tx, h);
       }
@@ -172,11 +210,18 @@ function mountPortrait(canvas, packed, notify) {
       for (const p of points) {
         const dx = p.a - x,
           dy = p.b - y;
-        const near = radius > 1 ? Math.max(0, 1 - (dx * dx + dy * dy) / (radius * radius)) : 0;
+        const near =
+          radius > 1
+            ? Math.max(0, 1 - (dx * dx + dy * dy) / (radius * radius))
+            : 0;
         if (!near && !phase) continue;
         const drift = phase * (1.25 - p.z * 0.5);
         const wave = Math.sin(now * 0.002 + p.z * 24);
-        const a = p.a + p.dx * drift + wave * phase * 14 + near * (dx * 1.7 + wave * 12);
+        const a =
+          p.a +
+          p.dx * drift +
+          wave * phase * 14 +
+          near * (dx * 1.7 + wave * 12);
         const b = p.b + p.dy * drift + near * (dy * 1.7 + wave * 9);
         const r = step * (0.22 + p.z * 0.65);
         ctx.globalAlpha = (1 - 0.68 * p.shade) * Math.max(phase, near);
@@ -194,6 +239,11 @@ function mountPortrait(canvas, packed, notify) {
     radius = 0;
   }
   function stopDemo() {
+    if (demo && limited()) {
+      paused = true;
+      texture.pause();
+      phase = 0;
+    }
     demo = 0;
     release();
     notify(paused, false);
@@ -211,12 +261,22 @@ function mountPortrait(canvas, packed, notify) {
       } else if (e < press) {
         if (!down) down = now;
       } else if (e < done) release();
-      else stopDemo();
+      else {
+        stopDemo();
+        if (limited()) {
+          pause(true);
+          return;
+        }
+      }
     }
     const old = phase,
       prior = radius;
     phase = clamp(
-      phase + dt * (down && now - down > settings.pressDelay ? 1 / settings.scatter : -1 / settings.return),
+      phase +
+        dt *
+          (down && now - down > settings.pressDelay
+            ? 1 / settings.scatter
+            : -1 / settings.return),
     );
     radius +=
       ((x >= 0 ? Math.min(width * 0.17, height * 0.135) : 0) - radius) *
@@ -233,7 +293,7 @@ function mountPortrait(canvas, packed, notify) {
   function run() {
     gsap.ticker.remove(frame);
     const play = !paused && visible && !document.hidden;
-    texture.paused(!play);
+    texture.paused(!play || limited());
     if (play) {
       start = 1;
       gsap.ticker.add(frame);
@@ -241,6 +301,15 @@ function mountPortrait(canvas, packed, notify) {
   }
   function move(e) {
     if (paused || demo) return;
+    if (e.pointerType === "touch" && e.type === "pointermove") {
+      if (
+        touch &&
+        Math.hypot(e.clientX - touch.clientX, e.clientY - touch.clientY) >
+          settings.touchTolerance
+      )
+        end();
+      return;
+    }
     const rect = canvas.getBoundingClientRect();
     x = e.clientX - rect.left;
     y = e.clientY - rect.top;
@@ -257,7 +326,10 @@ function mountPortrait(canvas, packed, notify) {
     reset();
     draw(0);
   }
+  let touch, timer;
   function end() {
+    clearTimeout(timer);
+    touch = null;
     if (!demo) {
       release();
       run();
@@ -269,8 +341,15 @@ function mountPortrait(canvas, packed, notify) {
       if (e.button !== 0 || paused) return;
       if (demo) stopDemo();
       canvas.setPointerCapture(e.pointerId);
-      move(e);
-      down = performance.now();
+      const activate = () => {
+        move(e);
+        down = performance.now() - settings.pressDelay;
+        run();
+      };
+      if (e.pointerType === "touch") {
+        touch = e;
+        timer = setTimeout(activate, settings.pressDelay);
+      } else activate();
     },
     pointercancel: end,
     pointerup: end,
@@ -278,7 +357,8 @@ function mountPortrait(canvas, packed, notify) {
     lostpointercapture: end,
     contextmenu: (e) => e.preventDefault(),
   };
-  for (const [key, fn] of Object.entries(events)) canvas.addEventListener(key, fn);
+  for (const [key, fn] of Object.entries(events))
+    canvas.addEventListener(key, fn);
   const resize = new ResizeObserver(compose),
     theme = new MutationObserver(compose);
   const view = new IntersectionObserver(([entry]) => {
@@ -286,9 +366,13 @@ function mountPortrait(canvas, packed, notify) {
     if (!visible) reset();
     else run();
   });
-  const change = () => pause(reduced.matches);
+  const change = () => pause(limited());
+  document.addEventListener("motionchange", change);
   resize.observe(canvas);
-  theme.observe(root, { attributes: true, attributeFilter: ["data-theme", "lang"] });
+  theme.observe(root, {
+    attributes: true,
+    attributeFilter: ["data-theme", "lang"],
+  });
   view.observe(canvas);
   reduced.addEventListener("change", change);
   document.addEventListener("visibilitychange", reset);
@@ -303,15 +387,30 @@ function mountPortrait(canvas, packed, notify) {
         surface.width = settings.printCols;
         surface.height = settings.printRows;
         const g = surface.getContext("2d");
-        const zoom = Math.max(surface.width / image.naturalWidth, surface.height / image.naturalHeight);
+        const zoom = Math.max(
+          surface.width / image.naturalWidth,
+          surface.height / image.naturalHeight,
+        );
         const iw = image.naturalWidth * zoom,
           ih = image.naturalHeight * zoom;
-        g.drawImage(image, (surface.width - iw) / 2, (surface.height - ih) / 2, iw, ih);
+        g.drawImage(
+          image,
+          (surface.width - iw) / 2,
+          (surface.height - ih) / 2,
+          iw,
+          ih,
+        );
         const pixels = g.getImageData(0, 0, surface.width, surface.height).data;
         const values = new Uint8Array((surface.width * surface.height) / 2);
         for (let i = 0; i < pixels.length; i += 4) {
           const value =
-            15 - Math.round((pixels[i] * 0.2126 + pixels[i + 1] * 0.7152 + pixels[i + 2] * 0.0722) / 17);
+            15 -
+            Math.round(
+              (pixels[i] * 0.2126 +
+                pixels[i + 1] * 0.7152 +
+                pixels[i + 2] * 0.0722) /
+                17,
+            );
           values[i >> 3] |= value << (i & 4 ? 0 : 4);
         }
         screen = String.fromCharCode(...values);
@@ -338,7 +437,8 @@ function mountPortrait(canvas, packed, notify) {
       texture.kill();
       reduced.removeEventListener("change", change);
       document.removeEventListener("visibilitychange", reset);
-      for (const [key, fn] of Object.entries(events)) canvas.removeEventListener(key, fn);
+      for (const [key, fn] of Object.entries(events))
+        canvas.removeEventListener(key, fn);
     },
   };
 }
@@ -351,17 +451,34 @@ export function portrait() {
     toggle.ariaPressed = String(paused);
     demo.ariaPressed = String(playing);
     document.querySelector("[data-hint]").hidden = paused;
-    document.querySelector("[data-still]").hidden = !paused;
+    toggle.hidden = matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
-  toggle.onclick = engine.pause;
+  toggle.onclick = rootToggle;
+  function rootToggle() {
+    const root = document.documentElement;
+    root.toggleAttribute("data-still", toggle.ariaPressed !== "true");
+    try {
+      localStorage.motion = root.hasAttribute("data-still") ? "off" : "on";
+    } catch {}
+    document.dispatchEvent(new Event("motionchange"));
+  }
   demo.onclick = engine.demo;
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const reveal = gsap.fromTo(canvas, { clipPath: "inset(43% 0)" }, {
-      clipPath: "inset(0% 0)",
-      duration: settings.unfold,
-      ease: "power3.inOut",
-      clearProps: "clipPath",
-    });
+  if (
+    !location.hash &&
+    !document.documentElement.hasAttribute("data-still") &&
+    performance.getEntriesByType("navigation")[0]?.type === "navigate" &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    const reveal = gsap.fromTo(
+      canvas,
+      { clipPath: "inset(43% 0)" },
+      {
+        clipPath: "inset(0% 0)",
+        duration: settings.unfold,
+        ease: "power3.inOut",
+        clearProps: "clipPath",
+      },
+    );
     toggle.addEventListener("click", () => reveal.progress(1), { once: true });
   }
 }

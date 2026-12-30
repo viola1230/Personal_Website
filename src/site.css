@@ -24,20 +24,23 @@
 
 @layer base {
   html {
-    @apply motion-safe:scroll-smooth;
-  }
-  body {
     @apply bg-canvas text-ink font-sans antialiased;
   }
-  :where(section, main, article, footer, dl)[id] {
-    @apply scroll-mt-[calc(var(--header)+var(--spacing)*6)];
+  html:not([data-still]) {
+    @apply motion-safe:scroll-smooth;
   }
-  :where(p, dd) {
-    @apply text-body text-read leading-reading text-pretty;
+  html:has(dialog[open]) {
+    @apply overflow-hidden;
+  }
+  [id] {
+    @apply scroll-mt-[calc(var(--header)+var(--spacing-anchor))];
+  }
+  body {
+    @apply break-words;
   }
   h2,
   h3 {
-    @apply font-serif font-normal leading-display tracking-title;
+    @apply font-serif font-normal leading-display tracking-display text-balance;
   }
   h2 {
     @apply text-title;
@@ -45,134 +48,352 @@
   h3 {
     @apply text-sub;
   }
+  em {
+    @apply font-display italic text-accent;
+  }
+  p {
+    @apply text-read text-body leading-reading text-pretty;
+  }
   button,
-  a {
-    @apply cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-4;
+  a,
+  summary {
+    @apply cursor-pointer transition-colors focus-visible:outline-2 outline-offset-4 outline-accent;
+  }
+  [tabindex="-1"]:focus {
+    @apply outline-none;
+  }
+  button:disabled {
+    @apply opacity-35 cursor-default;
   }
   ::selection {
-    @apply text-canvas bg-ink;
+    @apply bg-accent text-on-primary;
+  }
+  details {
+    @apply border-y border-rule;
+  }
+  details p,
+  details figure {
+    @apply pb-6 max-w-prose;
+  }
+  summary {
+    @apply flex justify-between items-center py-5 gap-4 text-read text-accent;
+  }
+  summary::after {
+    content: "+";
+    @apply text-2xl;
+  }
+  details[open] summary::after {
+    content: "−";
+  }
+  [hidden] {
+    display: none !important;
+  }
+  dialog {
+    @apply bg-canvas text-ink m-auto p-5 pc:p-7 rounded-frame max-h-dvh max-w-full;
+  }
+  dialog::backdrop {
+    @apply bg-scrim;
   }
 }
 @layer components {
   .frame {
     @apply grid grid-cols-[repeat(var(--grid-tracks),minmax(0,1fr))] gap-x-gap mx-auto max-w-wrap px-gutter;
   }
-  .subgrid {
-    @apply grid grid-cols-subgrid col-span-full;
-  }
-  .section {
+  .chapter {
     @apply my-chapter;
   }
-  .wordmark {
-    @apply text-name font-semibold tracking-wordmark uppercase whitespace-nowrap;
-  }
-  .eyebrow {
-    @apply text-note text-muted tracking-footnote uppercase;
-  }
+  .action,
+  .pill,
+  .circle,
   .badge {
-    @apply text-note text-muted px-3 py-1 border border-muted/60 rounded-full whitespace-nowrap;
+    @apply inline-flex shrink-0 items-center justify-center gap-2 min-h-button min-w-button text-note text-accent font-medium;
+  }
+  .pill,
+  .circle {
+    @apply rounded-full border border-accent/35 pointer-events-auto;
   }
   .pill {
-    @apply w-fit inline-flex items-center justify-center h-button rounded-full whitespace-nowrap motion-safe:hover:opacity-85;
+    @apply px-4 max-w-full;
   }
-  .circle {
-    @apply grid place-items-center size-10 rounded-full border border-faint text-ink hover:bg-ink hover:text-canvas;
+  .badge {
+    @apply rounded-full bg-soft px-4 max-w-full py-2;
   }
-  .field {
-    @apply block w-full border-b border-end-rule py-3 outline-offset-2 placeholder:text-end-muted;
+  .primary,
+  .pill[aria-pressed="true"],
+  .circle[aria-pressed="true"] {
+    @apply bg-accent text-on-primary border-accent;
   }
-  .art {
-    @apply block w-full object-cover grayscale motion-safe:transition-transform motion-safe:duration-(--duration-hover) motion-safe:ease-glide motion-safe:group-hover:scale-105;
+  .pill:hover,
+  .circle:hover {
+    @apply border-accent;
   }
-  .case-link {
-    @apply inline-flex items-center px-3 h-button rounded-xl bg-layer text-black gap-2 min-w-0 text-note wide:w-stack wide:h-14 wide:rounded-frame wide:px-5 wide:-mt-3 wide:shadow-lg wide:transition-transform wide:hover:-translate-y-1;
+  .primary:hover,
+  .action:hover {
+    @apply opacity-75;
   }
-  .case-link:not([aria-current]) strong {
-    @apply hidden wide:inline;
+  .switches {
+    @apply flex flex-wrap gap-2 items-center;
   }
-  .case-link[aria-current] {
-    @apply z-10 bg-label/90 backdrop-blur-glass wide:-order-1 wide:mt-0;
+  .note,
+  .eyebrow {
+    @apply text-note text-muted leading-relaxed;
   }
-  .case-link:not([aria-current]) {
-    @apply bg-neutral wide:translate-x-2;
-  }
-  .studio-line {
-    @apply relative inline-block whitespace-nowrap;
-  }
-  .slot {
-    @apply inline-block relative align-(--film-align) w-video-sm h-film-sm pc:w-video pc:h-film mx-film-gap;
-  }
-  .selection-box,
-  .caret,
-  .draft {
-    @apply absolute inset-0 opacity-0 pointer-events-none;
-  }
-  .selection-box {
-    @apply inset-y-selection bg-current/30 border-x;
-  }
-  .caret {
-    @apply inset-y-caret right-auto w-progress bg-current;
-  }
-  [data-part="aiCaret"] {
-    @apply left-full;
-  }
-  .draft {
-    @apply text-ink;
-  }
-  .grip {
-    @apply absolute size-guide border border-director bg-white -translate-1/2;
-  }
-  [data-scene="waiting"] [data-part="copy"] {
-    @apply invisible;
+  .eyebrow {
+    @apply text-accent tracking-footnote mb-4 uppercase font-medium;
   }
   #mast {
-    @apply bg-canvas/90 top-0;
+    @apply fixed inset-x-0 top-0 z-30 bg-canvas text-accent;
   }
-  .at-end #mast {
-    @apply bg-end text-end-ink;
+  body:has(#portrait) #mast:not(.scrolled) {
+    @apply bg-portrait text-portrait-ink;
   }
-  #status > span:first-child::before {
-    @apply content-[""] inline-block rounded-full bg-ink size-2 mr-2 align-middle;
+  #progress {
+    @apply absolute top-0 h-progress bg-accent inset-x-0 origin-left scale-x-0;
   }
-  #status > span + span::before {
-    @apply content-["·"] mr-3;
+  #mast nav {
+    @apply h-(--header) items-center max-desktop:flex max-desktop:justify-between max-desktop:gap-1;
   }
-  #status:lang(zh) {
-    @apply max-pc:grid max-pc:grid-cols-[auto_auto] max-pc:justify-start;
+  .wordmark {
+    @apply text-name font-bold tracking-wordmark uppercase min-h-button inline-flex items-center gap-2 col-span-3;
   }
-  #status:lang(zh) > span:nth-child(3)::before {
-    @apply max-pc:hidden;
+  .wordmark span {
+    @apply hidden dual:inline;
   }
-  #status:lang(en) > span + span::before {
-    @apply max-pc:hidden;
+  .nav-links {
+    @apply hidden desktop:flex justify-center items-center gap-4 col-span-4 wide:col-span-3;
   }
-  .admin-bar #mast {
-    @apply top-(--wp-admin--admin-bar--height);
+  .nav-links a[aria-current] {
+    @apply relative after:absolute after:bottom-0 after:w-5 after:h-progress after:bg-accent;
   }
-  .custom-cursor,
-  .custom-cursor * {
-    @apply cursor-none;
+  .tools {
+    @apply col-span-5 wide:col-span-4 flex gap-1 desktop:gap-3 justify-end items-center;
   }
-  #language span {
-    @apply text-muted;
+  .tools a[target] {
+    @apply hidden;
   }
-  html:lang(en) #language span:last-child,
-  html:lang(zh) #language span:first-child {
-    @apply text-ink;
+  .tools #language + a[target] {
+    @apply wide:inline-flex;
+  }
+  #menu {
+    @apply w-full max-w-prose;
+  }
+  #menu a {
+    @apply flex text-left justify-start py-2;
+  }
+  #top:has(#portrait) {
+    @apply h-press;
+  }
+  #byline {
+    @apply col-span-full desktop:col-span-3 mt-press-copy desktop:mt-byline;
+  }
+  #byline .pill,
+  #filters .pill {
+    @apply px-3 wide:px-4;
+  }
+  #portrait-tools button[aria-pressed="false"] span:last-child,
+  #portrait-tools button[aria-pressed="true"] span:first-child {
+    @apply hidden;
+  }
+  .fallback {
+    @apply pointer-events-none absolute inset-0 flex items-end justify-end p-gutter text-accent text-press-fallback leading-none;
+  }
+  .fallback img {
+    @apply absolute h-full w-full inset-0 object-contain;
+  }
+  .statements {
+    @apply text-stage font-serif leading-tag tracking-display space-y-3;
+  }
+  .statements a:not(.pill, .inline-preview) {
+    @apply inline hover:text-accent;
+  }
+  .inline-preview {
+    @apply relative align-middle inline-block h-film w-video rounded-video overflow-hidden;
+  }
+  .inline-preview span {
+    @apply absolute bottom-0 right-0 bg-scrim text-film text-note px-1;
+  }
+  .agents-layer {
+    @apply overflow-clip;
+  }
+  .pointer {
+    @apply absolute top-0 left-0 opacity-0;
+  }
+  .pointer span {
+    @apply absolute left-4 top-5 text-agent font-mono text-white rounded-chip px-2 py-1;
+  }
+  .pointer[data-role="0"] {
+    @apply text-researcher;
+  }
+  .pointer[data-role="1"] {
+    @apply text-director;
+  }
+  .pointer[data-role="2"] {
+    @apply text-strategist;
+  }
+  .pointer[data-role="3"] {
+    @apply text-editor;
+  }
+  .pointer[data-role="4"] {
+    @apply text-creator;
+  }
+  .selection {
+    @apply absolute origin-left border border-current bg-current/15;
+  }
+  #gallery {
+    @apply overflow-clip px-gallery;
+  }
+  #track {
+    @apply relative flex gap-gallery overflow-x-auto;
+    --visible: 1;
+  }
+  .interactive #track {
+    @apply touch-pan-y overflow-visible select-none;
+  }
+  #track .poster {
+    @apply flex-none w-glimpse aspect-gallery dual:w-[calc((100%+var(--spacing-gallery))/var(--visible)-var(--spacing-gallery))];
+  }
+  #track .poster > * {
+    @apply pointer-events-none;
+  }
+  @variant dual {
+    #track {
+      --visible: 2;
+    }
+  }
+  @variant desktop {
+    #track {
+      --visible: 3;
+    }
+  }
+  @variant wide {
+    #track {
+      --visible: 4;
+    }
+  }
+  .poster,
+  .art {
+    @apply block relative overflow-hidden rounded-gallery bg-soft;
+  }
+  .poster {
+    @apply bg-cover text-film focus-visible:outline-offset-[-4px] focus-visible:outline-film;
+  }
+  .poster > img,
+  .poster > svg {
+    @apply absolute inset-0 motion-safe:transition-transform duration-(--duration-hover);
+  }
+  .poster:hover > img,
+  .poster:hover > svg {
+    @apply motion-safe:scale-105;
+  }
+  .poster:after {
+    content: "";
+    @apply absolute inset-0 bg-linear-to-b from-shade via-transparent via-45% to-scrim;
+  }
+  .caption,
+  .sequence,
+  .media-icon {
+    @apply absolute z-10;
+  }
+  .sequence {
+    @apply top-4 left-5 font-display text-sub;
+  }
+  .caption {
+    @apply bottom-6 left-5 right-4 text-note;
+  }
+  .caption strong {
+    @apply font-serif font-normal block text-sub mb-1 leading-display;
+  }
+  .media-icon {
+    @apply top-4 right-4 flex rounded-full items-center justify-center text-film bg-cover/40 size-button border border-film/50;
+  }
+  .process-print {
+    @apply text-sign font-display text-on-primary leading-none absolute inset-0 grid place-content-center bg-accent;
+  }
+  .project-top {
+    @apply pt-[calc(var(--header)+var(--spacing-row))] mb-section-gap;
+  }
+  .steps,
+  .step-panel {
+    @apply min-w-0;
+  }
+  .step-panel {
+    @apply mt-5 p-6 pc:p-8 bg-soft rounded-frame min-h-panel;
+  }
+  .step-no {
+    @apply block font-display text-accent text-title mb-4;
+  }
+  .pinned {
+    @apply pin:sticky pin:top-[calc(var(--header)+var(--spacing-anchor))] space-y-4;
+  }
+  .reading {
+    @apply space-y-4 mb-8 pin:min-h-shift;
+  }
+  footer {
+    @apply bg-end py-contact;
+  }
+  .signature {
+    @apply col-span-full uppercase text-sign font-black leading-none text-accent tracking-tighter;
+  }
+  .email {
+    @apply text-email font-display text-accent leading-none;
+  }
+  #feedback {
+    @apply fixed z-40 bottom-8 left-1/2 -translate-x-1/2 rounded-frame p-5 bg-accent text-on-primary;
+  }
+  #viewer {
+    @apply w-viewer max-desktop:rounded-none max-desktop:h-dvh pb-[max(1.25rem,env(safe-area-inset-bottom))];
+  }
+  #viewer[open] {
+    @apply flex flex-col gap-4;
+  }
+  #screen {
+    @apply flex-auto min-h-0 overflow-auto;
+  }
+  #screen > * {
+    @apply mx-auto w-full object-contain h-evidence max-desktop:h-full;
+  }
+  #screen.zoomed > * {
+    @apply w-[200%] max-w-none h-auto;
+  }
+  #screen svg {
+    @apply aspect-detail w-auto max-w-full h-full max-h-evidence;
+  }
+  #screen.zoomed svg {
+    @apply max-w-none max-h-none;
+  }
+  #choices:empty {
+    @apply hidden;
+  }
+  html[data-still] * {
+    @apply transition-none!;
   }
 }
-@layer utilities {
-  #status:lang(en) {
-    @apply max-pc:gap-x-3 max-pc:leading-tight;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
-  #status:lang(zh) {
-    @apply max-pc:grid;
+}
+
+@layer components {
+  .symbol {
+    @apply block rounded-full size-4 border border-accent bg-linear-to-r from-accent from-50% to-transparent to-50%;
   }
-  .at-end #mast :is(.text-muted, .text-body, #language span) {
-    @apply text-end-muted;
+  #byline p {
+    @apply max-w-prose desktop:max-w-[13em];
   }
-  html.at-end:lang(en) #language span:last-child,
-  html.at-end:lang(zh) #language span:first-child {
-    @apply text-end-ink;
+  #byline strong {
+    @apply wide:whitespace-nowrap;
+  }
+  .wordmark {
+    @apply leading-tight;
+  }
+  .statements > div {
+    @apply leading-tag text-pretty;
+  }
+  .poster:has(video) video {
+    @apply z-[1];
+  }
+  .poster:has(video):after {
+    @apply z-[2];
   }
 }

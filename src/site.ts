@@ -1,233 +1,369 @@
+import {
+  $,
+  all,
+  root,
+  compact,
+  reduced,
+  still,
+  save,
+  settings,
+  focusAt,
+  keyIndex,
+  cache,
+} from "./common";
+import { grid } from "./tokens.json";
 import { portrait } from "./halftone";
-import { gsap } from "gsap";
-import { wave } from "./wave";
+import { gallery } from "./gallery";
 import { studio } from "./studio";
-import { motion, grid } from "./tokens.json";
+import { media } from "./media";
 
-const root = document.documentElement;
-const byId = (id: string) => document.getElementById(id)!;
-const all = (query: string) => [...document.querySelectorAll<HTMLElement>(query)];
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-function preference(id: string, value?: string) {
-  try {
-    if (value) localStorage.setItem(id, value);
-    return localStorage.getItem(id);
-  } catch {
-    return null;
-  }
-}
-const homeTitle = document.title;
-const meta = document.querySelector<HTMLMetaElement>("meta[name=description]")!;
-const description = meta.content;
-function translate(english: boolean) {
-  root.lang = english ? "en" : "zh-CN";
-  document.title = english ? document.body.dataset.title! : homeTitle;
-  meta.content = english ? meta.dataset.english! : description;
-  for (const attribute of ["", "aria-label", "placeholder", "alt"]) {
-    const suffix = attribute ? "-" + attribute : "";
-    for (const el of all("[data-en" + suffix + "]")) {
-      if (!el.hasAttribute("data-zh" + suffix))
-        el.setAttribute("data-zh" + suffix, attribute ? el.getAttribute(attribute)! : el.textContent!);
-      const value = el.getAttribute("data-" + (english ? "en" : "zh") + suffix)!;
-      if (attribute) el.setAttribute(attribute, value);
-      else el.textContent = value;
-    }
-  }
-  for (const button of all("[data-play-zh]")) {
-    const update = () =>
-      button.setAttribute(
-        "aria-label",
-        button.getAttribute(
-          button.ariaPressed === "true"
-            ? root.lang === "en"
-              ? "data-play-en"
-              : "data-play-zh"
-            : root.lang === "en"
-              ? "data-en-aria-label"
-              : "data-zh-aria-label",
-        )!,
-      );
-    if (!button.dataset.observed) {
-      new MutationObserver(update).observe(button, { attributes: true, attributeFilter: ["aria-pressed"] });
-      button.dataset.observed = "true";
-    }
-    update();
-  }
-  scrollState();
-}
-function preferences() {
-  const toggle = byId("style-toggle"),
-    menu = byId("styles");
-  function expand(open: boolean) {
-    menu.hidden = !open;
-    toggle.setAttribute("aria-expanded", String(open));
-    for (const button of all("[data-mode]"))
-      button.ariaPressed = String(button.dataset.mode === root.dataset.theme);
-  }
-  toggle.onclick = () => expand(menu.hidden);
-  for (const button of all("[data-mode]"))
-    button.onclick = () => {
-      root.dataset.theme = button.dataset.mode;
-      preference("theme", button.dataset.mode);
-      expand(false);
-      toggle.focus({ preventScroll: true });
-    };
-  for (const event of ["pointerdown", "focusin"])
-    document.addEventListener(event, (e) => {
-      if (!byId("style-choice").contains(e.target as Node)) expand(false);
-    });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !menu.hidden) {
-      expand(false);
-      toggle.focus();
-    }
-  });
-  byId("language").onclick = () => {
-    const english = root.lang !== "en";
-    preference("lang", english ? "en" : "zh");
-    translate(english);
-  };
-  translate(preference("lang") === "en");
-  const time = document.querySelector("time")!;
-  const clock = new Intl.DateTimeFormat("en-GB", { timeZone: time.dataset.zone, timeStyle: "medium" });
-  const tick = () => (time.textContent = clock.format(Date.now()));
-  tick();
-  setInterval(tick, 1000);
-}
-const sections = all("main>section,footer");
-const items = all("#work article");
-const links = all(".case-link");
-const num = (n: number) => String(n).padStart(2, "0");
-sections.forEach((section, i) => {
-  const target = section.querySelector("[data-number]");
-  if (target) target.textContent = num(i);
-});
-function scrollState() {
-  const y = scrollY;
-  const header = byId("mast").getBoundingClientRect().bottom;
-  const boundary = Math.max(header, innerHeight * motion.scrollThreshold);
-  const work = byId("work").getBoundingClientRect();
-  const chapter = Math.max(
-    0,
-    sections.filter((el) => el.getBoundingClientRect().top <= boundary).length - 1,
+// Mount images only as their card approaches the viewport. The templates
+// keep dimensions stable and the noscript copies cover script-free visits.
+const artwork = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting } of entries)
+      if (isIntersecting) {
+        mount(target);
+        artwork.unobserve(target);
+      }
+  },
+  { rootMargin: "35% 0px" },
+);
+function mount(target: Element) {
+  const source = target.querySelector<HTMLTemplateElement>(
+    "template[data-artwork]",
   );
-  const compact = innerWidth < grid.wide;
-  const active =
-    items.length &&
-    work.top <= boundary &&
-    work.bottom > (compact ? boundary : header + byId("stack").offsetHeight)
-      ? Math.max(0, items.filter((el) => el.getBoundingClientRect().top <= boundary).length - 1)
-      : -1;
-  byId("progress").style.transform =
-    "scaleX(" + Math.max(0, Math.min(1, y / Math.max(1, root.scrollHeight - innerHeight))) + ")";
-  root.classList.toggle("at-end", byId("contact").getBoundingClientRect().top <= header);
-  byId("count").textContent = num(chapter) + " / " + num(sections.length - 1);
-  byId("current").textContent = sections[chapter].getAttribute("aria-label");
-  byId("chapter").style.display = compact && y > motion.travel ? "flex" : "none";
-  byId("count").hidden = byId("current").hidden = active >= 0;
-  const stack = byId("stack");
-  stack.style.display = active < 0 ? "none" : "flex";
-  stack.style.transform = compact ? "" : `translateY(${Math.min(0, work.bottom - innerHeight)}px)`;
-  links.forEach((el, i) => {
-    if (i === active) el.setAttribute("aria-current", "location");
-    else el.removeAttribute("aria-current");
-  });
+  if (source) source.replaceWith(source.content);
 }
-function cursor() {
-  const dot = byId("pointer");
-  const pointer = matchMedia("(pointer:fine) and (hover:hover)");
-  const hide = () => {
-    root.classList.remove("custom-cursor");
-    dot.style.display = "none";
+all("template[data-artwork]").forEach((t) => artwork.observe(t.parentElement!));
+document.addEventListener(
+  "click",
+  (e) => {
+    const card = (e.target as HTMLElement).closest("[data-card]");
+    if (card) mount(card);
+  },
+  true,
+);
+const style = $("#style-toggle"),
+  menu = $<HTMLDialogElement>("#menu"),
+  openMenu = $("#menu-open");
+const page = document.body.dataset.page || "home";
+const language = $<HTMLAnchorElement>("#language");
+function refresh() {
+  style.setAttribute(
+    "aria-label",
+    root.dataset.theme === "dark" ? style.dataset.light! : style.dataset.dark!,
+  );
+}
+style.onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try {
+    localStorage.theme = root.dataset.theme;
+  } catch {}
+  refresh();
+};
+refresh();
+openMenu.onclick = () => {
+  menu.showModal();
+  openMenu.ariaExpanded = "true";
+};
+menu.onclose = () => (openMenu.ariaExpanded = "false");
+menu.onclick = (e) => {
+  if (e.target === menu || (e.target as Element).closest("a,button"))
+    menu.close();
+};
+compact.addEventListener("change", () => menu.close());
+
+let message = 0;
+all("[data-copy],[data-share]").forEach((btn) => {
+  btn.onclick = async () => {
+    const f = $("#feedback");
+    clearTimeout(message);
+    const url = new URL(location.href);
+    url.search = "?lang=" + document.body.dataset.lang;
+    const value = btn.dataset.copy || url.href;
+    try {
+      await navigator.clipboard.writeText(value);
+      f.textContent = f.dataset.ok!;
+      message = window.setTimeout(() => (f.hidden = true), settings.copy);
+    } catch {
+      f.textContent = f.dataset.fail!;
+      const field = document.createElement("input");
+      field.readOnly = true;
+      field.value = value;
+      field.className = "block w-full";
+      f.append(field);
+      f.hidden = false;
+      field.select();
+      field.onblur = () => (f.hidden = true);
+    }
+    f.hidden = false;
   };
-  const x = gsap.quickTo(dot, "x", { duration: motion.cursor, ease: motion.ease }),
-    y = gsap.quickTo(dot, "y", { duration: motion.cursor, ease: motion.ease });
-  document.addEventListener("pointermove", (event) => {
-    if (
-      !pointer.matches ||
-      navigator.maxTouchPoints ||
-      event.pointerType !== "mouse" ||
-      reduced.matches ||
-      (event.target as Element).closest("button,a,textarea,input,label")
+});
+const aliases: Record<string, string> = {
+  outcomes: "results",
+  collaboration: "results",
+  method: "agents",
+  "case-01": "projects",
+  "case-02": "projects",
+};
+function jump(id: string, instant = false) {
+  const dest = document.getElementById(aliases[id] || id) || $("#top");
+  if (!dest) return;
+  dest.scrollIntoView({ behavior: instant || still() ? "instant" : "auto" });
+  focusAt(
+    dest.matches("h1,h2")
+      ? dest
+      : dest.querySelector<HTMLElement>("h1,h2") || dest,
+  );
+}
+const sections = all("main section[id],footer[id]");
+const mast = $("#mast"),
+  progress = $("#progress"),
+  links = all("[data-nav]");
+function current() {
+  return sections
+    .filter(
+      (s) => s.getBoundingClientRect().top <= innerHeight * settings.focusLine,
     )
-      return hide();
-    dot.style.display = "block";
-    root.classList.add("custom-cursor");
-    x(event.clientX);
-    y(event.clientY);
+    .at(-1);
+}
+function scroll() {
+  const bottom = root.scrollHeight - innerHeight;
+  mast.classList.toggle("scrolled", scrollY > mast.offsetHeight);
+  progress.style.transform =
+    "scaleX(" + Math.min(1, scrollY / Math.max(1, bottom)) + ")";
+  const id = current()?.id || "";
+  const active =
+    scrollY >= bottom - 2
+      ? "about"
+      : (
+          {
+            brand: "work",
+            luna: "agents",
+            lab: "products",
+            contact: "about",
+          } as Record<string, string>
+        )[id] || id;
+  for (const a of links)
+    if (a.dataset.nav === active) a.setAttribute("aria-current", "location");
+    else a.removeAttribute("aria-current");
+}
+addEventListener("scroll", scroll, { passive: true });
+addEventListener("resize", scroll);
+scroll();
+
+const restoreLang = cache("translate");
+if (
+  restoreLang?.page === page &&
+  restoreLang.lang === document.body.dataset.lang
+) {
+  save(restoreLang.state);
+  cache("translate", null);
+}
+const from = cache("source");
+if (
+  page === "home" &&
+  from &&
+  new URLSearchParams(location.search).has("resume")
+) {
+  save(from.state);
+  const url = new URL(location.href);
+  url.searchParams.delete("resume");
+  history.replaceState(history.state, "", url);
+}
+function remember(el?: HTMLElement) {
+  save({
+    width: innerWidth,
+    y: scrollY,
+    section: current()?.id,
+    trigger: el
+      ? all<HTMLAnchorElement>("main a").indexOf(el as HTMLAnchorElement)
+      : -1,
+    expanded: all<HTMLDetailsElement>("details").map((d) => d.open),
   });
-  root.addEventListener("pointerleave", hide);
-  window.addEventListener("blur", hide);
-  reduced.addEventListener("change", hide);
 }
-function contact() {
-  const form = document.querySelector<HTMLFormElement>("[data-recipient]")!;
-  if (!form.dataset.recipient) return;
-  form.onsubmit = (e) => {
+function restore() {
+  const s = history.state;
+  if (s?.expanded)
+    all<HTMLDetailsElement>("details").forEach(
+      (d, i) => (d.open = s.expanded[i]),
+    );
+  if (s?.y != null) {
+    const trigger = all("main a")[s.trigger];
+    if (innerWidth === s.width) scrollTo({ top: s.y, behavior: "instant" });
+    else if (trigger)
+      trigger.scrollIntoView({ block: "center", behavior: "instant" });
+    else if (s.section) jump(s.section, true);
+    if (trigger) focusAt(trigger);
+  } else if (location.hash) jump(location.hash.slice(1), true);
+}
+language.onclick = (e) => {
+  e.preventDefault();
+  remember();
+  const lang = document.body.dataset.lang === "zh" ? "en" : "zh";
+  cache("translate", { state: history.state, page, lang });
+  const url = new URL(language.href);
+  url.hash = location.hash;
+  location.replace(url);
+};
+all<HTMLAnchorElement>("[data-return]").forEach((a) => {
+  if (
+    from &&
+    document.referrer &&
+    new URL(document.referrer).origin === location.origin
+  ) {
+    const url = new URL(a.href);
+    url.searchParams.set("resume", "1");
+    url.hash = from.hash;
+    a.href = url.href;
+  }
+});
+document.addEventListener("click", (e) => {
+  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const el = (e.target as HTMLElement).closest<HTMLAnchorElement>("a");
+  if (!el) return;
+  const href = el.getAttribute("href") || "";
+  if (href.startsWith("#")) {
     e.preventDefault();
-    const fields = new FormData(form);
-    const body = ["sender", "contact", "message"].map((key) => fields.get(key)).join("\n\n");
-    const subject = root.lang === "en" ? form.dataset.subjectEn : form.dataset.subjectZh;
-    location.href =
-      "mailto:" +
-      form.dataset.recipient +
-      "?subject=" +
-      encodeURIComponent(subject!) +
-      "&body=" +
-      encodeURIComponent(body);
-  };
-  form.querySelector("button")!.disabled = false;
-}
-function entrance() {
-  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-    if (scrollY === 0)
-      gsap.from("#mast nav,[data-opening]", {
-        y: motion.travel,
-        opacity: 0,
-        stagger: motion.stagger,
-        duration: motion.intro,
-        ease: motion.ease,
-        clearProps: "transform,opacity",
+    remember();
+    if (location.hash !== href)
+      history.pushState(
+        { ...history.state, y: null, section: null, trigger: -1 },
+        "",
+        href,
+      );
+    jump(href.slice(1));
+  } else if (el.matches("[data-case],[data-card]:not([data-open])")) {
+    remember(el);
+    if (page === "home")
+      cache("source", {
+        state: history.state,
+        hash: location.hash || "#" + (current()?.id || "top"),
       });
-    const observe = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        observe.unobserve(target);
-        if (!reduced.matches)
-          gsap.from(target, {
-            opacity: 0,
-            y: motion.travel,
-            duration: motion.reveal,
-            ease: motion.ease,
-            clearProps: "transform,opacity",
-          });
+  }
+});
+addEventListener("popstate", () => {
+  if (!$<HTMLDialogElement>("#viewer").open) requestAnimationFrame(restore);
+});
+if (aliases[location.hash.slice(1)])
+  history.replaceState(
+    history.state,
+    "",
+    "#" + aliases[location.hash.slice(1)],
+  );
+
+for (const host of all("[data-steps]")) {
+  const buttons = all("[data-select]", host),
+    panels = all("[data-panel]", host);
+  const name = host.dataset.steps!;
+  let choice =
+    history.state?.[name] ??
+    (name === "versions" && compact.matches && panels.length > 1 ? 1 : 0);
+  function choose(i: number | string, user = false) {
+    choice = i;
+    panels.forEach((p, j) => (p.hidden = i !== "all" && j !== i));
+    buttons.forEach(
+      (b) => (b.ariaPressed = String(b.dataset.select === String(i))),
+    );
+    const prev = $('[data-delta="-1"]', host),
+      next = $('[data-delta="1"]', host);
+    const last = i === panels.length - 1;
+    if (prev) prev.hidden = i === 0 || i === "all";
+    if (next) next.hidden = last || i === "all";
+    const reset = $("[data-reset]", host);
+    if (reset) reset.hidden = !last && i !== "all";
+    const count = $("[data-count]", host);
+    if (count) count.textContent = Number(i) + 1 + " / " + panels.length;
+    if (user) save({ [name]: choice });
+  }
+  buttons.forEach((b, i) => {
+    b.onclick = () => choose(b.dataset.select === "all" ? "all" : i, true);
+    b.onkeydown = (e) => {
+      const n = keyIndex(e, i, buttons.length);
+      if (n != null) {
+        buttons[n].focus();
+        buttons[n].click();
+      }
+    };
+  });
+  all("[data-delta],[data-reset]", host).forEach(
+    (b) =>
+      (b.onclick = () => {
+        choose(
+          b.dataset.delta ? Number(choice) + Number(b.dataset.delta) : 0,
+          true,
+        );
+        if (b.hidden) focusAt(buttons[Number(choice)]);
+      }),
+  );
+  if (name === "versions")
+    compact.addEventListener("change", () => {
+      if (history.state?.versions == null)
+        choose(compact.matches && panels.length > 1 ? 1 : 0);
+    });
+  choose(choice);
+  addEventListener("popstate", () => choose(history.state?.[name] ?? choice));
+}
+if ($("#portrait")) {
+  if ($<HTMLCanvasElement>("#portrait").getContext("2d")) portrait();
+  else $("#portrait-tools").hidden = true;
+}
+studio();
+gallery();
+media();
+reduced.addEventListener("change", () =>
+  document.dispatchEvent(new Event("motionchange")),
+);
+const pinned = $("[data-sticky]");
+if (pinned) {
+  const figures = all("figure", pinned),
+    blocks = all(".reading");
+  const pin = matchMedia(
+    "(min-width:" + grid.wide + "px) and (min-height:" + grid.pinHeight + "px)",
+  );
+  const relocate = () =>
+    figures.forEach((f, i) => {
+      if (pin.matches) {
+        pinned.append(f);
+        f.hidden = i !== 0;
+      } else {
+        blocks[i]?.prepend(f);
+        f.hidden = false;
       }
     });
-    all("[data-reveal]").forEach((el) => observe.observe(el));
-    return () => observe.disconnect();
-  });
+  const swap = () => {
+    if (!pin.matches) return;
+    const index =
+      blocks.filter(
+        (b) => b.getBoundingClientRect().top < innerHeight * settings.pinLine,
+      ).length - 1;
+    figures.forEach(
+      (f, i) =>
+        (f.hidden = i !== Math.max(0, Math.min(index, figures.length - 1))),
+    );
+  };
+  relocate();
+  pin.onchange = () => {
+    relocate();
+    swap();
+  };
+  addEventListener("scroll", swap, { passive: true });
+  swap();
 }
-preferences();
-contact();
-cursor();
-entrance();
-studio(reduced);
-if (byId("portrait")) portrait();
-else wave(reduced);
-new ResizeObserver(scrollState).observe(document.body);
-addEventListener("scroll", scrollState, { passive: true });
-addEventListener("resize", scrollState);
-
-// Opt-in ruler shares the exact container, breakpoint and gap utilities of the content.
-if (new URLSearchParams(location.search).get("grid") === "1") {
+addEventListener("pageshow", () => requestAnimationFrame(restore));
+if (
+  new URLSearchParams(location.search).get("grid") === "1" &&
+  !$("#layout-guide")
+) {
   const guide = document.createElement("div");
   guide.id = "layout-guide";
-  guide.setAttribute("aria-hidden", "true");
-  guide.className = "fixed inset-0 z-50 frame pointer-events-none";
+  guide.className = "fixed inset-0 z-40 frame pointer-events-none";
   for (let i = 0; i < grid.pc; i++) {
     const track = document.createElement("div");
     track.className =
-      "bg-accent/10 border-x border-accent/25 " + (i >= grid.mobile ? "hidden pc:block" : "");
+      "bg-accent/10 border-x border-accent/25 " +
+      (i >= grid.mobile ? "hidden pc:block" : "");
     guide.append(track);
   }
   document.body.append(guide);
