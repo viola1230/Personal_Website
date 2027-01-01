@@ -229,7 +229,7 @@ export default function Collaboration({ lang }: { lang: Lang }) {
               width="23"
               height="26"
               fill="currentColor"
-              stroke="white"
+              stroke="var(--bg)"
               strokeWidth="1.6"
               strokeLinejoin="round"
             >

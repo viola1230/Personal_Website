@@ -41,7 +41,7 @@
 }
 .studio-copy em,
 .studio-word:is([data-part="create"], [data-part="ai"]) {
-  color: var(--accent-purple);
+  color: var(--accent-text);
 }
 .studio-copy em {
   font-style: italic;
@@ -162,7 +162,8 @@
     "Liberation Mono",
     monospace;
   padding: 5px 8px;
-  -webkit-text-fill-color: #fff;
+  color: var(--on-ink);
+  -webkit-text-fill-color: var(--on-ink);
   letter-spacing: 0.02em;
 }
 .studio-tools {

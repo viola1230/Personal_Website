@@ -62,8 +62,8 @@ export const editing = {
 
 export const agents = {
   researcher: {
-    name: "RESEARCHER",
-    color: "#6552B0",
+    name: "INSIGHT",
+    color: "var(--agent-insight)",
     mobile: true,
     path: [
       [0, ["paper", 0, 0.32, -112]],
@@ -77,8 +77,8 @@ export const agents = {
     exit: [5830, ["paper", 0, 0.1, -110], [28, -60, 25, 65]],
   },
   strategist: {
-    name: "STRATEGIST",
-    color: "#6D6480",
+    name: "STRATEGY",
+    color: "var(--agent-strategy)",
     mobile: false,
     path: [
       [600, ["paper", 0.86, 0, 0, -55]],
@@ -94,8 +94,8 @@ export const agents = {
     exit: [5950, ["paper", 0.93, 0, 0, -52], [94, -34, -52, 40]],
   },
   director: {
-    name: "DIRECTOR",
-    color: "#7C1DFF",
+    name: "SYSTEM",
+    color: "var(--agent-system)",
     mobile: true,
     mobileRest: ["copy", 0.06, 1, 0, 16],
     path: [
@@ -110,8 +110,8 @@ export const agents = {
     exit: [5790, ["paper", 0, 0.52, -114], [-38, -20, 22, -75]],
   },
   creator: {
-    name: "CREATOR",
-    color: "#48484D",
+    name: "CREATIVE",
+    color: "var(--agent-creative)",
     mobile: false,
     path: [
       [2400, ["paper", 1, 0.64, 30]],
@@ -124,8 +124,8 @@ export const agents = {
     exit: [5860, ["paper", 1, 0.7, 40], [42, 59, -46, -86]],
   },
   editor: {
-    name: "EDITOR",
-    color: "#9242C6",
+    name: "GROWTH",
+    color: "var(--agent-growth)",
     mobile: true,
     path: [
       [3500, ["paper", 0.43, 1, 0, 60]],

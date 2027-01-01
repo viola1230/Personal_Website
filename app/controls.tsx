@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { cases, Copy, Lang, ui } from "./content";
+import { Lang, ui } from "./content";
 
 export function Arrow({ angle = 0 }: { angle?: number }) {
   return (
@@ -31,140 +31,20 @@ export function Clock() {
   return <time className="tabular-nums">{time}</time>;
 }
 
-const themes = ["dark", "light"] as const;
 export function StylePicker({ lang }: { lang: Lang }) {
-  const [theme, setTheme] = useState("dark");
-
-  const [open, setOpen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const { theme } = document.documentElement.dataset;
-    if (theme) setTheme(theme);
-
-    function close(event: Event) {
-      if (!box.current?.contains(event.target as Node)) setOpen(false);
-    }
-    function escape(event: KeyboardEvent) {
-      if (event.key === "Escape" && box.current?.contains(document.activeElement)) {
-        setOpen(false);
-        toggle.current?.focus();
-      }
-    }
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("focusin", close);
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.removeEventListener("pointerdown", close);
-      document.removeEventListener("focusin", close);
-      document.removeEventListener("keydown", escape);
-    };
-  }, []);
-  function select(value: string) {
-    document.documentElement.dataset.theme = value;
-    setTheme(value);
-    setOpen(false);
-    toggle.current?.focus({ preventScroll: true });
-    try {
-      localStorage.setItem("theme", value);
-    } catch {}
-  }
-  return (
-    <div className="style-picker" ref={box}>
-      {open && (
-        <div id="preferences" className="settings">
-          {themes.map((value) => (
-            <button key={value} aria-pressed={theme === value} onClick={() => select(value)}>
-              {ui[value][lang]}
-            </button>
-          ))}
-        </div>
-      )}
-      <button
-        className="style-toggle"
-        ref={toggle}
-        aria-label={ui.style[lang]}
-        aria-expanded={open}
-        aria-controls={open ? "preferences" : undefined}
-        onClick={() => setOpen(!open)}
-      >
-        <span className="half-circle" aria-hidden="true" />
-        Style
-      </button>
-    </div>
-  );
+  const [dark,setDark]=useState(false);
+  useEffect(()=>setDark(document.documentElement.dataset.theme==="dark"),[]);
+  const next=dark?"light":"dark";
+  const label=lang==="zh"?"切换至"+ui[next].zh+"模式":"Switch to "+next+" mode";
+  return <button className="round theme-toggle" aria-label={label} title={label} onClick={()=>{
+    document.documentElement.dataset.theme=next;
+    setDark(!dark);
+    try {localStorage.setItem("theme",next)} catch {}
+  }}><span className="half-circle" aria-hidden="true"/></button>;
 }
 
 export function number(value: number) {
   return String(value).padStart(2, "0");
-}
-
-export function ScrollTools({ lang, chapters }: { lang: Lang; chapters: Copy[] }) {
-  const [chapter, setChapter] = useState(0);
-  const [active, setActive] = useState<number | null>(null);
-  useEffect(() => {
-    const sections = Array.from(document.querySelectorAll("main > section, footer"));
-    const work = document.getElementById("work")!;
-    const header = document.querySelector("header")!;
-    const projects = Array.from(work.querySelectorAll("article"));
-    const footer = document.querySelector("footer")!;
-    function update() {
-      const y = header.offsetHeight;
-      const boundary = Math.max(y + 40, innerHeight * 0.43);
-      const bounds = work.getBoundingClientRect();
-      const current = sections.filter((el) => el.getBoundingClientRect().top <= boundary).length - 1;
-      setChapter(Math.max(0, current));
-      // The desktop stack follows the lower edge of the case section as it leaves.
-      const desktop = innerWidth > 900;
-      const offset = desktop ? Math.max(0, innerHeight - bounds.bottom) : 0;
-      document.documentElement.style.setProperty("--stack-offset", offset + "px");
-      setActive(
-        bounds.top <= boundary && bounds.bottom > (desktop ? y + 190 : boundary)
-          ? Math.max(0, projects.filter((el) => el.getBoundingClientRect().top <= boundary).length - 1)
-          : null,
-      );
-      document.documentElement.classList.toggle("at-footer", footer.getBoundingClientRect().top <= y);
-    }
-    const resize = new ResizeObserver(update);
-    resize.observe(document.body);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      resize.disconnect();
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-  return (
-    <>
-      <div className="chapter-bar" aria-hidden="true">
-        {active === null && (
-          <>
-            <span className="kicker">
-              {number(chapter)} / {number(chapters.length - 1)}
-            </span>
-            {chapters[chapter][lang]}
-          </>
-        )}
-      </div>
-      {active !== null && (
-        <nav className="case-stack" aria-label={ui.work[lang]}>
-          {cases.map((item, index) => (
-            <a
-              key={index}
-              href={"#case-" + number(index + 1)}
-              aria-current={active === index ? "location" : undefined}
-              aria-label={number(index + 1) + " " + item.title[lang]}
-            >
-              <span>{number(index + 1)}</span>
-              <strong>{item.title[lang]}</strong>
-            </a>
-          ))}
-        </nav>
-      )}
-    </>
-  );
 }
 
 export function Effects() {
@@ -180,6 +60,15 @@ export function Effects() {
     }
     const size = new ResizeObserver(update);
     size.observe(document.body);
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const syncHeader = () => {
+      if (header) root.style.setProperty("--header-h", Math.ceil(header.getBoundingClientRect().height) + "px");
+    };
+    const headerSize = new ResizeObserver(syncHeader);
+    if (header) {
+      headerSize.observe(header);
+      syncHeader();
+    }
     window.addEventListener("scroll", update, { passive: true });
     const reveal = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -209,6 +98,7 @@ export function Effects() {
     window.addEventListener("blur", hide);
     return () => {
       size.disconnect();
+      headerSize.disconnect();
       reveal.disconnect();
       window.removeEventListener("scroll", update);
       pointer.removeEventListener("change", hide);

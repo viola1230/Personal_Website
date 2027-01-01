@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { mountPortrait } from "./halftone";
 import screen from "./screen.json";
-import { hero, Lang, ui } from "./content";
+import { hero, type Lang } from "./content";
 import "./portrait.css";
 
 export default function Portrait({ lang }: { lang: Lang }) {
@@ -10,6 +10,7 @@ export default function Portrait({ lang }: { lang: Lang }) {
   const engine = useRef<ReturnType<typeof mountPortrait> | null>(null);
   const [paused, setPaused] = useState(false);
   const [playing, setPlaying] = useState(false);
+
   useEffect(() => {
     const animation = mountPortrait(canvas.current!, screen, (still: boolean, demo: boolean) => {
       setPaused(still);
@@ -18,19 +19,35 @@ export default function Portrait({ lang }: { lang: Lang }) {
     engine.current = animation;
     return () => animation.dispose();
   }, []);
-  const zh = lang === "zh";
+
   return (
-    <section id="top" className="press">
-      <h1><canvas ref={canvas} aria-label="Viola Huang · 黄蕙">Viola Huang</canvas><span>Viola Huang</span></h1>
+    <section id="top" className="press" data-motion>
+      <h1>
+        <canvas ref={canvas} aria-label="Viola Huang · 黄蕙">
+          Viola Huang
+        </canvas>
+        <span>Viola Huang</span>
+      </h1>
       <div className="press-copy">
-        <strong>Creative GenAI</strong>
+        <strong>Marketing Engineer</strong>
         <p>{hero.tagline[lang]}</p>
-        <a href="#work">{ui.explore[lang]} ↓</a>
+        <div className="hero-links">
+          <a className="chip solid" href="#brand-design">
+            {hero.primaryCta[lang]} ↓
+          </a>
+          <a className="chip" href="#work">
+            {hero.secondaryCta[lang]} ↓
+          </a>
+        </div>
       </div>
       <div className="press-tools">
         <span>{paused ? hero.still[lang] : hero.hint[lang]}</span>
-        <button onClick={() => engine.current?.demo()}>{playing ? (zh ? "结束演示" : "Stop demo") : (zh ? "演示交互" : "Demo")}</button>
-        <button onClick={() => engine.current?.pause()}>{(paused ? hero.play : hero.pause)[lang]}</button>
+        <button type="button" onClick={() => engine.current?.demo()}>
+          {playing ? hero.stopDemo[lang] : hero.demo[lang]}
+        </button>
+        <button type="button" onClick={() => engine.current?.pause()}>
+          {(paused ? hero.play : hero.pause)[lang]}
+        </button>
       </div>
     </section>
   );

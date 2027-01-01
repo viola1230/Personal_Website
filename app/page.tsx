@@ -1,57 +1,17 @@
 "use client";
 
-import Image from "next/image";
-import Collaboration from "./Collaboration";
-import Portrait from "./Portrait";
 import { useEffect, useState } from "react";
-import {
-  capabilities,
-  cases,
-  Copy,
-  experiments,
-  hero,
-  Lang,
-  metrics,
-  navLinks,
-  offers,
-  pending,
-  principles,
-  profile,
-  testimonials,
-  ui,
-} from "./content";
-import { Arrow, Clock, Effects, number, StylePicker, ScrollTools } from "./controls";
-
-function ready(value: string) {
-  return value.trim() !== "" && value !== pending;
-}
-const evidence = metrics.filter((item) => ready(item.value));
-const quotes = testimonials.filter((item) =>
-  [item.quote, item.name, item.role, item.source].every((field) => ready(field.zh) && ready(field.en)),
-);
-const chapters = [
-  ui.intro,
-  ui.team,
-  ...(evidence.length ? [ui.evidence] : []),
-  ui.work,
-  ui.method,
-  ui.lab,
-  ui.skills,
-  ui.about,
-  ...(quotes.length ? [ui.quotes] : []),
-  ui.collaborate,
-];
-
-function Heading({ title, lang }: { title: Copy; lang: Lang }) {
-  return (
-    <div className="section-heading" data-reveal>
-      <div className="kicker">
-        <span>({number(chapters.indexOf(title))})</span> {title.en}
-      </div>
-      <h2>{title[lang]}</h2>
-    </div>
-  );
-}
+import BrandVisualSection from "./BrandVisualSection";
+import Collaboration from "./Collaboration";
+import Collection from "./Collection";
+import EvidenceBand from "./EvidenceBand";
+import FdeSpaceSection from "./FdeSpaceSection";
+import HealthcareAndSkillSection from "./HealthcareAndSkillSection";
+import MethodAndPlaybook from "./MethodAndPlaybook";
+import Portrait from "./Portrait";
+import WorkbenchSection from "./WorkbenchSection";
+import { hero, navLinks, offers, profile, ui, type Lang } from "./content";
+import { Arrow, Clock, Effects, StylePicker } from "./controls";
 
 function Header({ lang, toggle }: { lang: Lang; toggle: () => void }) {
   return (
@@ -86,7 +46,8 @@ function Header({ lang, toggle }: { lang: Lang; toggle: () => void }) {
           {profile.location[lang]} <Clock />
         </span>
         <div className="nav-actions">
-          <button className="language" aria-label={ui.toggle[lang]} onClick={toggle}>
+          <StylePicker lang={lang} />
+          <button type="button" className="language" aria-label={ui.toggle[lang]} onClick={toggle}>
             <span aria-current={lang === "zh"}>中</span>
             <i>/</i>
             <span aria-current={lang === "en"}>EN</span>
@@ -101,129 +62,51 @@ function Header({ lang, toggle }: { lang: Lang; toggle: () => void }) {
   );
 }
 
-
-
-function Work({ lang }: { lang: Lang }) {
-  return (
-    <section id="work" className="section frame">
-      <Heading title={ui.work} lang={lang} />
-      {cases.map((item, index) => {
-        const id = number(index + 1);
-        const verified =
-          !item.concept &&
-          [item.clientType[lang], item.year, item.result[lang], item.source].every(ready);
-        return (
-          <article className="project" key={id}>
-            <div className="project-heading" id={"case-" + id}>
-              <span className="kicker">
-                {id} &nbsp; / &nbsp; {item.category[lang]}
-              </span>
-              <div className="project-name">
-                <h3>{item.title[lang]}</h3>
-                {verified ? (
-                  <span className="small">
-                    {item.clientType[lang]} · {item.year}
-                  </span>
-                ) : (
-                  <span className="badge">{ui.concept[lang]}</span>
-                )}
-              </div>
-            </div>
-            <a
-              className="project-media"
-              href={"#details-" + id}
-              aria-label={ui.view[lang] + " · " + item.title[lang]}
-            >
-              <Image src={item.image} alt={item.alt[lang]} width={1800} height={880} unoptimized />
-              <span className="view-badge" aria-hidden="true">
-                {ui.view[lang]}
-              </span>
-            </a>
-            <dl id={"details-" + id} className="project-details" data-reveal>
-              {(["problem", "role", "delivery"] as const).map((key) => (
-                <div key={key}>
-                  <dt>{ui[key][lang]}</dt>
-                  <dd>{item[key][lang]}</dd>
-                </div>
-              ))}
-              <div>
-                <dt>{verified ? ui.outcome[lang] : ui.target[lang]}</dt>
-                <dd>
-                  {item.metric[lang]}
-                  {verified && (
-                    <>
-                      {" "}
-                      · {item.result[lang]}{" "}
-                      <a className="inline-flex items-center" href={item.source}>
-                        {ui.source[lang]}
-                        <Arrow angle={-45} />
-                      </a>
-                    </>
-                  )}
-                </dd>
-              </div>
-            </dl>
-          </article>
-        );
-      })}
-    </section>
-  );
-}
-
-function Testimonials({ lang }: { lang: Lang }) {
-  if (!quotes.length) return null;
-  return (
-    <section id="testimonials" className="section frame">
-      <Heading title={ui.quotes} lang={lang} />
-      {quotes.map((item) => (
-        <figure className="testimonial" key={item.name.en + item.source.en}>
-          <blockquote cite={item.url}>{item.quote[lang]}</blockquote>
-          <figcaption>
-            {item.name[lang]} · {item.role[lang]} ·{" "}
-            <cite>{item.url ? <a href={item.url}>{item.source[lang]} ↗</a> : item.source[lang]}</cite>
-          </figcaption>
-        </figure>
-      ))}
-    </section>
-  );
-}
-
 function Contact({ lang }: { lang: Lang }) {
-  const configured = ready(profile.email);
+  const [copied, setCopied] = useState(false);
+  function copyAddress() {
+    navigator.clipboard?.writeText(profile.email).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }).catch(() => {});
+  }
   return (
-    <footer id="collaboration">
+    <footer id="connect">
       <div className="frame">
-        <Heading title={ui.collaborate} lang={lang} />
+        <div className="section-heading" data-reveal>
+          <div className="kicker">(10) CONTACT</div>
+          <h2>{ui.collaborate[lang]}</h2>
+          <p style={{ marginTop: 12, maxWidth: "56ch", color: "var(--body-copy)" }}>{ui.collaborateSub[lang]}</p>
+        </div>
         <div className="grid gap-6 md:grid-cols-3">
-          {offers.map(([title, body]) => (
-            <article className="offer" key={title.en}>
-              <h3>{title[lang]}</h3>
-              <p>{body[lang]}</p>
+          {offers.map((offer) => (
+            <article className="offer" key={offer.id}>
+              <h3>{offer.title[lang]}</h3>
+              <p>{offer.summary[lang]}</p>
+              <p className="small" style={{ marginTop: 12 }}>{offer.scope[lang]}</p>
             </article>
           ))}
         </div>
         <div id="contact" className="contact-grid">
           <div>
             <h3>{ui.write[lang]}</h3>
-            {configured && (
-              <a className="direct" href={"mailto:" + profile.email}>
-                {profile.email}
-                <Arrow angle={-45} />
-              </a>
-            )}
-            <a className="direct" href={profile.social.href}>
-              {profile.social.name}
+            <a className="direct" href={"mailto:" + profile.email}>
+              {profile.email}
               <Arrow angle={-45} />
             </a>
-            <p>
-              {ui.response[lang]} ·{" "}
-              {ready(profile.response[lang]) ? profile.response[lang] : ui.unconfirmed[lang]}
-            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12, alignItems: "center" }}>
+              <button type="button" className="pick" onClick={copyAddress}>
+                {copied ? ui.copiedEmail[lang] : ui.copyEmail[lang]}
+              </button>
+              <a className="inline-link" href={profile.social.href}>
+                {profile.social.name} ↗
+              </a>
+            </div>
+            <p className="small" style={{ marginTop: 12 }}>{profile.response[lang]}</p>
           </div>
           <form
             onSubmit={(event) => {
               event.preventDefault();
-              if (!configured) return;
               const data = new FormData(event.currentTarget);
               const body = [
                 ui.sender[lang] + " · " + data.get("name"),
@@ -267,16 +150,19 @@ function Contact({ lang }: { lang: Lang }) {
               />
             </label>
             <div className="flex items-center gap-5 justify-between">
-              <p id="send-note">{configured ? ui.mail[lang] : ui.unavailable[lang]}</p>
-              <button className="pill" disabled={!configured} aria-describedby="send-note">
+              <p id="send-note">{ui.mail[lang]}</p>
+              <button type="submit" className="pill" aria-describedby="send-note">
                 {ui.send[lang]}
                 <Arrow angle={-45} />
               </button>
             </div>
           </form>
         </div>
-        <div className="footline flex items-center gap-4 justify-between">
-          <span className="wordmark">{profile.name}</span>
+        <div className="footline flex flex-wrap items-center gap-4 justify-between">
+          <div>
+            <span className="wordmark">{profile.wordmark}</span>
+            <p className="small" style={{ marginTop: 6 }}>{ui.copyright[lang]} · {ui.colophon[lang]}</p>
+          </div>
           <a href="#top" className="inline-flex items-center gap-2">
             {ui.top[lang]}
             <Arrow angle={-90} />
@@ -289,16 +175,25 @@ function Contact({ lang }: { lang: Lang }) {
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>("zh");
+
   useEffect(() => {
     try {
+      const param = new URLSearchParams(window.location.search).get("lang");
+      if (param === "zh" || param === "en") {
+        setLang(param);
+        localStorage.setItem("lang", param);
+        return;
+      }
       if (localStorage.getItem("lang") === "en") setLang("en");
     } catch {}
   }, []);
+
   useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     document.title = profile.name + " — " + profile.role[lang];
     document.querySelector('meta[name="description"]')?.setAttribute("content", hero.intro[lang]);
   }, [lang]);
+
   function toggle() {
     const next = lang === "zh" ? "en" : "zh";
     setLang(next);
@@ -306,107 +201,63 @@ export default function Home() {
       localStorage.setItem("lang", next);
     } catch {}
   }
+
   return (
     <>
       <Effects />
       <Header lang={lang} toggle={toggle} />
       <main>
         <Portrait lang={lang} />
+        <div id="system-loop" className="anchor-offset" />
         <Collaboration lang={lang} />
-        {evidence.length > 0 && (
-          <section className="frame evidence" id="outcomes" aria-label={ui.evidence[lang]}>
-            <dl className="grid grid-cols-3" data-reveal>
-              {evidence.map(({ label, value }) => (
-                <div key={label.en} className="flex flex-col-reverse justify-end">
-                  <dt>{label[lang]}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
-        <Work lang={lang} />
-        <section className="frame section" id="method">
-          <Heading title={ui.method} lang={lang} />
-          <ol>
-            {principles.map(([title, body], index) => (
-              <li className="principle" key={title.en} data-reveal>
-                <span className="kicker">{number(index + 1)}</span>
-                <h3>{title[lang]}</h3>
-                <p>{body[lang]}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-        <section className="frame section" id="lab">
-          <Heading title={ui.lab} lang={lang} />
-          <div className="grid gap-x-5 gap-y-12 md:grid-cols-3">
-            {experiments.map((item) => {
-              const art = (
-                <div className="relative overflow-hidden rounded-2xl">
-                  <Image src={item.image} alt="" width={900} height={780} unoptimized />
-                </div>
-              );
-              return (
-                <article key={item.image} className="experiment" data-reveal>
-                  {item.url === pending ? (
-                    art
-                  ) : (
-                    <a href={item.url} aria-label={item.title[lang]}>
-                      {art}
-                    </a>
-                  )}
-                  <div className="experiment-caption">
-                    {item.tag[lang]}
-                    {!item.tested && <span className="badge">{ui.proposal[lang]}</span>}
-                  </div>
-                  <h3>{item.title[lang]}</h3>
-                  <p>{item.hypothesis[lang]}</p>
-                </article>
-              );
-            })}
+        <EvidenceBand lang={lang} />
+        <BrandVisualSection lang={lang} />
+        <WorkbenchSection lang={lang} />
+        <Collection lang={lang} />
+        <FdeSpaceSection lang={lang} />
+        <HealthcareAndSkillSection lang={lang} />
+        <MethodAndPlaybook lang={lang} />
+        <section className="frame section module" id="about">
+          <div className="module-head">
+            <span className="module-eyebrow">10 / ABOUT</span>
+            <h2>{ui.about[lang]}</h2>
           </div>
-        </section>
-        <section className="frame section" id="skills">
-          <Heading title={ui.skills} lang={lang} />
-          <div className="grid gap-12 md:grid-cols-2">
-            {capabilities.map(({ title, items }) => (
-              <div className="skill" key={title.en} data-reveal>
-                <h3>{title[lang]}</h3>
-                <ul>
-                  {items.map((item) => (
-                    <li key={item.en}>{item[lang]}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-        <section className="frame section" id="about">
-          <Heading title={ui.about} lang={lang} />
           <div className="about-grid" data-reveal>
             <div>
-              {ready(profile.portrait) && (
-                <Image
-                  src={profile.portrait}
-                  width={160}
-                  height={180}
-                  alt={profile.name}
-                  unoptimized
-                  className="rounded-xl mb-5"
-                />
-              )}
               <h3>
                 {profile.name} · {profile.chineseName}
               </h3>
               <p className="small">
                 {profile.location[lang]} / {profile.languages[lang]}
               </p>
-              {ready(profile.pastEmployer) && (
-                <p className="small">
-                  {ui.previous[lang]} · {profile.pastEmployer}
-                </p>
-              )}
+              <p className="small" style={{ marginTop: 6 }}>{profile.toolkit[lang]}</p>
+              <div className="resume-row">
+                <strong style={{ font: "600 14px/1.4 var(--sans)", color: "var(--fg)" }}>
+                  {profile.resume.heading[lang]}
+                </strong>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                  {profile.resume.available ? (
+                    <>
+                      <a className="pick" href={profile.resume.en.href} download>
+                        {profile.resume.en.label[lang]}
+                      </a>
+                      <a className="pick" href={profile.resume.zh.href} download>
+                        {profile.resume.zh.label[lang]}
+                      </a>
+                    </>
+                  ) : (
+                    <>
+                      <button type="button" className="pick" aria-disabled="true" disabled>
+                        {profile.resume.en.label[lang]}
+                      </button>
+                      <button type="button" className="pick" aria-disabled="true" disabled>
+                        {profile.resume.zh.label[lang]}
+                      </button>
+                    </>
+                  )}
+                </div>
+                <p className="resume-note">{profile.resume.note[lang]}</p>
+              </div>
             </div>
             <div>
               {profile.bio.map((copy) => (
@@ -415,11 +266,8 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <Testimonials lang={lang} />
       </main>
       <Contact lang={lang} />
-      <ScrollTools lang={lang} chapters={chapters} />
-      <StylePicker lang={lang} />
     </>
   );
 }
